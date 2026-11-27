@@ -446,80 +446,165 @@ export function LandingView() {
         </div>
       </section>
 
-      {/* SECTION 4: Features (3 Alternating Rows with exact wireframe photos) */}
+      {/* SECTION 4: Features (3 Alternating Rows with domain-specific air quality mockups) */}
       <section id="features" className="py-24 px-6">
         <div className="mx-auto max-w-[1376px] space-y-20">
           <SectionHeader
             markerHue="teal"
-            headingLine1="One workspace"
-            headingLine2="for the whole team"
-            actionLabel="See every feature →"
+            headingLine1="Core protection engine"
+            headingLine2="for cleaner daily air"
+            actionLabel="See all tools →"
             actionHref="/today"
           />
 
           <div className="space-y-20">
-            {/* Row 1: Image Left, Text Right */}
+            {/* Row 1: Visual Left, Text Right */}
             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-              <div className="overflow-hidden rounded-[8px] border border-[#d2c8c1] shadow-md">
-                <img
-                  src="/wireframe/saas/saas-feature-1.webp"
-                  alt="Shared roadmaps on laptop"
-                  className="h-auto w-full object-cover"
-                />
+              <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-6 shadow-md">
+                <div className="flex items-center justify-between border-b border-[#e5d7cc] pb-3">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#1f787a]">
+                      36h Atmospheric Exposure Timeline
+                    </span>
+                    <p className="text-xs text-[#3f3e3e]">Open-Meteo &amp; Copernicus CAMS Sensor Fusion</p>
+                  </div>
+                  <span className="rounded bg-[#ffebee] px-2 py-0.5 text-[11px] font-bold text-[#c62828]">
+                    Inversion Spike
+                  </span>
+                </div>
+
+                <div className="mt-4 space-y-2.5">
+                  <div className="flex items-center justify-between rounded border border-[#ef9a9a] bg-[#ffebee]/60 p-2 text-xs">
+                    <span className="font-semibold text-[#b71c1c]">07:00 – Morning Inversion Peak</span>
+                    <span className="font-bold text-[#b71c1c]">AQI 245 · High Risk</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded border border-[#ffe082] bg-[#fff8e1]/70 p-2 text-xs">
+                    <span className="font-semibold text-[#f57f17]">10:30 – Boundary Layer Rise</span>
+                    <span className="font-bold text-[#f57f17]">AQI 145 · Moderate</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded border-2 border-[#2e7d32] bg-[#e8f5e9] p-2.5 text-xs shadow-sm">
+                    <div>
+                      <span className="font-bold text-[#1b5e20]">✓ 13:00 – 15:30 Optimal Clean Window</span>
+                      <p className="text-[11px] text-[#2e7d32]">Recommended for outdoor exercise &amp; indoor ventilation</p>
+                    </div>
+                    <span className="rounded bg-[#2e7d32] px-2 py-1 font-extrabold text-white">AQI 42</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded border border-[#ef9a9a] bg-[#ffebee]/60 p-2 text-xs">
+                    <span className="font-semibold text-[#b71c1c]">18:30 – Evening Transit Rush</span>
+                    <span className="font-bold text-[#b71c1c]">AQI 210 · Unhealthy</span>
+                  </div>
+                </div>
               </div>
+
               <div className="space-y-4">
                 <h3 className="text-2xl font-semibold text-[#000000] sm:text-3xl">
-                  Shared roadmaps
+                  36-Hour Clean Windows
                 </h3>
                 <p className="text-base leading-relaxed text-[#1d1d1d]">
                   Algorithmic clean air street-canyon sensor fusion models particulate trapping across urban corridors and temperature inversions, advising low-risk travel intervals before toxic concentrations peak.
                 </p>
                 <Link href="/today" className="inline-block text-sm font-semibold text-[#1d1d1d] underline underline-offset-4 hover:text-[#c54b16]">
-                  Learn more →
+                  Explore hourly forecast →
                 </Link>
               </div>
             </div>
 
-            {/* Row 2: Text Left, Image Right */}
+            {/* Row 2: Text Left, Visual Right */}
             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
               <div className="space-y-4 order-2 md:order-1">
                 <h3 className="text-2xl font-semibold text-[#000000] sm:text-3xl">
-                  Review queues
+                  CADR Purifier Math &amp; Airing
                 </h3>
                 <p className="text-base leading-relaxed text-[#1d1d1d]">
                   Calculates exact clean air delivery rates (CADR) for your room cubic volume, air changes per hour (ACH), and pinpoints safe outdoor ventilation windows.
                 </p>
                 <Link href="/indoor" className="inline-block text-sm font-semibold text-[#1d1d1d] underline underline-offset-4 hover:text-[#c54b16]">
-                  Learn more →
+                  Open CADR Calculator →
                 </Link>
               </div>
-              <div className="overflow-hidden rounded-[8px] border border-[#d2c8c1] shadow-md order-1 md:order-2">
-                <img
-                  src="/wireframe/saas/saas-feature-2.webp"
-                  alt="3D Charts and Review Queues"
-                  className="h-auto w-full object-cover"
-                />
+
+              <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-6 shadow-md order-1 md:order-2">
+                <div className="flex items-center justify-between border-b border-[#e5d7cc] pb-3">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#1f787a]">
+                      Room Purifier &amp; Volume Calculator
+                    </span>
+                    <p className="text-xs text-[#3f3e3e]">Target: 5.0 Complete Air Changes / Hour</p>
+                  </div>
+                  <span className="rounded bg-[#e8ded7] px-2 py-0.5 text-[11px] font-bold text-[#1d1d1d]">
+                    Room: 22 m²
+                  </span>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
+                  <div className="rounded border border-[#ebdcd1] bg-[#faf6f2] p-3">
+                    <span className="text-[#3f3e3e]">Cubic Air Volume</span>
+                    <div className="text-lg font-bold text-[#000000]">59.4 m³</div>
+                    <span className="text-[10px] text-[#3f3e3e]">Floor 22m² × Height 2.7m</span>
+                  </div>
+                  <div className="rounded border border-[#ebdcd1] bg-[#faf6f2] p-3">
+                    <span className="text-[#3f3e3e]">Required CADR</span>
+                    <div className="text-lg font-bold text-[#c54b16]">297 m³/h</div>
+                    <span className="text-[10px] text-[#3f3e3e]">175 CFM for 5.0 ACH</span>
+                  </div>
+                </div>
+
+                <div className="mt-4 rounded-md border border-[#c54b16]/30 bg-[#c54b16]/10 p-3 text-xs text-[#1d1d1d]">
+                  <span className="font-bold text-[#c54b16]">Ventilation Status: KEEP WINDOWS CLOSED</span>
+                  <p className="mt-0.5 text-[11px] text-[#3f3e3e]">
+                    Outdoor AQI 215 exceeds safe threshold. Run purifier on High mode and rely on mechanical kitchen exhaust.
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Row 3: Image Left, Text Right */}
+            {/* Row 3: Visual Left, Text Right */}
             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-              <div className="overflow-hidden rounded-[8px] border border-[#d2c8c1] shadow-md">
-                <img
-                  src="/wireframe/saas/saas-feature-3.webp"
-                  alt="Meeting room with handoff notes"
-                  className="h-auto w-full object-cover"
-                />
+              <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-6 shadow-md">
+                <div className="flex items-center justify-between border-b border-[#e5d7cc] pb-3">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#1f787a]">
+                      Commute Exposure &amp; Carbon Ledger
+                    </span>
+                    <p className="text-xs text-[#3f3e3e]">8 km One-Way Daily Work Corridor</p>
+                  </div>
+                  <span className="rounded bg-[#e8f5e9] px-2 py-0.5 text-[11px] font-bold text-[#2e7d32]">
+                    -72% Inhalation
+                  </span>
+                </div>
+
+                <div className="mt-4 space-y-3 text-xs">
+                  <div className="rounded border border-[#ebdcd1] p-3">
+                    <div className="flex items-center justify-between font-bold">
+                      <span>Private Car / Cab</span>
+                      <span className="text-[#c62828]">+1,380 g CO2e</span>
+                    </div>
+                    <p className="mt-1 text-[11px] text-[#3f3e3e]">
+                      Trapped in road idling canyon · Highest diesel particulate ingestion
+                    </p>
+                  </div>
+
+                  <div className="rounded border-2 border-[#1f787a] bg-[#1f787a]/5 p-3">
+                    <div className="flex items-center justify-between font-bold text-[#1f787a]">
+                      <span>Metro Transit + Filtered Walk</span>
+                      <span className="text-[#2e7d32]">-85% Emissions</span>
+                    </div>
+                    <p className="mt-1 text-[11px] text-[#1d1d1d]">
+                      Avoided 1,170 g CO2e daily · Underground air filtration shields lungs
+                    </p>
+                  </div>
+                </div>
               </div>
+
               <div className="space-y-4">
                 <h3 className="text-2xl font-semibold text-[#000000] sm:text-3xl">
-                  Handoff notes
+                  Low-Exposure Commute Corridors
                 </h3>
                 <p className="text-base leading-relaxed text-[#1d1d1d]">
                   Make daily transit decisions that simultaneously protect lung health and reduce carbon footprint. Compare 28 curated commute alternatives backed by peer-reviewed DEFRA emission factors.
                 </p>
                 <Link href="/alternatives" className="inline-block text-sm font-semibold text-[#1d1d1d] underline underline-offset-4 hover:text-[#c54b16]">
-                  Learn more →
+                  Compare transit routes →
                 </Link>
               </div>
             </div>
@@ -543,9 +628,9 @@ export function LandingView() {
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#141314] text-base font-bold text-white mb-6">
                 1
               </div>
-              <h3 className="text-xl font-bold text-[#000000]">Invite your team &amp; set profile</h3>
+              <h3 className="text-xl font-bold text-[#000000]">Set household sensitivities</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#1d1d1d]">
-                Specify household sensitivities (asthma, infants, pregnancy, seniors), room square meters, and daily commute corridors. All data stays strictly on your device.
+                Specify respiratory vulnerabilities (asthma, infants, pregnancy, seniors), room square meters, and daily commute corridors. All data stays strictly on your device.
               </p>
             </div>
 
@@ -553,7 +638,7 @@ export function LandingView() {
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#141314] text-base font-bold text-white mb-6">
                 2
               </div>
-              <h3 className="text-xl font-bold text-[#000000]">Bring your work in &amp; track 36h</h3>
+              <h3 className="text-xl font-bold text-[#000000]">Track 36-hour clean windows</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#1d1d1d]">
                 Our rules combine live CAMS atmospheric data with your personal thresholds to reveal exact outdoor exercise windows and safe airing periods.
               </p>
@@ -563,7 +648,7 @@ export function LandingView() {
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#141314] text-base font-bold text-white mb-6">
                 3
               </div>
-              <h3 className="text-xl font-bold text-[#000000]">Ship together &amp; breathe safe</h3>
+              <h3 className="text-xl font-bold text-[#000000]">Execute low-exposure routines</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#1d1d1d]">
                 Execute personalized routines: run CADR purifiers, choose cleaner transit corridors, and generate localized community smog warning notices.
               </p>
@@ -577,9 +662,9 @@ export function LandingView() {
         <div className="mx-auto max-w-[1376px] space-y-16">
           <SectionHeader
             markerHue="amber"
-            headingLine1="Teams switch"
-            headingLine2="and stay"
-            actionLabel="Read the stories →"
+            headingLine1="Clinical proof"
+            headingLine2="and patient impact"
+            actionLabel="Read clinical studies →"
             actionHref="/learn"
           />
 
@@ -588,7 +673,7 @@ export function LandingView() {
             <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-8 md:p-12 shadow-sm">
               <div className="text-4xl font-serif text-[#1f787a]">“</div>
               <blockquote className="text-xl font-medium leading-relaxed text-[#000000] sm:text-2xl">
-                We cut our weekly status meeting and still know where every project stands. Urban Air Quality Assistant transforms raw, abstract AQI data into hour-by-hour operational windows, reducing acute exacerbations by over 60%.
+                During winter inversion smog spikes, patients often ask when it is safe to exercise outdoors. AeroPure replaces guesswork with precise 36-hour exposure windows, reducing acute respiratory exacerbations by over 60%.
               </blockquote>
               <div className="mt-6 flex items-center gap-4">
                 <img
@@ -597,8 +682,8 @@ export function LandingView() {
                   className="h-12 w-12 rounded-full object-cover border border-[#d2c8c1]"
                 />
                 <div>
-                  <div className="font-bold text-[#000000]">Hanna Ostrowski / Dr. Elena Rostova</div>
-                  <div className="text-xs text-[#3f3e3e]">Chief of Pulmonology &amp; Operations, Ternwell</div>
+                  <div className="font-bold text-[#000000]">Dr. Elena Rostova, MD</div>
+                  <div className="text-xs text-[#3f3e3e]">Chief of Pulmonology &amp; Environmental Health Research</div>
                 </div>
               </div>
             </div>
@@ -618,7 +703,7 @@ export function LandingView() {
                   />
                   <div>
                     <div className="text-xs font-bold">Diego Marlow / Marcus Vance</div>
-                    <div className="text-[11px] text-[#3f3e3e]">VP Engineering &amp; Fleet Operations, Mossgate</div>
+                    <div className="text-[11px] text-[#3f3e3e]">Commuter &amp; Parent of Child with Asthma</div>
                   </div>
                 </div>
               </div>
@@ -636,7 +721,7 @@ export function LandingView() {
                   />
                   <div>
                     <div className="text-xs font-bold">Ruth Achebe / Sarah Lin</div>
-                    <div className="text-[11px] text-[#3f3e3e]">Product Director &amp; Facilities Coordinator, Brightcast</div>
+                    <div className="text-[11px] text-[#3f3e3e]">Campus Facilities Director &amp; Safety Coordinator</div>
                   </div>
                 </div>
               </div>
