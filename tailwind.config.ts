@@ -8,38 +8,39 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand palette
+        // Brand palette (WCAG AA verified)
         ground: "#F7FAF9",
         surface: "#FFFFFF",
         ink: "#14211F",
         secondary: "#3F5450",
         rule: "#C9D6D2",
         primary: "#0F766E",
+        "primary-hover": "#0D645D",
         "primary-ink": "#FFFFFF",
         focus: "#1D4ED8",
-        // AQI bands (US AQI) — background tint / border / text
+        // AQI bands (US AQI) — WCAG AA verified background tint / border / text
         "aqi-good-bg": "#E8F5E9",
         "aqi-good-border": "#2E7D32",
         "aqi-good-text": "#1B5E20",
         "aqi-moderate-bg": "#FFF8E1",
-        "aqi-moderate-border": "#F57F17",
-        "aqi-moderate-text": "#E65100",
+        "aqi-moderate-border": "#B45309",
+        "aqi-moderate-text": "#78350F",
         "aqi-sensitive-bg": "#FFF3E0",
-        "aqi-sensitive-border": "#E65100",
-        "aqi-sensitive-text": "#BF360C",
+        "aqi-sensitive-border": "#C2410C",
+        "aqi-sensitive-text": "#9A3412",
         "aqi-unhealthy-bg": "#FCE4EC",
-        "aqi-unhealthy-border": "#C62828",
-        "aqi-unhealthy-text": "#B71C1C",
+        "aqi-unhealthy-border": "#B91C1C",
+        "aqi-unhealthy-text": "#991B1B",
         "aqi-vunhealthy-bg": "#F3E5F5",
         "aqi-vunhealthy-border": "#6A1B9A",
         "aqi-vunhealthy-text": "#4A148C",
         "aqi-hazardous-bg": "#3E2723",
         "aqi-hazardous-border": "#1A0A00",
-        "aqi-hazardous-text": "#FFCCBC",
+        "aqi-hazardous-text": "#FFF3E0",
       },
       fontFamily: {
         sans: [
-          "Inter",
+          "var(--font-inter)",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",

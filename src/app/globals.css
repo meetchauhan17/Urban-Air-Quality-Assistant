@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* =========================================================
-   CSS Design Tokens
-   ========================================================= */
 :root {
   --color-ground: #F7FAF9;
   --color-surface: #FFFFFF;
@@ -12,25 +9,26 @@
   --color-secondary: #3F5450;
   --color-rule: #C9D6D2;
   --color-primary: #0F766E;
+  --color-primary-hover: #0D645D;
   --color-primary-ink: #FFFFFF;
   --color-focus: #1D4ED8;
 
-  /* AQI bands */
+  /* AQI bands (WCAG AA verified) */
   --aqi-good-bg: #E8F5E9;
   --aqi-good-border: #2E7D32;
   --aqi-good-text: #1B5E20;
 
   --aqi-moderate-bg: #FFF8E1;
-  --aqi-moderate-border: #F57F17;
-  --aqi-moderate-text: #E65100;
+  --aqi-moderate-border: #B45309;
+  --aqi-moderate-text: #78350F;
 
   --aqi-sensitive-bg: #FFF3E0;
-  --aqi-sensitive-border: #E65100;
-  --aqi-sensitive-text: #BF360C;
+  --aqi-sensitive-border: #C2410C;
+  --aqi-sensitive-text: #9A3412;
 
   --aqi-unhealthy-bg: #FCE4EC;
-  --aqi-unhealthy-border: #C62828;
-  --aqi-unhealthy-text: #B71C1C;
+  --aqi-unhealthy-border: #B91C1C;
+  --aqi-unhealthy-text: #991B1B;
 
   --aqi-vunhealthy-bg: #F3E5F5;
   --aqi-vunhealthy-border: #6A1B9A;
@@ -38,12 +36,9 @@
 
   --aqi-hazardous-bg: #3E2723;
   --aqi-hazardous-border: #1A0A00;
-  --aqi-hazardous-text: #FFCCBC;
+  --aqi-hazardous-text: #FFF3E0;
 }
 
-/* =========================================================
-   Base styles
-   ========================================================= */
 html {
   font-size: 17px;
   color: var(--color-ink);
@@ -51,19 +46,18 @@ html {
 }
 
 body {
-  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   line-height: 1.5;
   color: var(--color-ink);
   background-color: var(--color-ground);
+  overflow-x: hidden;
 }
 
-/* Focus visible — global ring */
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
-/* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -73,7 +67,6 @@ body {
   }
 }
 
-/* Skip link */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -84,32 +77,41 @@ body {
 }
 .skip-link:focus {
   position: fixed;
-  top: 1rem;
-  left: 1rem;
+  top: 0.75rem;
+  left: 0.75rem;
   width: auto;
   height: auto;
   padding: 0.5rem 1rem;
   background: var(--color-primary);
   color: var(--color-primary-ink);
   z-index: 9999;
-  border-radius: 4px;
+  border-radius: 6px;
   font-weight: 600;
 }
 
-/* Prose max-width */
 .prose-width {
   max-width: 70ch;
 }
 
-/* Transition base */
 .transition-color {
   transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
-/* Print: hide nav and banners */
 @media print {
-  .no-print { display: none !important; }
-  nav, header, footer, .ai-banner, .air-strip { display: none !important; }
-  body { background: white; color: black; }
-  .card { box-shadow: none; border: 1px solid #ccc; }
+  .no-print,
+  nav,
+  header,
+  footer,
+  .ai-banner,
+  .air-strip {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
