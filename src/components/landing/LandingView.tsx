@@ -181,7 +181,7 @@ export function LandingView() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f1e7df] text-[#000000] selection:bg-[#1f787a] selection:text-[#fcfcfd]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#f1e7df] text-[#000000] selection:bg-[#1f787a] selection:text-[#fcfcfd]">
       {/* SECTION 1: Site Header */}
       <header className="border-b border-[#d2c8c1] bg-[#f1e7df]">
         <div className="mx-auto flex max-w-[1376px] items-center justify-between px-6 py-4">
@@ -267,7 +267,7 @@ export function LandingView() {
         <div className="mx-auto max-w-[1376px]">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Left Column: Copy & Actions */}
-            <div className="flex flex-col gap-6">
+            <div className="min-w-0 flex flex-col gap-6">
               <h1 className="text-4xl font-medium tracking-tight text-[#000000] sm:text-5xl lg:text-[72px] lg:leading-[1.05]">
                 Breathe cleaner
                 <span className="block text-[#1d1d1d]">with less exposure</span>
@@ -280,7 +280,7 @@ export function LandingView() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/setup"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-[0px] bg-[#c54b16] px-6 py-3 text-base font-semibold text-[#fcfcfd] transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-[0px] bg-[#c54b16] px-6 py-3 text-base font-semibold text-[#fcfcfd] transition-colors hover:bg-[#a83e10]"
                 >
                   Get started free
                 </Link>
@@ -294,12 +294,12 @@ export function LandingView() {
 
               {/* Trust Caption with Avatars */}
               <div className="flex items-center gap-3 pt-2">
-                <div className="flex -space-x-2">
-                  <img src="/wireframe/people/people-face-23.webp" alt="User 1" className="h-8 w-8 rounded-full border-2 border-[#f1e7df] object-cover" />
-                  <img src="/wireframe/people/people-face-24.webp" alt="User 2" className="h-8 w-8 rounded-full border-2 border-[#f1e7df] object-cover" />
-                  <img src="/wireframe/people/people-face-1.webp" alt="User 3" className="h-8 w-8 rounded-full border-2 border-[#f1e7df] object-cover" />
+                <div className="flex shrink-0 -space-x-2">
+                  <img src="/wireframe/people/people-face-23.webp" alt="User 1" className="h-8 w-8 shrink-0 rounded-full border-2 border-[#f1e7df] object-cover" />
+                  <img src="/wireframe/people/people-face-24.webp" alt="User 2" className="h-8 w-8 shrink-0 rounded-full border-2 border-[#f1e7df] object-cover" />
+                  <img src="/wireframe/people/people-face-1.webp" alt="User 3" className="h-8 w-8 shrink-0 rounded-full border-2 border-[#f1e7df] object-cover" />
                 </div>
-                <p className="text-xs font-medium text-[#3f3e3e]">
+                <p className="min-w-0 text-xs font-medium text-[#3f3e3e]">
                   Trusted by 3,200 households • Validated against US EPA AQI standards across 18 metro air basins.
                 </p>
               </div>
@@ -326,35 +326,35 @@ export function LandingView() {
             </div>
 
             {/* Right Column: Screenshot in Browser Frame */}
-            <div className="rounded-[8px] border border-[#d2c8c1] bg-white shadow-2xl overflow-hidden">
+            <div className="min-w-0 rounded-[8px] border border-[#d2c8c1] bg-white shadow-2xl overflow-hidden">
               <div className="flex items-center gap-3 border-b border-[#d2c8c1] bg-[#e8ded7] px-4 py-2.5">
-                <div className="flex gap-1.5">
+                <div className="flex shrink-0 gap-1.5">
                   <div className="h-3 w-3 rounded-full bg-[#e76e63]" />
                   <div className="h-3 w-3 rounded-full bg-[#f1b955]" />
                   <div className="h-3 w-3 rounded-full bg-[#57b77d]" />
                 </div>
-                <div className="flex-1 rounded border border-[#d2c8c1] bg-[#fcfcfd] px-3 py-1 text-xs text-[#3f3e3e]">
+                <div className="min-w-0 flex-1 truncate rounded border border-[#d2c8c1] bg-[#fcfcfd] px-3 py-1 text-xs text-[#3f3e3e]">
                   https://app.aeropure.io/today
                 </div>
               </div>
 
               {/* Browser Interface Content with Live Interactive Dashboard Widget */}
-              <div className="flex flex-col gap-4 bg-[#faf6f2] p-6">
+              <div className="flex flex-col gap-4 bg-[#faf6f2] p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebdcd1] pb-3">
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-sm font-bold text-[#000000]">
                       {location.label} · {scenarioLabel(scenario)}
                     </div>
                     <p className="text-xs text-[#3f3e3e]">Open-Meteo &amp; CAMS Atmospheric Sensor Network</p>
                   </div>
-                  <span className="rounded bg-[#1f787a] px-2.5 py-1 text-xs font-semibold text-white">
+                  <span className="shrink-0 rounded bg-[#1f787a] px-2.5 py-1 text-xs font-semibold text-white">
                     Live Telemetry
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="rounded-md border border-[#e5d7cc] bg-white p-4">
-                    <div className="flex items-baseline justify-between">
+                  <div className="min-w-0 rounded-md border border-[#e5d7cc] bg-white p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-3xl font-black text-[#c54b16]">{aqiValue}</span>
                       <AqiBadge aqi={aqiValue} size="sm" />
                     </div>
@@ -366,9 +366,9 @@ export function LandingView() {
                     </p>
                   </div>
 
-                  <div className="flex flex-col justify-between rounded-md border border-[#e5d7cc] bg-white p-4">
+                  <div className="min-w-0 flex flex-col justify-between rounded-md border border-[#e5d7cc] bg-white p-4">
                     <div>
-                      <div className="flex items-center justify-between text-xs font-bold text-[#1d1d1d]">
+                      <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold text-[#1d1d1d]">
                         <span>36-Hour Air Forecast</span>
                         <span className="text-[#1f787a]">Clean Window</span>
                       </div>
@@ -472,43 +472,43 @@ export function LandingView() {
           <div className="space-y-20">
             {/* Row 1: Visual Left, Text Right */}
             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-              <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-6 shadow-md">
-                <div className="flex items-center justify-between border-b border-[#e5d7cc] pb-3">
-                  <div>
+              <div className="min-w-0 rounded-[8px] border border-[#d2c8c1] bg-white p-5 sm:p-6 shadow-md">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5d7cc] pb-3">
+                  <div className="min-w-0">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#1f787a]">
                       36h Atmospheric Exposure Timeline
                     </span>
                     <p className="text-xs text-[#3f3e3e]">Open-Meteo &amp; Copernicus CAMS Sensor Fusion</p>
                   </div>
-                  <span className="rounded bg-[#ffebee] px-2 py-0.5 text-[11px] font-bold text-[#c62828]">
+                  <span className="shrink-0 rounded bg-[#ffebee] px-2 py-0.5 text-[11px] font-bold text-[#c62828]">
                     Inversion Spike
                   </span>
                 </div>
 
                 <div className="mt-4 space-y-2.5">
-                  <div className="flex items-center justify-between rounded border border-[#ef9a9a] bg-[#ffebee]/60 p-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#ef9a9a] bg-[#ffebee]/60 p-2 text-xs">
                     <span className="font-semibold text-[#b71c1c]">07:00 – Morning Inversion Peak</span>
                     <span className="font-bold text-[#b71c1c]">AQI 245 · High Risk</span>
                   </div>
-                  <div className="flex items-center justify-between rounded border border-[#ffe082] bg-[#fff8e1]/70 p-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#ffe082] bg-[#fff8e1]/70 p-2 text-xs">
                     <span className="font-semibold text-[#f57f17]">10:30 – Boundary Layer Rise</span>
                     <span className="font-bold text-[#f57f17]">AQI 145 · Moderate</span>
                   </div>
-                  <div className="flex items-center justify-between rounded border-2 border-[#2e7d32] bg-[#e8f5e9] p-2.5 text-xs shadow-sm">
-                    <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded border-2 border-[#2e7d32] bg-[#e8f5e9] p-2.5 text-xs shadow-sm">
+                    <div className="min-w-0">
                       <span className="font-bold text-[#1b5e20]">✓ 13:00 – 15:30 Optimal Clean Window</span>
                       <p className="text-[11px] text-[#2e7d32]">Recommended for outdoor exercise &amp; indoor ventilation</p>
                     </div>
-                    <span className="rounded bg-[#2e7d32] px-2 py-1 font-extrabold text-white">AQI 42</span>
+                    <span className="shrink-0 rounded bg-[#2e7d32] px-2 py-1 font-extrabold text-white">AQI 42</span>
                   </div>
-                  <div className="flex items-center justify-between rounded border border-[#ef9a9a] bg-[#ffebee]/60 p-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#ef9a9a] bg-[#ffebee]/60 p-2 text-xs">
                     <span className="font-semibold text-[#b71c1c]">18:30 – Evening Transit Rush</span>
                     <span className="font-bold text-[#b71c1c]">AQI 210 · Unhealthy</span>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-4">
+              <div className="min-w-0 space-y-4">
                 <h3 className="text-2xl font-semibold text-[#000000] sm:text-3xl">
                   36-Hour Clean Windows
                 </h3>
@@ -523,7 +523,7 @@ export function LandingView() {
 
             {/* Row 2: Text Left, Visual Right */}
             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-              <div className="space-y-4 order-2 md:order-1">
+              <div className="min-w-0 space-y-4 order-2 md:order-1">
                 <h3 className="text-2xl font-semibold text-[#000000] sm:text-3xl">
                   CADR Purifier Math &amp; Airing
                 </h3>
@@ -535,15 +535,15 @@ export function LandingView() {
                 </Link>
               </div>
 
-              <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-6 shadow-md order-1 md:order-2">
-                <div className="flex items-center justify-between border-b border-[#e5d7cc] pb-3">
-                  <div>
+              <div className="min-w-0 rounded-[8px] border border-[#d2c8c1] bg-white p-5 sm:p-6 shadow-md order-1 md:order-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5d7cc] pb-3">
+                  <div className="min-w-0">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#1f787a]">
                       Room Purifier &amp; Volume Calculator
                     </span>
                     <p className="text-xs text-[#3f3e3e]">Target: 5.0 Complete Air Changes / Hour</p>
                   </div>
-                  <span className="rounded bg-[#e8ded7] px-2 py-0.5 text-[11px] font-bold text-[#1d1d1d]">
+                  <span className="shrink-0 rounded bg-[#e8ded7] px-2 py-0.5 text-[11px] font-bold text-[#1d1d1d]">
                     Room: 22 m²
                   </span>
                 </div>
@@ -572,22 +572,22 @@ export function LandingView() {
 
             {/* Row 3: Visual Left, Text Right */}
             <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-              <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-6 shadow-md">
-                <div className="flex items-center justify-between border-b border-[#e5d7cc] pb-3">
-                  <div>
+              <div className="min-w-0 rounded-[8px] border border-[#d2c8c1] bg-white p-5 sm:p-6 shadow-md">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5d7cc] pb-3">
+                  <div className="min-w-0">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#1f787a]">
                       Commute Exposure &amp; Carbon Ledger
                     </span>
                     <p className="text-xs text-[#3f3e3e]">8 km One-Way Daily Work Corridor</p>
                   </div>
-                  <span className="rounded bg-[#e8f5e9] px-2 py-0.5 text-[11px] font-bold text-[#2e7d32]">
+                  <span className="shrink-0 rounded bg-[#e8f5e9] px-2 py-0.5 text-[11px] font-bold text-[#2e7d32]">
                     -72% Inhalation
                   </span>
                 </div>
 
                 <div className="mt-4 space-y-3 text-xs">
                   <div className="rounded border border-[#ebdcd1] p-3">
-                    <div className="flex items-center justify-between font-bold">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
                       <span>Private Car / Cab</span>
                       <span className="text-[#c62828]">+1,380 g CO2e</span>
                     </div>
@@ -597,7 +597,7 @@ export function LandingView() {
                   </div>
 
                   <div className="rounded border-2 border-[#1f787a] bg-[#1f787a]/5 p-3">
-                    <div className="flex items-center justify-between font-bold text-[#1f787a]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-[#1f787a]">
                       <span>Metro Transit + Filtered Walk</span>
                       <span className="text-[#2e7d32]">-85% Emissions</span>
                     </div>
@@ -608,7 +608,7 @@ export function LandingView() {
                 </div>
               </div>
 
-              <div className="space-y-4">
+              <div className="min-w-0 space-y-4">
                 <h3 className="text-2xl font-semibold text-[#000000] sm:text-3xl">
                   Low-Exposure Commute Corridors
                 </h3>
