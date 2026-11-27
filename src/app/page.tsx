@@ -1,101 +1,203 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React from "react";
+import Link from "next/link";
+import { AqiBadge, Button, Callout, Card } from "@/components/ui";
+import { scenarioLabel, useAppState } from "@/components/shell";
+import { generateRoutine } from "@/lib/engine/routines";
+
+function formatWindowTime(iso: string): string {
+  const m = /T(\d{2}):(\d{2})/.exec(iso);
+  if (!m) return iso;
+  const h = Number(m[1]);
+  if (h === 0) return "12 am";
+  if (h < 12) return `${h} am`;
+  if (h === 12) return "12 pm";
+  return `${h - 12} pm`;
+}
+
+export default function HomePage() {
+  const {
+    effectiveProfile,
+    hasProfile,
+    location,
+    reading,
+    scenario,
+    setScenario,
+    risk,
+    windows,
+    announce,
+  } = useAppState();
+
+  const routine = generateRoutine(effectiveProfile, risk, windows);
+  const topThreeActions = [
+    ...routine.sections.morning,
+    ...routine.sections.daytime,
+    ...routine.sections.evening,
+    ...routine.sections.night,
+  ].slice(0, 3);
+
+  const bestWalk = windows["walk-or-exercise"];
+  const firstWindow = bestWalk.windows[0];
+
+  const handleToggleSevereScenario = () => {
+    const next = scenario === "severe-smog" ? "live" : "severe-smog";
+    setScenario(next);
+    announce(`Switched air scenario to ${scenarioLabel(next)}.`);
+  };
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="space-y-6">
+      {/* Hero */}
+      <Card as="section" padding="lg" className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-secondary">
+              {location.label} · {scenarioLabel(scenario)}
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight text-ink">
+              {risk.headline}
+            </h1>
+          </div>
+          {reading && <AqiBadge aqi={reading.aqi} size="lg" />}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <ul className="prose-width list-disc space-y-1 pl-5 text-base text-secondary">
+          {risk.whyThisAdvice.map((reason, idx) => (
+            <li key={idx}>{reason}</li>
+          ))}
+        </ul>
+
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <Link
+            href={hasProfile ? "/today" : "/setup"}
+            className="inline-flex min-h-[44px] items-center rounded-lg bg-primary px-4 py-2.5 text-base font-medium text-primary-ink hover:bg-primary-hover"
+          >
+            {hasProfile ? "Open Today's Plan" : "Personalise for your family"}
+          </Link>
+          <Button
+            variant="secondary"
+            onClick={handleToggleSevereScenario}
+          >
+            {scenario === "severe-smog"
+              ? "Return to Live data"
+              : "Try Severe smog scenario"}
+          </Button>
+        </div>
+
+        <p className="text-sm text-secondary">
+          Try the Severe smog scenario to see how the advice, outdoor windows,
+          and indoor actions adapt immediately.
+        </p>
+      </Card>
+
+      {/* Personalise callout when no profile yet */}
+      {!hasProfile && (
+        <Callout tone="info" title="Personalise this for your family">
+          <p>
+            You are currently viewing general guidance for a healthy adult.{" "}
+            <Link href="/setup" className="font-semibold underline">
+              Set up your household, home, and daily commute
+            </Link>{" "}
+            (takes about 1 minute, stored only on this device) to tailor every
+            recommendation.
+          </p>
+        </Callout>
+      )}
+
+      {/* Top 3 actions & Next-best outdoor window */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <Card as="section" className="space-y-3">
+          <h2 className="text-xl font-semibold text-ink">
+            Three top actions for today
+          </h2>
+          <ol className="list-decimal space-y-2.5 pl-5 text-base text-ink">
+            {topThreeActions.map((item) => (
+              <li key={item.id}>
+                <span className="font-medium">{item.action}</span>
+                <span className="block text-sm text-secondary">
+                  {item.whenToDo} — {item.why}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div className="pt-1">
+            <Link
+              href="/routines"
+              className="text-sm font-semibold text-primary underline underline-offset-4"
+            >
+              View full daily routine
+            </Link>
+          </div>
+        </Card>
+
+        <Card as="section" className="space-y-3">
+          <h2 className="text-xl font-semibold text-ink">
+            Next-best outdoor window
+          </h2>
+          {firstWindow ? (
+            <div className="space-y-2">
+              <p className="text-lg font-semibold text-ink">
+                {formatWindowTime(firstWindow.startTime)} to{" "}
+                {formatWindowTime(firstWindow.endTime)} (average AQI about{" "}
+                {firstWindow.averageAqi})
+              </p>
+              <p className="text-base text-secondary">{firstWindow.reason}</p>
+            </div>
+          ) : (
+            <p className="text-base text-secondary">
+              {bestWalk.emptyMessage ??
+                "No clearly better time today; keep outdoor time short."}
+            </p>
+          )}
+          <div className="pt-1">
+            <Link
+              href="/today"
+              className="text-sm font-semibold text-primary underline underline-offset-4"
+            >
+              See hourly chart and all windows
+            </Link>
+          </div>
+        </Card>
+      </div>
+
+      {/* How it works */}
+      <Card as="section" className="space-y-4">
+        <h2 className="text-xl font-semibold text-ink">How it works</h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="space-y-1">
+            <h3 className="font-semibold text-ink">
+              1. Share household &amp; habits
+            </h3>
+            <p className="text-sm text-secondary">
+              Tell us who lives with you, your room size, cooking fuel, and
+              commute. Stored locally on your device.
+            </p>
+          </div>
+          <div className="space-y-1">
+            <h3 className="font-semibold text-ink">
+              2. See today&apos;s cleaner windows
+            </h3>
+            <p className="text-sm text-secondary">
+              Built-in rules combine live CAMS air data (or smog scenarios) with
+              sensitive-group safety thresholds.
+            </p>
+          </div>
+          <div className="space-y-1">
+            <h3 className="font-semibold text-ink">
+              3. Act indoors, daily &amp; together
+            </h3>
+            <p className="text-sm text-secondary">
+              Get low-emission routines, purifier sizing, honest impact ranges,
+              and community notices.
+            </p>
+          </div>
+        </div>
+      </Card>
+
+      <Callout tone="caution" title="General guidance, not medical advice">
+        <p>{risk.seekCareNote}</p>
+      </Callout>
     </div>
   );
 }
