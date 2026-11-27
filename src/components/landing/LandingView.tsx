@@ -116,6 +116,21 @@ export function LandingView() {
     announce(`Switched scenario to ${scenarioLabel(next)}`);
   };
 
+  const handleClearCache = () => {
+    try {
+      window.localStorage.clear();
+      window.sessionStorage.clear();
+      if ("caches" in window) {
+        caches.keys().then((names) => {
+          names.forEach((name) => caches.delete(name));
+        });
+      }
+    } catch {
+      // ignore
+    }
+    window.location.href = window.location.origin + "/?clearcache=" + Date.now();
+  };
+
   const aqiValue = reading?.aqi ?? 88;
 
   const faqs = [
@@ -169,6 +184,14 @@ export function LandingView() {
           </nav>
 
           <div className="hidden items-center gap-4 md:flex">
+            <button
+              type="button"
+              onClick={handleClearCache}
+              title="Clear all stored data and refresh"
+              className="text-xs font-semibold text-[#3f3e3e] underline underline-offset-4 hover:text-[#c54b16]"
+            >
+              Clear Cache
+            </button>
             <Link href="/today" className="text-sm font-medium text-[#1d1d1d] hover:text-[#000000]">
               Live Map
             </Link>
@@ -372,7 +395,7 @@ export function LandingView() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <Link
                     href={hasProfile ? "/today" : "/setup"}
-                    className="inline-flex min-h-[38px] items-center justify-center rounded-[0px] bg-[#1f787a] px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+                    className="inline-flex min-h-[38px] items-center justify-center rounded-[0px] bg-[#141314] px-3.5 py-1.5 text-xs font-semibold text-[#fcfcfd] hover:bg-[#2a292a]"
                   >
                     Personalise this for your family
                   </Link>
@@ -449,7 +472,7 @@ export function LandingView() {
                   Shared roadmaps
                 </h3>
                 <p className="text-base leading-relaxed text-[#1d1d1d]">
-                  Street-canyon sensor fusion models particulate trapping across urban corridors and temperature inversions, advising low-risk travel intervals before toxic concentrations peak.
+                  Algorithmic clean air street-canyon sensor fusion models particulate trapping across urban corridors and temperature inversions, advising low-risk travel intervals before toxic concentrations peak.
                 </p>
                 <Link href="/today" className="inline-block text-sm font-semibold text-[#1d1d1d] underline underline-offset-4 hover:text-[#c54b16]">
                   Learn more →
@@ -637,7 +660,7 @@ export function LandingView() {
             {/* Free Plan */}
             <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-8 flex flex-col justify-between">
               <div>
-                <h3 className="text-lg font-bold text-[#000000]">Free</h3>
+                <h3 className="text-lg font-bold text-[#000000]">Citizen Free</h3>
                 <div className="mt-4 flex items-baseline">
                   <span className="text-4xl font-extrabold text-[#000000]">$0</span>
                   <span className="ml-1 text-xs text-[#3f3e3e]">/ seat</span>
@@ -666,7 +689,7 @@ export function LandingView() {
                 Popular
               </span>
               <div>
-                <h3 className="text-lg font-bold text-[#000000]">Team</h3>
+                <h3 className="text-lg font-bold text-[#000000]">Pro Commuter</h3>
                 <div className="mt-4 flex items-baseline">
                   <span className="text-4xl font-extrabold text-[#000000]">$12</span>
                   <span className="ml-1 text-xs text-[#3f3e3e]">/ seat</span>
@@ -774,7 +797,7 @@ export function LandingView() {
             <div>
               <h2 className="text-3xl font-medium tracking-tight text-[#fcfcfd] sm:text-4xl lg:text-5xl">
                 Give your team
-                <span className="block text-white/80">a calmer week.</span>
+                <span className="block text-white/80">a calmer week. Reclaim clean air.</span>
               </h2>
               <p className="mt-2 text-sm text-white/60">
                 Join thousands of commuters, parents, and municipal leaders minimizing particulate exposure today.
@@ -838,15 +861,24 @@ export function LandingView() {
               </ul>
             </div>
 
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#000000]">Docs</div>
-              <ul className="mt-4 space-y-2 text-xs text-[#3f3e3e]">
-                <li><a href="#about" className="hover:text-[#c54b16]">About AeroPure</a></li>
-                <li><a href="#privacy" className="hover:text-[#c54b16]">Local Privacy First</a></li>
-                <li><a href="#status" className="hover:text-[#c54b16]">Sensor Network Status</a></li>
-                <li><a href="https://github.com/meetchauhan17/Urban-Air-Quality-Assistant" target="_blank" rel="noopener noreferrer" className="hover:text-[#c54b16]">GitHub Repository</a></li>
-              </ul>
-            </div>
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-[#000000]">Docs &amp; Data</div>
+                <ul className="mt-4 space-y-2 text-xs text-[#3f3e3e]">
+                  <li><a href="#about" className="hover:text-[#c54b16]">About AeroPure</a></li>
+                  <li><a href="#privacy" className="hover:text-[#c54b16]">Local Privacy First</a></li>
+                  <li><a href="#status" className="hover:text-[#c54b16]">Sensor Network Status</a></li>
+                  <li><a href="https://github.com/meetchauhan17/Urban-Air-Quality-Assistant" target="_blank" rel="noopener noreferrer" className="hover:text-[#c54b16]">GitHub Repository</a></li>
+                  <li className="pt-1">
+                    <button
+                      type="button"
+                      onClick={handleClearCache}
+                      className="text-xs font-semibold text-[#c54b16] underline underline-offset-4 hover:opacity-80"
+                    >
+                      Clear Cache &amp; Reset App ↺
+                    </button>
+                  </li>
+                </ul>
+              </div>
           </div>
 
           <div className="flex flex-col items-center justify-between gap-4 border-t border-[#d2c8c1] pt-8 text-xs text-[#3f3e3e] md:flex-row">

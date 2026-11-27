@@ -40,6 +40,15 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
+          "'Host Grotesk'",
+          "var(--font-inter)",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
+        display: [
+          "'Host Grotesk'",
           "var(--font-inter)",
           "ui-sans-serif",
           "system-ui",

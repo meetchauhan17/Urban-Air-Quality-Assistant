@@ -57,6 +57,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [cityError, setCityError] = useState<string | null>(null);
   const [manualInput, setManualInput] = useState(String(manualAqi));
 
+  const handleResetApp = () => {
+    try {
+      window.localStorage.clear();
+      window.sessionStorage.clear();
+      if ("caches" in window) {
+        caches.keys().then((names) => {
+          names.forEach((name) => caches.delete(name));
+        });
+      }
+    } catch {
+      // ignore
+    }
+    window.location.href = window.location.origin + "/?clearcache=" + Date.now();
+  };
+
   const aiBannerText =
     aiMode === "user"
       ? "AI assistant: on (using your key)"
@@ -385,6 +400,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       Apply manual AQI
                     </Button>
                   </div>
+
+                  <div className="border-t border-rule pt-3">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={handleResetApp}
+                    >
+                      Clear Cache &amp; Reset Storage
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -413,6 +438,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {item.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={handleResetApp}
+              className="font-medium text-primary underline underline-offset-4 hover:text-ink"
+            >
+              Clear Cache &amp; Reset
+            </button>
           </nav>
           <div className="space-y-1 border-t border-rule pt-3">
             <p>

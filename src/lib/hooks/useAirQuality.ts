@@ -26,16 +26,7 @@ export function useAirQuality(
   const [liveData, setLiveData] = useState<{
     reading: AirReading;
     forecast: HourlyForecastItem[];
-  } | null>(() => {
-    if (typeof window === "undefined") return null;
-    try {
-      const cached = window.sessionStorage.getItem("urban-air-live-cache");
-      if (cached) return JSON.parse(cached);
-    } catch {
-      // ignore
-    }
-    return null;
-  });
+  } | null>(null);
   const [liveStatus, setLiveStatus] = useState<"loading" | "ready" | "offline">(
     "ready"
   );
@@ -54,8 +45,9 @@ export function useAirQuality(
     const lat = Math.round(location.latitude * 100) / 100;
     const lon = Math.round(location.longitude * 100) / 100;
 
-    fetch(`/api/air?lat=${lat}&lon=${lon}`, {
+    fetch(`/api/air?lat=${lat}&lon=${lon}&_t=${Date.now()}`, {
       signal: controller.signal,
+      cache: "no-store",
     })
       .then(async (res) => {
         if (!res.ok) throw new Error("offline");
@@ -68,14 +60,6 @@ export function useAirQuality(
         if (!controller.signal.aborted) {
           setLiveData(data);
           setLiveStatus("ready");
-          try {
-            window.sessionStorage.setItem(
-              "urban-air-live-cache",
-              JSON.stringify(data)
-            );
-          } catch {
-            // ignore
-          }
         }
       })
       .catch((err) => {
