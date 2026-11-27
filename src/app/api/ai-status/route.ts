@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { hasServerGroqKey } from "@/lib/ai/groq";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const serverKey = process.env.GROQ_API_KEY?.trim();
-  const hasServerKey =
-    Boolean(serverKey) && serverKey !== "your_key_here" && serverKey!.length >= 10;
+  const hasServerKey = hasServerGroqKey();
 
   return NextResponse.json({
     mode: hasServerKey ? "server" : "off",

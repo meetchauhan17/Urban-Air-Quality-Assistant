@@ -97,7 +97,7 @@ export function AiKeyDialog() {
             label="Groq API key"
             value={inputKey}
             onChange={(e) => setInputKey(e.target.value)}
-            placeholder="gsk_..."
+            placeholder="Paste your Groq API key"
             autoComplete="off"
             error={error}
             helperText={

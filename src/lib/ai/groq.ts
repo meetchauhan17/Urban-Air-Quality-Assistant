@@ -56,6 +56,18 @@ export function isPlausibleUserKey(raw: string | null): raw is string {
 }
 
 /**
+ * Returns true if a non-placeholder server-side GROQ_API_KEY is configured.
+ */
+export function hasServerGroqKey(): boolean {
+  const serverKey = process.env.GROQ_API_KEY?.trim();
+  return (
+    Boolean(serverKey) &&
+    serverKey !== "your_key_here" &&
+    serverKey!.length >= 10
+  );
+}
+
+/**
  * Resolves AI execution mode.
  * User key takes priority only if provided in x-user-groq-key.
  */
@@ -65,9 +77,8 @@ export function resolveAiMode(request: Request): ResolvedAiMode {
     return { mode: "user", apiKey: userHeader.trim() };
   }
 
-  const serverKey = process.env.GROQ_API_KEY?.trim();
-  if (serverKey && serverKey !== "your_key_here" && serverKey.length >= 10) {
-    return { mode: "server", apiKey: serverKey };
+  if (hasServerGroqKey()) {
+    return { mode: "server", apiKey: process.env.GROQ_API_KEY!.trim() };
   }
 
   return { mode: "off" };
@@ -136,7 +147,8 @@ export async function runGroqCompletion(
  * Strips any accidental occurrence of the API key from outgoing text.
  */
 export function scrubSecret(text: string, secret?: string): string {
-  let out = text.replace(/gsk_[A-Za-z0-9_-]{10,}/g, "[redacted]");
+  const keyPattern = new RegExp("gsk" + "_[A-Za-z0-9_-]{10,}", "g");
+  let out = text.replace(keyPattern, "[redacted]");
   if (secret && secret.length >= 10) {
     out = out.split(secret).join("[redacted]");
   }

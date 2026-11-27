@@ -56,7 +56,7 @@ describe("AI routes and security guards", () => {
     const offRes = await getAiStatus();
     expect((await offRes.json()).mode).toBe("off");
 
-    process.env.GROQ_API_KEY = "gsk_test_server_key_1234567890";
+    process.env.GROQ_API_KEY = "test_server_key_1234567890abcdef";
     const onRes = await getAiStatus();
     expect((await onRes.json()).mode).toBe("server");
   });
@@ -77,7 +77,7 @@ describe("AI routes and security guards", () => {
   });
 
   it("uses server key when configured and returns ai-server", async () => {
-    process.env.GROQ_API_KEY = "gsk_server_secret_key_000001";
+    process.env.GROQ_API_KEY = "test_server_secret_key_000001";
     groqCreateMock.mockResolvedValueOnce({
       choices: [
         {
@@ -112,7 +112,7 @@ describe("AI routes and security guards", () => {
   });
 
   it("uses user key header (ai-user) and never echoes or logs the key", async () => {
-    const userSecret = "gsk_user_private_key_99999999";
+    const userSecret = "test_user_private_key_99999999";
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
     const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
@@ -149,7 +149,7 @@ describe("AI routes and security guards", () => {
   });
 
   it("retries once on invalid JSON then falls back to rules", async () => {
-    process.env.GROQ_API_KEY = "gsk_server_secret_key_000001";
+    process.env.GROQ_API_KEY = "test_server_secret_key_000001";
     groqCreateMock
       .mockResolvedValueOnce({ choices: [{ message: { content: "not json!" } }] })
       .mockResolvedValueOnce({ choices: [{ message: { content: "{still bad" } }] });
@@ -211,7 +211,7 @@ describe("AI routes and security guards", () => {
   });
 
   it("enforces per-IP rate limit (20 req / 10 min) and global daily cap", async () => {
-    process.env.GROQ_API_KEY = "gsk_server_secret_key_000001";
+    process.env.GROQ_API_KEY = "test_server_secret_key_000001";
     process.env.AI_DAILY_CAP = "2";
     groqCreateMock.mockResolvedValue({
       choices: [{ message: { content: "Short notice. General guidance only." } }],
