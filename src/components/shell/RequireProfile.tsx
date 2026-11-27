@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { Button, Callout } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { useAppState } from "@/components/shell/AppStateProvider";
 import { saveProfile } from "@/lib/storage/profileStore";
 import { Profile } from "@/lib/domain";
@@ -47,51 +47,41 @@ const DEMO_PROFILE: Profile = {
 
 export function RequireProfile({ children }: { children: React.ReactNode }) {
   const { hasProfile, announce } = useAppState();
-  const [guestBypass, setGuestBypass] = useState(false);
 
   const handleLoadDemo = () => {
     saveProfile(DEMO_PROFILE);
     announce("Loaded sample household profile with child asthma sensitivity.");
-    window.location.reload();
   };
 
-  if (!hasProfile && !guestBypass) {
-    return (
-      <div className="mx-auto max-w-2xl space-y-6 py-8">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-ink">
-            Personalise your advice
-          </h1>
-          <p className="text-secondary">
-            Urban air guidance is much more accurate when tuned to your household&apos;s
-            sensitivities, room sizes, and daily commute.
-          </p>
-        </div>
-
-        <Callout tone="info" title="Explore with sample data or customize">
-          <p className="mb-4">
-            You can load a ready-made sample family profile in one click, continue in
-            guest preview mode, or complete the 1-minute setup wizard.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button variant="primary" onClick={handleLoadDemo}>
-              Load Sample Profile (1-Click Demo)
-            </Button>
-            <Button variant="secondary" onClick={() => setGuestBypass(true)}>
-              Continue in Guest Mode
+  return (
+    <div className="space-y-6">
+      {!hasProfile && (
+        <aside
+          aria-label="Personalise household profile"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-rule bg-alt-surface/60 px-5 py-4"
+        >
+          <div className="space-y-0.5">
+            <p className="text-sm font-bold text-ink">
+              Showing general adult guidance
+            </p>
+            <p className="text-xs text-secondary">
+              Tailor thresholds for children, asthma, room CADR, and commute in 1 minute (saved locally on your device).
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Button variant="secondary" size="sm" onClick={handleLoadDemo}>
+              Load Demo Family
             </Button>
             <Link
               href="/setup"
-              className="inline-flex min-h-[44px] items-center rounded-[0px] border border-rule bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:bg-alt-surface"
+              className="inline-flex min-h-[40px] items-center justify-center rounded-[0px] bg-primary px-4 py-2 text-xs font-semibold text-primary-ink hover:bg-primary-hover"
             >
-              Start Setup Wizard
+              Personalise Profile →
             </Link>
           </div>
-        </Callout>
-      </div>
-    );
-  }
-
-  return <>{children}</>;
+        </aside>
+      )}
+      {children}
+    </div>
+  );
 }
-

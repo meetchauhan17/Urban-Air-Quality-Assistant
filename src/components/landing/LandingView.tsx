@@ -6,7 +6,7 @@ import { useAppState, scenarioLabel } from "@/components/shell";
 import { AqiBadge } from "@/components/ui";
 import { generateRoutine } from "@/lib/engine/routines";
 
-// Mechanism 2: 3D glossy pebble section markers
+// Mechanism 2: Consistent architectural section markers with domain icons
 function SectionMarker({
   hue = "teal",
   title,
@@ -14,27 +14,47 @@ function SectionMarker({
   hue: "teal" | "purple" | "amber" | "emerald" | "indigo" | "rose";
   title: string;
 }) {
-  const gradientMap = {
-    teal: "linear-gradient(135deg, #4dd0e1 0%, #1f787a 45%, #0d4648 100%)",
-    purple: "linear-gradient(135deg, #ba68c8 0%, #7b1fa2 45%, #4a148c 100%)",
-    amber: "linear-gradient(135deg, #ffd54f 0%, #ff8f00 45%, #e65100 100%)",
-    emerald: "linear-gradient(135deg, #81c784 0%, #2e7d32 45%, #1b5e20 100%)",
-    indigo: "linear-gradient(135deg, #7986cb 0%, #3949ab 45%, #1a237e 100%)",
-    rose: "linear-gradient(135deg, #e57373 0%, #c2185b 45%, #880e4f 100%)",
+  const colorMap = {
+    teal: "bg-[#1f787a] text-[#fcfcfd]",
+    purple: "bg-[#5b21b6] text-[#fcfcfd]",
+    amber: "bg-[#c54b16] text-[#fcfcfd]",
+    emerald: "bg-[#1b5e20] text-[#fcfcfd]",
+    indigo: "bg-[#1e3a8a] text-[#fcfcfd]",
+    rose: "bg-[#9f1239] text-[#fcfcfd]",
   };
 
   return (
     <div
       role="img"
       aria-label={`${title} section marker`}
-      className="relative mb-3 inline-flex h-11 w-11 items-center justify-center rounded-[14px] transition-transform duration-300 hover:scale-105"
-      style={{
-        background: gradientMap[hue],
-        boxShadow:
-          "inset 2px 2px 4px rgba(255,255,255,0.7), inset -2px -2px 4px rgba(0,0,0,0.35), 0 10px 20px -3px rgba(20,19,20,0.24)",
-      }}
+      className={`mb-1 inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-black/15 shadow-sm ${colorMap[hue]}`}
     >
-      <div className="absolute top-1.5 left-2 h-2.5 w-4 rounded-full bg-white/40 blur-[0.5px]" />
+      <svg
+        width="18"
+        height="18"
+        className="h-4.5 w-4.5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth="2"
+        aria-hidden="true"
+      >
+        {hue === "teal" && (
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+        )}
+        {hue === "purple" && (
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        )}
+        {hue === "amber" && (
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        )}
+        {hue === "emerald" && (
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        )}
+        {(hue === "indigo" || hue === "rose") && (
+          <path strokeLinecap="round" strokeLinejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        )}
+      </svg>
     </div>
   );
 }
@@ -163,7 +183,7 @@ export function LandingView() {
   return (
     <div className="min-h-screen bg-[#f1e7df] text-[#000000] selection:bg-[#1f787a] selection:text-[#fcfcfd]">
       {/* SECTION 1: Site Header */}
-      <header className="sticky top-0 z-50 border-b border-[#d2c8c1] bg-[#f1e7df]">
+      <header className="border-b border-[#d2c8c1] bg-[#f1e7df]">
         <div className="mx-auto flex max-w-[1376px] items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-[#000000]">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#141314] text-[#fcfcfd]">
@@ -177,15 +197,15 @@ export function LandingView() {
           {/* Desktop Nav */}
           <nav className="hidden items-center gap-7 md:flex">
             <a href="#features" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">Features</a>
-            <a href="#process" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">36h Engine</a>
-            <a href="#testimonials" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">Clinical Proof</a>
+            <a href="#process" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">How It Works</a>
+            <a href="#testimonials" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">Evidence</a>
             <a href="#pricing" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">Access Plans</a>
-            <Link href="/today" className="text-sm font-semibold text-[#c54b16] hover:underline underline-offset-4">App Dashboard</Link>
+            <a href="#faq" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">FAQ</a>
           </nav>
 
-          <div className="hidden items-center gap-4 md:flex">
-            <Link href="/today" className="text-sm font-medium text-[#1d1d1d] hover:text-[#000000]">
-              Live Map
+          <div className="hidden items-center gap-5 md:flex">
+            <Link href="/today" className="text-sm font-semibold text-[#1d1d1d] hover:text-[#c54b16]">
+              Today&apos;s Plan
             </Link>
             <Link
               href="/setup"
@@ -198,11 +218,11 @@ export function LandingView() {
           {/* Mobile Menu Button */}
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-[#d2c8c1] md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-[0px] border border-[#d2c8c1] bg-[#e8ded7] md:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
           >
-            <svg width="24" height="24" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg width="24" height="24" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               {mobileMenuOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
               ) : (
@@ -217,12 +237,12 @@ export function LandingView() {
           <div className="border-b border-[#d2c8c1] bg-[#e8ded7] px-6 py-4 md:hidden">
             <nav className="flex flex-col gap-3">
               <a href="#features" onClick={() => setMobileMenuOpen(false)} className="text-base font-medium text-[#1d1d1d]">Features</a>
-              <a href="#process" onClick={() => setMobileMenuOpen(false)} className="text-base font-medium text-[#1d1d1d]">36h Engine</a>
-              <a href="#testimonials" onClick={() => setMobileMenuOpen(false)} className="text-base font-medium text-[#1d1d1d]">Clinical Proof</a>
-              <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="text-base font-medium text-[#1d1d1d]">Pricing</a>
-              <Link href="/today" onClick={() => setMobileMenuOpen(false)} className="text-base font-medium text-[#1f787a]">App Dashboard</Link>
+              <a href="#process" onClick={() => setMobileMenuOpen(false)} className="text-base font-medium text-[#1d1d1d]">How It Works</a>
+              <a href="#testimonials" onClick={() => setMobileMenuOpen(false)} className="text-base font-medium text-[#1d1d1d]">Evidence</a>
+              <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="text-base font-medium text-[#1d1d1d]">Access Plans</a>
+              <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-base font-medium text-[#1d1d1d]">FAQ</a>
               <div className="flex flex-col gap-2 pt-2">
-                <Link href="/today" onClick={() => setMobileMenuOpen(false)} className="py-2 text-sm font-medium">Live Map</Link>
+                <Link href="/today" onClick={() => setMobileMenuOpen(false)} className="py-2 text-sm font-semibold text-[#1d1d1d]">Today&apos;s Plan</Link>
                 <Link
                   href="/setup"
                   onClick={() => setMobileMenuOpen(false)}
@@ -920,7 +940,7 @@ export function LandingView() {
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-[#000000]">Platform</div>
               <ul className="mt-4 space-y-2 text-xs text-[#3f3e3e]">
-                <li><Link href="/today" className="hover:text-[#c54b16]">Live Air Map</Link></li>
+                <li><Link href="/today" className="hover:text-[#c54b16]">Today&apos;s Air Plan</Link></li>
                 <li><Link href="/routines" className="hover:text-[#c54b16]">Daily Routines</Link></li>
                 <li><Link href="/indoor" className="hover:text-[#c54b16]">CADR Calculator</Link></li>
                 <li><Link href="/alternatives" className="hover:text-[#c54b16]">Commute Alternatives</Link></li>
