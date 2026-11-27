@@ -48,6 +48,27 @@ export default function HomePage() {
 
   return (
     <div className="space-y-6">
+      {/* Landing Page Feature Banner */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-primary/30 bg-primary/10 p-4">
+        <div className="space-y-1">
+          <span className="inline-block rounded bg-primary px-2 py-0.5 text-xs font-bold text-primary-ink">
+            NEW
+          </span>
+          <h2 className="text-base font-bold text-ink">
+            AeroPure Official Landing Page &amp; Product Overview
+          </h2>
+          <p className="text-sm text-secondary">
+            View the complete 10-section presentation of our 36-hour exposure engine, CADR room calculator, and clinical evidence.
+          </p>
+        </div>
+        <Link
+          href="/landing"
+          className="inline-flex min-h-[44px] items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-ink hover:bg-primary-hover"
+        >
+          Explore Landing Page →
+        </Link>
+      </div>
+
       {/* Hero */}
       <Card as="section" padding="lg" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">

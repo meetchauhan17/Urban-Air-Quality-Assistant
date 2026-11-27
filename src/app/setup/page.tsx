@@ -392,12 +392,56 @@ function SetupWizard() {
     router.push("/today");
   };
 
+  const handleLoadDemo = () => {
+    const demo: Profile = {
+      location: { label: "New Delhi, India", latitude: 28.61, longitude: 77.21 },
+      household: {
+        members: [
+          { role: "adult", conditions: [] },
+          { role: "child", conditions: ["asthma"] },
+          { role: "adult", conditions: [] },
+        ],
+        hasPets: false,
+      },
+      home: {
+        type: "apartment",
+        floor: 3,
+        roomsCount: 3,
+        mainRoomAreaSqm: 22,
+        ceilingHeightM: 2.7,
+        windowsFacingRoad: true,
+        hasPurifier: true,
+        purifierCadrM3h: 220,
+        hasExhaustFanInKitchen: true,
+      },
+      lifestyle: {
+        commuteMode: "metro",
+        commuteKmOneWay: 8,
+        schoolRun: true,
+        cookingFuel: "lpg",
+        heating: "none",
+        outdoorExerciseHabit: "daily",
+        dailyOutdoorHours: 1.5,
+        budget: "medium",
+      },
+      updatedAt: new Date().toISOString(),
+    };
+    saveProfile(demo);
+    announce("Loaded sample household profile");
+    router.push("/today");
+  };
+
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold text-ink">
-          {profile ? "Edit your household profile" : "Set up your household profile"}
-        </h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-3xl font-bold text-ink">
+            {profile ? "Edit your household profile" : "Set up your household profile"}
+          </h1>
+          <Button variant="secondary" size="sm" onClick={handleLoadDemo}>
+            1-Click Demo Profile
+          </Button>
+        </div>
         <p className="prose-width text-secondary">
           Saved only in this browser on your device. We never ask for names or
           street addresses.

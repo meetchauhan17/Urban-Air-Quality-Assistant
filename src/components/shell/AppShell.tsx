@@ -13,6 +13,7 @@ import { AirDataMode } from "@/lib/hooks/useAirQuality";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/landing", label: "Overview" },
   { href: "/setup", label: "Setup" },
   { href: "/today", label: "Today" },
   { href: "/routines", label: "Routines" },
@@ -117,6 +118,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       { timeout: 8000 }
     );
   };
+
+  if (pathname === "/landing") {
+    return (
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-ground text-ink">
