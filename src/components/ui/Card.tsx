@@ -1,7 +1,7 @@
 import React from "react";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  as?: "div" | "section" | "article";
+  as?: "div" | "section" | "article" | "aside";
   padding?: "sm" | "md" | "lg";
 }
 
