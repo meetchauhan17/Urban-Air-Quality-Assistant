@@ -159,8 +159,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Always-visible AI status banner */}
-      <div className="ai-banner border-b border-rule bg-surface px-4 py-2 text-sm">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+      <div className="ai-banner border-b border-rule bg-alt-surface/60 px-6 py-2 text-xs">
+        <div className="mx-auto flex max-w-[1376px] flex-wrap items-center justify-between gap-2">
           <p className="font-medium text-ink">{aiBannerText}</p>
           <Button variant="secondary" size="sm" onClick={openKeyDialog}>
             {aiMode === "user"
@@ -173,19 +173,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Header & Navigation */}
-      <header className="border-b border-rule bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-3">
+      <header className="sticky top-0 z-40 border-b border-rule bg-ground">
+        <div className="mx-auto max-w-[1376px] px-6 py-3.5">
           <div className="flex items-center justify-between gap-4">
             <Link
               href="/"
-              className="text-lg font-bold tracking-tight text-ink hover:text-primary"
+              className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-ink hover:text-primary"
             >
-              Urban Air Quality Assistant
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#141314] text-[#fcfcfd]">
+                <svg width="20" height="20" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                </svg>
+              </div>
+              <span>AeroPure</span>
+              <span className="hidden text-xs font-medium text-secondary sm:inline">
+                · Urban Air Quality Assistant
+              </span>
             </Link>
 
             <button
               type="button"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-rule bg-surface px-3 py-2 text-sm font-medium text-ink md:hidden"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[0px] border border-rule bg-alt-surface px-3 py-2 text-sm font-semibold text-ink md:hidden"
               aria-expanded={menuOpen}
               aria-controls="primary-nav"
               onClick={() => setMenuOpen((o) => !o)}
@@ -200,7 +208,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             aria-label="Primary navigation"
             className={`${
               menuOpen ? "mt-3 flex border-t border-rule pt-3" : "hidden"
-            } flex-col gap-1 md:mt-2 md:flex md:flex-row md:flex-wrap md:border-t-0 md:pt-0`}
+            } flex-col gap-1 md:mt-2.5 md:flex md:flex-row md:flex-wrap md:border-t-0 md:pt-0`}
           >
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href;
@@ -210,10 +218,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
-                  className={`inline-flex min-h-[44px] items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-fast ${
+                  className={`inline-flex min-h-[40px] items-center rounded-[0px] px-3 py-1.5 text-sm font-semibold transition-colors duration-fast ${
                     active
                       ? "bg-primary text-primary-ink"
-                      : "text-secondary hover:bg-ground hover:text-ink"
+                      : "text-secondary hover:bg-alt-surface hover:text-ink"
                   }`}
                 >
                   {item.label}
@@ -225,8 +233,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Air status strip */}
-      <div className="air-strip border-b border-rule bg-ground px-4 py-3">
-        <div className="mx-auto max-w-6xl space-y-3">
+      <div className="air-strip border-b border-rule bg-alt-surface/40 px-6 py-3">
+        <div className="mx-auto max-w-[1376px] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-semibold text-ink">{location.label}</span>
@@ -418,13 +426,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Main page content */}
-      <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+      <main id="main-content" className="mx-auto w-full max-w-[1376px] flex-1 px-6 py-8">
         {children}
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-rule bg-surface px-4 py-6 text-sm text-secondary">
-        <div className="mx-auto max-w-6xl space-y-4">
+      <footer className="border-t border-rule bg-alt-surface/60 px-6 py-8 text-sm text-secondary">
+        <div className="mx-auto max-w-[1376px] space-y-4">
           <nav
             aria-label="Footer navigation"
             className="flex flex-wrap gap-x-4 gap-y-2"

@@ -8,15 +8,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand palette (WCAG AA verified)
-        ground: "#F7FAF9",
+        // Unified AeroPure palette (WCAG AA verified)
+        ground: "#F1E7DF",
+        "alt-surface": "#E8DED7",
         surface: "#FFFFFF",
-        ink: "#14211F",
-        secondary: "#3F5450",
-        rule: "#C9D6D2",
-        primary: "#0F766E",
-        "primary-hover": "#0D645D",
-        "primary-ink": "#FFFFFF",
+        ink: "#141314",
+        secondary: "#3F3E3E",
+        rule: "#D2C8C1",
+        primary: "#C54B16",
+        "primary-hover": "#A83E10",
+        "primary-ink": "#FCFCFD",
+        accent: "#1F787A",
         focus: "#1D4ED8",
         // AQI bands (US AQI) — WCAG AA verified background tint / border / text
         "aqi-good-bg": "#E8F5E9",
@@ -57,13 +59,13 @@ const config: Config = {
         ],
       },
       fontSize: {
-        body: ["17px", { lineHeight: "1.5" }],
+        body: ["16px", { lineHeight: "1.5" }],
       },
       maxWidth: {
         prose: "70ch",
       },
       borderRadius: {
-        card: "12px",
+        card: "8px",
       },
       transitionDuration: {
         fast: "150ms",

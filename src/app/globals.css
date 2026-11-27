@@ -10,14 +10,16 @@ svg {
 }
 
 :root {
-  --color-ground: #F7FAF9;
+  --color-ground: #F1E7DF;
+  --color-alt-surface: #E8DED7;
   --color-surface: #FFFFFF;
-  --color-ink: #14211F;
-  --color-secondary: #3F5450;
-  --color-rule: #C9D6D2;
-  --color-primary: #0F766E;
-  --color-primary-hover: #0D645D;
-  --color-primary-ink: #FFFFFF;
+  --color-ink: #141314;
+  --color-secondary: #3F3E3E;
+  --color-rule: #D2C8C1;
+  --color-primary: #C54B16;
+  --color-primary-hover: #A83E10;
+  --color-primary-ink: #FCFCFD;
+  --color-accent: #1F787A;
   --color-focus: #1D4ED8;
 
   /* AQI bands (WCAG AA verified) */
@@ -47,13 +49,13 @@ svg {
 }
 
 html {
-  font-size: 17px;
+  font-size: 16px;
   color: var(--color-ink);
   background-color: var(--color-ground);
 }
 
 body {
-  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: 'Host Grotesk', var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   line-height: 1.5;
   color: var(--color-ink);
   background-color: var(--color-ground);
@@ -92,7 +94,7 @@ body {
   background: var(--color-primary);
   color: var(--color-primary-ink);
   z-index: 9999;
-  border-radius: 6px;
+  border-radius: 0px;
   font-weight: 600;
 }
 

@@ -163,11 +163,11 @@ export function LandingView() {
   return (
     <div className="min-h-screen bg-[#f1e7df] text-[#000000] selection:bg-[#1f787a] selection:text-[#fcfcfd]">
       {/* SECTION 1: Site Header */}
-      <header className="sticky top-0 z-50 border-b border-[#d2c8c1]/50 bg-[#f1e7df]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-[#d2c8c1] bg-[#f1e7df]">
         <div className="mx-auto flex max-w-[1376px] items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-[#000000]">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#141314] text-[#fcfcfd]">
-              <svg width="20" height="20" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg width="20" height="20" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
               </svg>
             </div>
@@ -175,29 +175,21 @@ export function LandingView() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav className="hidden items-center gap-7 md:flex">
             <a href="#features" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">Features</a>
             <a href="#process" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">36h Engine</a>
             <a href="#testimonials" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">Clinical Proof</a>
-            <a href="#pricing" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">Pricing</a>
-            <Link href="/today" className="text-sm font-medium text-[#1f787a] hover:text-[#c54b16]">App Dashboard</Link>
+            <a href="#pricing" className="text-sm font-medium text-[#1d1d1d] hover:text-[#c54b16]">Access Plans</a>
+            <Link href="/today" className="text-sm font-semibold text-[#c54b16] hover:underline underline-offset-4">App Dashboard</Link>
           </nav>
 
           <div className="hidden items-center gap-4 md:flex">
-            <button
-              type="button"
-              onClick={handleClearCache}
-              title="Clear all stored data and refresh"
-              className="text-xs font-semibold text-[#3f3e3e] underline underline-offset-4 hover:text-[#c54b16]"
-            >
-              Clear Cache
-            </button>
             <Link href="/today" className="text-sm font-medium text-[#1d1d1d] hover:text-[#000000]">
               Live Map
             </Link>
             <Link
               href="/setup"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[0px] bg-[#c54b16] px-5 py-2.5 text-sm font-semibold text-[#fcfcfd] transition-opacity hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[0px] bg-[#c54b16] px-5 py-2.5 text-sm font-semibold text-[#fcfcfd] transition-colors hover:bg-[#a83e10]"
             >
               Launch App
             </Link>
@@ -288,7 +280,7 @@ export function LandingView() {
                   <img src="/wireframe/people/people-face-1.webp" alt="User 3" className="h-8 w-8 rounded-full border-2 border-[#f1e7df] object-cover" />
                 </div>
                 <p className="text-xs font-medium text-[#3f3e3e]">
-                  Used by 3,200 teams • Validated against US EPA AQI standards across 18 metro air basins.
+                  Trusted by 3,200 households • Validated against US EPA AQI standards across 18 metro air basins.
                 </p>
               </div>
 
@@ -698,11 +690,11 @@ export function LandingView() {
                 <div className="mt-4 flex items-center gap-3">
                   <img
                     src="/wireframe/people/people-face-2.webp"
-                    alt="Diego Marlow"
+                    alt="Marcus Vance"
                     className="h-10 w-10 rounded-full object-cover border border-[#d2c8c1]"
                   />
                   <div>
-                    <div className="text-xs font-bold">Diego Marlow / Marcus Vance</div>
+                    <div className="text-xs font-bold">Marcus Vance</div>
                     <div className="text-[11px] text-[#3f3e3e]">Commuter &amp; Parent of Child with Asthma</div>
                   </div>
                 </div>
@@ -716,11 +708,11 @@ export function LandingView() {
                 <div className="mt-4 flex items-center gap-3">
                   <img
                     src="/wireframe/people/people-face-3.webp"
-                    alt="Ruth Achebe"
+                    alt="Sarah Lin"
                     className="h-10 w-10 rounded-full object-cover border border-[#d2c8c1]"
                   />
                   <div>
-                    <div className="text-xs font-bold">Ruth Achebe / Sarah Lin</div>
+                    <div className="text-xs font-bold">Sarah Lin</div>
                     <div className="text-[11px] text-[#3f3e3e]">Campus Facilities Director &amp; Safety Coordinator</div>
                   </div>
                 </div>
@@ -730,33 +722,33 @@ export function LandingView() {
         </div>
       </section>
 
-      {/* SECTION 7: Pricing (3 Inset Cards) */}
+      {/* SECTION 7: Access Tiers (3 Inset Cards) */}
       <section id="pricing" className="border-t border-[#d2c8c1] bg-[#e8ded7]/40 py-24 px-6">
         <div className="mx-auto max-w-[1376px] space-y-16">
           <SectionHeader
             markerHue="emerald"
-            headingLine1="Plans that grow"
-            headingLine2="with your team"
-            actionLabel="Compare plans →"
+            headingLine1="Plans engineered"
+            headingLine2="for individuals and cities"
+            actionLabel="Compare capabilities →"
             actionHref="/setup"
           />
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {/* Free Plan */}
-            <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-8 flex flex-col justify-between">
+            {/* Citizen Free Plan */}
+            <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-8 flex flex-col justify-between shadow-sm">
               <div>
                 <h3 className="text-lg font-bold text-[#000000]">Citizen Free</h3>
                 <div className="mt-4 flex items-baseline">
                   <span className="text-4xl font-extrabold text-[#000000]">$0</span>
-                  <span className="ml-1 text-xs text-[#3f3e3e]">/ seat</span>
+                  <span className="ml-1.5 text-xs text-[#3f3e3e]">/ forever</span>
                 </div>
-                <p className="mt-2 text-xs text-[#3f3e3e]">Essential air quality protection for individuals.</p>
+                <p className="mt-2 text-xs text-[#3f3e3e]">Essential daily air quality protection for individuals and families.</p>
 
                 <ul className="mt-6 space-y-3 text-sm text-[#1d1d1d]">
                   <li className="flex items-center gap-2">✓ Real-time local AQI tracking</li>
-                  <li className="flex items-center gap-2">✓ 12-hour basic forecast</li>
-                  <li className="flex items-center gap-2">✓ Single-room CADR calculator</li>
-                  <li className="flex items-center gap-2">✓ 100% private local storage</li>
+                  <li className="flex items-center gap-2">✓ 12-hour basic clean-air forecast</li>
+                  <li className="flex items-center gap-2">✓ Single-room CADR purifier sizing</li>
+                  <li className="flex items-center gap-2">✓ 100% private local browser storage</li>
                 </ul>
               </div>
 
@@ -764,52 +756,52 @@ export function LandingView() {
                 href="/setup"
                 className="mt-8 block w-full rounded-[0px] border border-[#d2c8c1] bg-[#e8ded7] py-3 text-center text-sm font-semibold text-[#1d1d1d] hover:bg-[#dec8bc]"
               >
-                Choose plan
+                Start free setup
               </Link>
             </div>
 
-            {/* Team Plan (Highlighted) */}
+            {/* Pro Commuter Plan (Highlighted) */}
             <div className="relative rounded-[8px] border-2 border-[#c54b16] bg-white p-8 shadow-xl flex flex-col justify-between">
               <span className="absolute -top-3 right-6 rounded-full bg-[#141314] px-3 py-0.5 text-xs font-bold text-[#fcfcfd]">
-                Popular
+                Recommended
               </span>
               <div>
                 <h3 className="text-lg font-bold text-[#000000]">Pro Commuter</h3>
                 <div className="mt-4 flex items-baseline">
                   <span className="text-4xl font-extrabold text-[#000000]">$12</span>
-                  <span className="ml-1 text-xs text-[#3f3e3e]">/ seat</span>
+                  <span className="ml-1.5 text-xs text-[#3f3e3e]">/ month</span>
                 </div>
-                <p className="mt-2 text-xs text-[#3f3e3e]">Complete predictive defense for vulnerable families.</p>
+                <p className="mt-2 text-xs text-[#3f3e3e]">Complete predictive defense for vulnerable households.</p>
 
                 <ul className="mt-6 space-y-3 text-sm text-[#1d1d1d]">
                   <li className="flex items-center gap-2">✓ <strong>Full 36-hour clean window engine</strong></li>
                   <li className="flex items-center gap-2">✓ Multi-room CADR &amp; airing modeling</li>
-                  <li className="flex items-center gap-2">✓ 28 transit route alternatives &amp; CO2e ledger</li>
-                  <li className="flex items-center gap-2">✓ Offline scenario simulations &amp; AI synthesis</li>
+                  <li className="flex items-center gap-2">✓ 28 transit corridor comparisons &amp; CO2e ledger</li>
+                  <li className="flex items-center gap-2">✓ Offline scenario simulation &amp; AI summaries</li>
                   <li className="flex items-center gap-2">✓ Sensitive cohort alert overrides</li>
                 </ul>
               </div>
 
               <Link
                 href="/setup"
-                className="mt-8 block w-full rounded-[0px] bg-[#c54b16] py-3 text-center text-sm font-semibold text-[#fcfcfd] transition-opacity hover:opacity-90"
+                className="mt-8 block w-full rounded-[0px] bg-[#c54b16] py-3 text-center text-sm font-semibold text-[#fcfcfd] transition-colors hover:bg-[#a83e10]"
               >
-                Start free trial
+                Launch guided setup
               </Link>
             </div>
 
-            {/* Business Plan */}
-            <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-8 flex flex-col justify-between">
+            {/* Municipal & Schools Plan */}
+            <div className="rounded-[8px] border border-[#d2c8c1] bg-white p-8 flex flex-col justify-between shadow-sm">
               <div>
-                <h3 className="text-lg font-bold text-[#000000]">Business</h3>
+                <h3 className="text-lg font-bold text-[#000000]">Municipal &amp; Schools</h3>
                 <div className="mt-4 flex items-baseline">
-                  <span className="text-4xl font-extrabold text-[#000000]">$24</span>
-                  <span className="ml-1 text-xs text-[#3f3e3e]">/ seat</span>
+                  <span className="text-4xl font-extrabold text-[#000000]">$79</span>
+                  <span className="ml-1.5 text-xs text-[#3f3e3e]">/ month</span>
                 </div>
-                <p className="mt-2 text-xs text-[#3f3e3e]">For schools, logistics, and municipal health networks.</p>
+                <p className="mt-2 text-xs text-[#3f3e3e]">For school districts, clinics, and city transit networks.</p>
 
                 <ul className="mt-6 space-y-3 text-sm text-[#1d1d1d]">
-                  <li className="flex items-center gap-2">✓ Multi-zone sensor integration</li>
+                  <li className="flex items-center gap-2">✓ Multi-zone campus sensor integration</li>
                   <li className="flex items-center gap-2">✓ Fleet-wide exposure logging</li>
                   <li className="flex items-center gap-2">✓ Automated community smog advisories</li>
                   <li className="flex items-center gap-2">✓ Priority atmospheric API access</li>
@@ -820,7 +812,7 @@ export function LandingView() {
                 href="/community"
                 className="mt-8 block w-full rounded-[0px] border border-[#d2c8c1] bg-[#e8ded7] py-3 text-center text-sm font-semibold text-[#1d1d1d] hover:bg-[#dec8bc]"
               >
-                Choose plan
+                Explore community tools
               </Link>
             </div>
           </div>
@@ -832,9 +824,9 @@ export function LandingView() {
         <div className="mx-auto max-w-[1376px] space-y-16">
           <SectionHeader
             markerHue="indigo"
-            headingLine1="Questions"
-            headingLine2="from admins"
-            actionLabel="Talk to sales →"
+            headingLine1="Frequently asked"
+            headingLine2="platform questions"
+            actionLabel="Community notices →"
             actionHref="/community"
           />
 
@@ -881,26 +873,26 @@ export function LandingView() {
           <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
             <div>
               <h2 className="text-3xl font-medium tracking-tight text-[#fcfcfd] sm:text-4xl lg:text-5xl">
-                Give your team
-                <span className="block text-white/80">a calmer week. Reclaim clean air.</span>
+                Reclaim clean air
+                <span className="block text-white/80">across every street and room.</span>
               </h2>
-              <p className="mt-2 text-sm text-white/60">
-                Join thousands of commuters, parents, and municipal leaders minimizing particulate exposure today.
+              <p className="mt-2 text-sm text-white/70">
+                Join commuters, families, schools, and respiratory clinics minimizing PM2.5 exposure today.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/setup"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-[0px] bg-[#c54b16] px-6 py-3 text-base font-semibold text-[#fcfcfd] hover:opacity-90"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-[0px] bg-[#c54b16] px-6 py-3 text-base font-semibold text-[#fcfcfd] transition-colors hover:bg-[#a83e10]"
               >
-                Start free
+                Start free setup
               </Link>
               <Link
                 href="/today"
                 className="inline-flex min-h-[48px] items-center justify-center rounded-[0px] border border-white/20 bg-white/10 px-6 py-3 text-base font-semibold text-[#fcfcfd] hover:bg-white/20"
               >
-                Book a demo
+                Explore live dashboard
               </Link>
             </div>
           </div>
@@ -926,7 +918,7 @@ export function LandingView() {
             </div>
 
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#000000]">Product</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#000000]">Platform</div>
               <ul className="mt-4 space-y-2 text-xs text-[#3f3e3e]">
                 <li><Link href="/today" className="hover:text-[#c54b16]">Live Air Map</Link></li>
                 <li><Link href="/routines" className="hover:text-[#c54b16]">Daily Routines</Link></li>
@@ -937,7 +929,7 @@ export function LandingView() {
             </div>
 
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#000000]">Customers</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#000000]">Science &amp; Community</div>
               <ul className="mt-4 space-y-2 text-xs text-[#3f3e3e]">
                 <li><Link href="/learn" className="hover:text-[#c54b16]">EPA US AQI Standards</Link></li>
                 <li><Link href="/learn" className="hover:text-[#c54b16]">WHO Particulate Guides</Link></li>
@@ -946,24 +938,24 @@ export function LandingView() {
               </ul>
             </div>
 
-              <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#000000]">Docs &amp; Data</div>
-                <ul className="mt-4 space-y-2 text-xs text-[#3f3e3e]">
-                  <li><a href="#about" className="hover:text-[#c54b16]">About AeroPure</a></li>
-                  <li><a href="#privacy" className="hover:text-[#c54b16]">Local Privacy First</a></li>
-                  <li><a href="#status" className="hover:text-[#c54b16]">Sensor Network Status</a></li>
-                  <li><a href="https://github.com/meetchauhan17/Urban-Air-Quality-Assistant" target="_blank" rel="noopener noreferrer" className="hover:text-[#c54b16]">GitHub Repository</a></li>
-                  <li className="pt-1">
-                    <button
-                      type="button"
-                      onClick={handleClearCache}
-                      className="text-xs font-semibold text-[#c54b16] underline underline-offset-4 hover:opacity-80"
-                    >
-                      Clear Cache &amp; Reset App ↺
-                    </button>
-                  </li>
-                </ul>
-              </div>
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#000000]">Data &amp; Privacy</div>
+              <ul className="mt-4 space-y-2 text-xs text-[#3f3e3e]">
+                <li><Link href="/setup" className="hover:text-[#c54b16]">Household Profile Setup</Link></li>
+                <li><Link href="/summary" className="hover:text-[#c54b16]">Export &amp; Print Plan</Link></li>
+                <li><Link href="/today" className="hover:text-[#c54b16]">Sensor Network Status</Link></li>
+                <li><a href="https://github.com/meetchauhan17/Urban-Air-Quality-Assistant" target="_blank" rel="noopener noreferrer" className="hover:text-[#c54b16]">GitHub Repository</a></li>
+                <li className="pt-1">
+                  <button
+                    type="button"
+                    onClick={handleClearCache}
+                    className="text-xs font-semibold text-[#c54b16] underline underline-offset-4 hover:opacity-80"
+                  >
+                    Clear Cache &amp; Reset App ↺
+                  </button>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div className="flex flex-col items-center justify-between gap-4 border-t border-[#d2c8c1] pt-8 text-xs text-[#3f3e3e] md:flex-row">

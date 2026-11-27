@@ -6,9 +6,9 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const padMap = {
-  sm: "p-3.5",
-  md: "p-5",
-  lg: "p-6",
+  sm: "p-4",
+  md: "p-6",
+  lg: "p-8",
 };
 
 export function Card({
@@ -20,7 +20,7 @@ export function Card({
 }: CardProps) {
   return (
     <Tag
-      className={`print-card rounded-card border border-rule bg-surface ${padMap[padding]} ${className}`}
+      className={`print-card rounded-card border border-rule bg-surface shadow-sm ${padMap[padding]} ${className}`}
       {...props}
     >
       {children}
