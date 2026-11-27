@@ -7,7 +7,7 @@ import { AppShell, AppStateProvider } from "@/components/shell";
 expect.extend(toHaveNoViolations);
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/",
+  usePathname: () => "/today",
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
 }));
 

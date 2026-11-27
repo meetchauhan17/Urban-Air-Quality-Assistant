@@ -119,7 +119,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     );
   };
 
-  if (pathname === "/landing") {
+  if (pathname === "/landing" || pathname === "/") {
     return (
       <main id="main-content" tabIndex={-1}>
         {children}
