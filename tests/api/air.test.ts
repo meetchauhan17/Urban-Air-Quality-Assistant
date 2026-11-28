@@ -1,10 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { GET as getAir } from "@/app/api/air/route";
 import { GET as getGeocode } from "@/app/api/geocode/route";
+import { GET as getWeather } from "@/app/api/weather/route";
 import { clearAirCacheForTest } from "@/lib/air/client";
 import { clearRateLimitsForTest } from "@/lib/server/rateLimit";
 
-describe("air and geocode API routes", () => {
+describe("air, weather, and geocode API routes", () => {
   beforeEach(() => {
     clearAirCacheForTest();
     clearRateLimitsForTest();
@@ -29,6 +30,10 @@ describe("air and geocode API routes", () => {
           pm10: 98.1,
           nitrogen_dioxide: 42.5,
           ozone: 31.2,
+          sulphur_dioxide: 18.4,
+          carbon_monoxide: 410,
+          dust: 12.6,
+          uv_index: 2.1,
         },
         hourly: {
           time: times,
@@ -45,6 +50,9 @@ describe("air and geocode API routes", () => {
     const body1 = await res1.json();
     expect(body1.reading.aqi).toBe(145);
     expect(body1.reading.category).toBe("unhealthy-for-sensitive-groups");
+    expect(body1.reading.so2).toBe(18.4);
+    expect(body1.reading.co).toBe(410);
+    expect(body1.reading.dust).toBe(12.6);
     expect(body1.reading.source).toBe("live");
     expect(body1.forecast).toHaveLength(36);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -81,10 +89,10 @@ describe("air and geocode API routes", () => {
     expect(body).toEqual({ code: "UPSTREAM_UNAVAILABLE" });
   });
 
-  it("geocodes valid query and rejects short query", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
+  it("geocodes valid query, falls back to Nominatim when Open-Meteo is empty, and rejects short query", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
         ok: true,
         json: async () => ({
           results: [
@@ -98,7 +106,26 @@ describe("air and geocode API routes", () => {
           ],
         }),
       })
-    );
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ results: [] }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => [
+          {
+            name: "Sector 62",
+            lat: "28.6211",
+            lon: "77.3643",
+            address: {
+              city: "Noida",
+              state: "Uttar Pradesh",
+              country: "India",
+            },
+          },
+        ],
+      });
+    vi.stubGlobal("fetch", fetchMock);
 
     const bad = await getGeocode(new Request("http://localhost/api/geocode?q=a"));
     expect(bad.status).toBe(400);
@@ -111,5 +138,72 @@ describe("air and geocode API routes", () => {
     expect(body.results).toEqual([
       { label: "Delhi, Delhi, India", latitude: 28.65, longitude: 77.23 },
     ]);
+
+    const fallback = await getGeocode(
+      new Request("http://localhost/api/geocode?q=Sector%2062%20Noida")
+    );
+    expect(fallback.status).toBe(200);
+    const fbBody = await fallback.json();
+    expect(fbBody.results[0]).toEqual({
+      label: "Sector 62, Uttar Pradesh, India",
+      latitude: 28.62,
+      longitude: 77.36,
+    });
+  });
+
+  it("reverse geocodes device coordinates using Nominatim / BigDataCloud fallback", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 503 })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          city: "Surat",
+          principalSubdivision: "Gujarat",
+          countryName: "India",
+        }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const res = await getGeocode(
+      new Request("http://localhost/api/geocode?lat=21.1702&lon=72.8311")
+    );
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.location).toEqual({
+      label: "Surat, Gujarat, India",
+      latitude: 21.17,
+      longitude: 72.83,
+    });
+  });
+
+  it("returns normalized weather & smog dispersion summary from /api/weather", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          current: {
+            time: "2026-11-28T23:45",
+            temperature_2m: 23.6,
+            relative_humidity_2m: 68,
+            wind_speed_10m: 4.2,
+            wind_direction_10m: 350,
+            precipitation: 0,
+          },
+        }),
+      })
+    );
+
+    const bad = await getWeather(new Request("http://localhost/api/weather?lat=999&lon=72"));
+    expect(bad.status).toBe(400);
+
+    const res = await getWeather(new Request("http://localhost/api/weather?lat=21.17&lon=72.83"));
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.weather.temperatureC).toBe(23.6);
+    expect(body.weather.windSpeedKmh).toBe(4.2);
+    expect(body.weather.windDirectionLabel).toBe("N");
+    expect(body.weather.dispersionSummary).toMatch(/Calm winds/i);
   });
 });

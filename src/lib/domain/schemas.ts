@@ -178,10 +178,25 @@ export const AirReadingSchema = z.object({
   pm10: z.number().finite().min(0).optional(),
   no2: z.number().finite().min(0).optional(),
   o3: z.number().finite().min(0).optional(),
+  so2: z.number().finite().min(0).optional(),
+  co: z.number().finite().min(0).optional(),
+  dust: z.number().finite().min(0).optional(),
+  uvIndex: z.number().finite().min(0).optional(),
   time: z.string(),
   source: AirSourceEnum,
 });
 export type AirReading = z.infer<typeof AirReadingSchema>;
+
+export const WeatherConditionsSchema = z.object({
+  temperatureC: z.number().finite(),
+  humidityPct: z.number().finite().min(0).max(100),
+  windSpeedKmh: z.number().finite().min(0),
+  windDirectionLabel: z.string(),
+  precipitationMm: z.number().finite().min(0),
+  dispersionSummary: z.string(),
+  time: z.string(),
+});
+export type WeatherConditions = z.infer<typeof WeatherConditionsSchema>;
 
 export const HourlyForecastItemSchema = z.object({
   time: z.string(),

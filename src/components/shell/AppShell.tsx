@@ -10,6 +10,7 @@ import {
 } from "@/components/shell/AppStateProvider";
 import { AiKeyDialog } from "@/components/shell/AiKeyDialog";
 import { AirDataMode } from "@/lib/hooks/useAirQuality";
+import { resolveGeolocationLocation } from "@/lib/location";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -42,6 +43,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setManualAqi,
     reading,
     airStatus,
+    refreshAir,
     aiMode,
     openKeyDialog,
     announcement,
@@ -99,14 +101,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
     setCityError(null);
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setLocation({
-          label: "My current area",
-          latitude: pos.coords.latitude,
-          longitude: pos.coords.longitude,
-        });
+      async (pos) => {
+        const resolved = await resolveGeolocationLocation(
+          pos.coords.latitude,
+          pos.coords.longitude
+        );
+        setLocation(resolved);
         setScenario("live");
-        announce("Updated location to your current area.");
+        announce(`Updated location to ${resolved.label}.`);
         setSwitcherOpen(false);
       },
       () => {
@@ -246,6 +248,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 see.
               </span>
               <div className="flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    refreshAir();
+                    announce("Retrying live air quality fetch.");
+                  }}
+                >
+                  Retry live data
+                </Button>
                 <Button
                   size="sm"
                   variant="secondary"

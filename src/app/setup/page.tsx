@@ -23,6 +23,7 @@ import {
   roundCoordinate,
 } from "@/lib/domain";
 import { saveProfile } from "@/lib/storage/profileStore";
+import { resolveGeolocationLocation } from "@/lib/location";
 import { useAppState } from "@/components/shell";
 import {
   Button,
@@ -236,13 +237,13 @@ function SetupWizard() {
     }
     setCityMsg(null);
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setLocation({
-          label: "My current area",
-          latitude: roundCoordinate(pos.coords.latitude),
-          longitude: roundCoordinate(pos.coords.longitude),
-        });
-        announce("Location coordinates filled from your device.");
+      async (pos) => {
+        const resolved = await resolveGeolocationLocation(
+          pos.coords.latitude,
+          pos.coords.longitude
+        );
+        setLocation(resolved);
+        announce(`Location updated to ${resolved.label}.`);
       },
       () => {
         setCityMsg("Could not read browser location. Search or pick a city instead.");

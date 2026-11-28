@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { searchLocations, UpstreamUnavailableError } from "@/lib/air/client";
+import {
+  reverseGeocode,
+  searchLocations,
+  UpstreamUnavailableError,
+} from "@/lib/air/client";
 import { checkRateLimit, getClientIp } from "@/lib/server/rateLimit";
 
 const GeocodeQuerySchema = z.object({
@@ -9,6 +13,11 @@ const GeocodeQuerySchema = z.object({
     .trim()
     .min(2, "Enter at least 2 characters")
     .max(80, "Search query is too long"),
+});
+
+const ReverseQuerySchema = z.object({
+  lat: z.coerce.number().finite().min(-90).max(90),
+  lon: z.coerce.number().finite().min(-180).max(180),
 });
 
 export async function GET(request: Request) {
@@ -22,6 +31,24 @@ export async function GET(request: Request) {
   }
 
   const { searchParams } = new URL(request.url);
+  const rawLat = searchParams.get("lat");
+  const rawLon = searchParams.get("lon");
+
+  if (rawLat !== null || rawLon !== null) {
+    const revParsed = ReverseQuerySchema.safeParse({ lat: rawLat, lon: rawLon });
+    if (!revParsed.success) {
+      return NextResponse.json(
+        { code: "INVALID_COORDINATES", message: "Valid latitude and longitude are required." },
+        { status: 400 }
+      );
+    }
+    const location = await reverseGeocode(
+      revParsed.data.lat,
+      revParsed.data.lon
+    );
+    return NextResponse.json({ location });
+  }
+
   const parsed = GeocodeQuerySchema.safeParse({ q: searchParams.get("q") ?? "" });
   if (!parsed.success) {
     return NextResponse.json(

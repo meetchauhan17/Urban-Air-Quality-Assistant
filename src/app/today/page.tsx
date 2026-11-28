@@ -26,7 +26,7 @@ export default function TodayPage() {
 }
 
 function TodayContent() {
-  const { location, scenario, reading, forecast, risk, windows } =
+  const { location, scenario, reading, weather, forecast, risk, windows } =
     useAppState();
 
   const pollutantRows: Array<Record<string, React.ReactNode>> = [];
@@ -60,6 +60,30 @@ function TodayContent() {
       value: `${reading.o3} µg/m³`,
       meaning:
         "Forms when sunlight reacts with vehicle and industrial fumes; typically peaks on warm afternoons.",
+    });
+  }
+  if (reading?.so2 !== undefined) {
+    pollutantRows.push({
+      pollutant: "SO₂ (Sulphur dioxide)",
+      value: `${reading.so2} µg/m³`,
+      meaning:
+        "Industrial and diesel combustion gas that can tighten airways rapidly for people with asthma.",
+    });
+  }
+  if (reading?.co !== undefined) {
+    pollutantRows.push({
+      pollutant: "CO (Carbon monoxide)",
+      value: `${reading.co} µg/m³`,
+      meaning:
+        "Colorless gas from congested traffic idling and incomplete indoor fuel burning.",
+    });
+  }
+  if (reading?.dust !== undefined) {
+    pollutantRows.push({
+      pollutant: "Mineral dust",
+      value: `${reading.dust} µg/m³`,
+      meaning:
+        "Airborne soil and construction dust that adds to particulate haze during dry wind spells.",
     });
   }
 
@@ -99,6 +123,19 @@ function TodayContent() {
             <li key={i}>{w}</li>
           ))}
         </ul>
+        {weather && (
+          <div className="rounded-lg border border-rule bg-ground px-4 py-3 text-sm text-ink">
+            <p className="font-medium">
+              Weather &amp; smog dispersion: {weather.temperatureC}°C · Wind{" "}
+              {weather.windSpeedKmh} km/h {weather.windDirectionLabel} ·
+              Humidity {weather.humidityPct}%
+              {weather.precipitationMm > 0
+                ? ` · Rain ${weather.precipitationMm} mm`
+                : ""}
+            </p>
+            <p className="mt-0.5 text-secondary">{weather.dispersionSummary}</p>
+          </div>
+        )}
       </Card>
 
       {/* Urgent callout when unhealthy or worse */}

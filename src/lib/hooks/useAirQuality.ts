@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { AirReading, HourlyForecastItem, Location } from "@/lib/domain";
+import {
+  AirReading,
+  HourlyForecastItem,
+  Location,
+  WeatherConditions,
+} from "@/lib/domain";
 import {
   buildManualAirData,
   buildScenarioAirData,
@@ -13,6 +18,7 @@ export type AirDataMode = ScenarioId | "manual";
 export interface UseAirQualityResult {
   reading: AirReading | null;
   forecast: HourlyForecastItem[];
+  weather: WeatherConditions | null;
   status: "loading" | "ready" | "offline";
   source: "live" | "scenario" | "manual";
   refresh: () => void;
@@ -27,8 +33,11 @@ export function useAirQuality(
     reading: AirReading;
     forecast: HourlyForecastItem[];
   } | null>(null);
+  const [weatherData, setWeatherData] = useState<WeatherConditions | null>(
+    null
+  );
   const [liveStatus, setLiveStatus] = useState<"loading" | "ready" | "offline">(
-    "ready"
+    "loading"
   );
   const [refreshTick, setRefreshTick] = useState(0);
 
@@ -44,8 +53,9 @@ export function useAirQuality(
 
     const lat = Math.round(location.latitude * 100) / 100;
     const lon = Math.round(location.longitude * 100) / 100;
+    const ts = Date.now();
 
-    fetch(`/api/air?lat=${lat}&lon=${lon}&_t=${Date.now()}`, {
+    fetch(`/api/air?lat=${lat}&lon=${lon}&_t=${ts}`, {
       signal: controller.signal,
       cache: "no-store",
     })
@@ -69,6 +79,28 @@ export function useAirQuality(
         }
       });
 
+    // Non-blocking free Open-Meteo weather dispersion call
+    fetch(`/api/weather?lat=${lat}&lon=${lon}&_t=${ts}`, {
+      signal: controller.signal,
+      cache: "no-store",
+    })
+      .then(async (res) => {
+        if (!res.ok) return null;
+        return (await res.json()) as { weather?: WeatherConditions };
+      })
+      .then((data) => {
+        if (
+          !controller.signal.aborted &&
+          data?.weather &&
+          typeof data.weather.windSpeedKmh === "number"
+        ) {
+          setWeatherData(data.weather);
+        }
+      })
+      .catch(() => {
+        // Optional weather context silently degrades if offline
+      });
+
     return () => {
       controller.abort();
     };
@@ -79,6 +111,7 @@ export function useAirQuality(
     return {
       reading: data.reading,
       forecast: data.forecast,
+      weather: null,
       status: "ready",
       source: "manual",
       refresh,
@@ -90,6 +123,7 @@ export function useAirQuality(
     return {
       reading: data.reading,
       forecast: data.forecast,
+      weather: null,
       status: "ready",
       source: "scenario",
       refresh,
@@ -99,6 +133,7 @@ export function useAirQuality(
   return {
     reading: liveData?.reading ?? null,
     forecast: liveData?.forecast ?? [],
+    weather: weatherData,
     status: liveStatus,
     source: "live",
     refresh,

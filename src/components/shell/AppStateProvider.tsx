@@ -16,6 +16,7 @@ import {
   HourlyForecastItem,
   Location,
   Profile,
+  WeatherConditions,
   roundCoordinate,
 } from "@/lib/domain";
 import { useProfile } from "@/lib/storage/profileStore";
@@ -45,6 +46,7 @@ export interface AppStateValue {
   setManualAqi: (aqi: number) => void;
   reading: AirReading | null;
   forecast: HourlyForecastItem[];
+  weather: WeatherConditions | null;
   airStatus: "loading" | "ready" | "offline";
   airSource: "live" | "scenario" | "manual";
   refreshAir: () => void;
@@ -310,6 +312,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setManualAqi,
     reading: air.reading,
     forecast: air.forecast,
+    weather: air.weather,
     airStatus: air.status,
     airSource: air.source,
     refreshAir: air.refresh,

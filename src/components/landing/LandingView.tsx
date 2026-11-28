@@ -22,6 +22,7 @@ export function LandingView() {
     hasProfile,
     location,
     reading,
+    weather,
     scenario,
     setScenario,
     risk,
@@ -111,6 +112,12 @@ export function LandingView() {
                   ? `PM2.5: ${reading.pm25} µg/m³`
                   : location.label}
               </p>
+              {weather && (
+                <p className="text-xs text-secondary">
+                  {weather.temperatureC}°C · Wind {weather.windSpeedKmh} km/h{" "}
+                  {weather.windDirectionLabel} · Humidity {weather.humidityPct}%
+                </p>
+              )}
             </div>
             <AqiBadge aqi={displayAqi} size="lg" />
           </div>
