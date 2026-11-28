@@ -221,13 +221,13 @@ function TodayContent() {
       <div className="flex flex-wrap gap-3">
         <Link
           href="/routines"
-          className="inline-flex min-h-[44px] items-center rounded-lg bg-primary px-4 py-2 text-base font-medium text-primary-ink hover:bg-primary-hover"
+          className="inline-flex min-h-[44px] items-center rounded-[0px] bg-primary px-5 py-2.5 text-base font-semibold text-primary-ink transition-colors duration-fast hover:bg-primary-hover"
         >
           Go to Today&apos;s Routine
         </Link>
         <Link
           href="/indoor"
-          className="inline-flex min-h-[44px] items-center rounded-lg border border-rule bg-surface px-4 py-2 text-base font-medium text-ink hover:bg-ground"
+          className="inline-flex min-h-[44px] items-center rounded-[0px] border border-rule bg-alt-surface px-5 py-2.5 text-base font-semibold text-ink transition-colors duration-fast hover:bg-[#dec8bc]"
         >
           Indoor Air &amp; Purifier Sizing
         </Link>

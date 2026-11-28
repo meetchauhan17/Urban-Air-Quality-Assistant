@@ -13,7 +13,6 @@ import { AirDataMode } from "@/lib/hooks/useAirQuality";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/landing", label: "Overview" },
   { href: "/setup", label: "Setup" },
   { href: "/today", label: "Today" },
   { href: "/routines", label: "Routines" },
@@ -56,21 +55,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [citySearching, setCitySearching] = useState(false);
   const [cityError, setCityError] = useState<string | null>(null);
   const [manualInput, setManualInput] = useState(String(manualAqi));
-
-  const handleResetApp = () => {
-    try {
-      window.localStorage.clear();
-      window.sessionStorage.clear();
-      if ("caches" in window) {
-        caches.keys().then((names) => {
-          names.forEach((name) => caches.delete(name));
-        });
-      }
-    } catch {
-      // ignore
-    }
-    window.location.href = window.location.origin + "/?clearcache=" + Date.now();
-  };
 
   const aiBannerText =
     aiMode === "user"
@@ -134,14 +118,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     );
   };
 
-  if (pathname === "/landing" || pathname === "/") {
-    return (
-      <main id="main-content" tabIndex={-1}>
-        {children}
-      </main>
-    );
-  }
-
   return (
     <div className="flex min-h-screen flex-col bg-ground text-ink">
       <a href="#main-content" className="skip-link">
@@ -159,7 +135,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Always-visible AI status banner */}
-      <div className="ai-banner border-b border-rule bg-alt-surface/60 px-6 py-2 text-xs">
+      <div className="ai-banner border-b border-rule bg-alt-surface/60 px-4 py-2 text-xs sm:px-6">
         <div className="mx-auto flex max-w-[1376px] flex-wrap items-center justify-between gap-2">
           <p className="font-medium text-ink">{aiBannerText}</p>
           <Button variant="secondary" size="sm" onClick={openKeyDialog}>
@@ -174,7 +150,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Header & Navigation */}
       <header className="border-b border-rule bg-ground">
-        <div className="mx-auto max-w-[1376px] px-6 py-3.5">
+        <div className="mx-auto max-w-[1376px] px-4 py-3.5 sm:px-6">
           <div className="flex items-center justify-between gap-4">
             <Link
               href="/"
@@ -233,7 +209,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Air status strip */}
-      <div className="air-strip border-b border-rule bg-alt-surface/40 px-6 py-3">
+      <div className="air-strip border-b border-rule bg-alt-surface/40 px-4 py-3 sm:px-6">
         <div className="mx-auto max-w-[1376px] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
@@ -408,16 +384,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       Apply manual AQI
                     </Button>
                   </div>
-
-                  <div className="border-t border-rule pt-3">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={handleResetApp}
-                    >
-                      Clear Cache &amp; Reset Storage
-                    </Button>
-                  </div>
                 </div>
               </div>
             </div>
@@ -426,12 +392,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Main page content */}
-      <main id="main-content" className="mx-auto w-full max-w-[1376px] flex-1 px-6 py-8">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-[1376px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {children}
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-rule bg-alt-surface/60 px-6 py-8 text-sm text-secondary">
+      <footer className="border-t border-rule bg-alt-surface/60 px-4 py-8 text-sm text-secondary sm:px-6">
         <div className="mx-auto max-w-[1376px] space-y-4">
           <nav
             aria-label="Footer navigation"
@@ -446,13 +412,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {item.label}
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={handleResetApp}
-              className="font-medium text-primary underline underline-offset-4 hover:text-ink"
-            >
-              Clear Cache &amp; Reset
-            </button>
           </nav>
           <div className="space-y-1 border-t border-rule pt-3">
             <p>

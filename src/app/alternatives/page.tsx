@@ -327,7 +327,7 @@ function AlternativesContent() {
                   href={`/impact?alt=${encodeURIComponent(
                     item.impactKey ?? item.id
                   )}`}
-                  className="inline-flex min-h-[44px] items-center rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-ink hover:bg-primary-hover"
+                  className="inline-flex min-h-[44px] items-center rounded-[0px] bg-primary px-3.5 py-2 text-sm font-semibold text-primary-ink transition-colors duration-fast hover:bg-primary-hover"
                 >
                   Compare impact
                 </Link>

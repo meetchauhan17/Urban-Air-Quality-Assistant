@@ -44,54 +44,42 @@ describe("LandingPage", () => {
     );
   });
 
-  it("renders all 10 sections, toggles FAQ, and passes jest-axe", async () => {
+  it("renders unified AeroPure home sections, toggles scenario, omits unnecessary SaaS clutter, and passes jest-axe", async () => {
     const { container } = render(
       <AppStateProvider>
         <LandingPage />
       </AppStateProvider>
     );
 
-    // Section 1: Header
-    expect(screen.getAllByText("AeroPure").length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: "Launch App" })).toBeInTheDocument();
-
-    // Section 2: Hero
-    expect(screen.getByRole("heading", { level: 1, name: /Breathe cleaner/i })).toBeInTheDocument();
-    expect(screen.getAllByText(/36h/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/99.97%/i)).toBeInTheDocument();
-
-    // Section 3: Logos
-    expect(screen.getByText(/EPA AirData/i)).toBeInTheDocument();
-
-    // Section 4: Features
-    expect(screen.getByText(/Algorithmic clean air/i)).toBeInTheDocument();
-
-    // Section 5: Process
-    expect(screen.getByText(/Up and running/i)).toBeInTheDocument();
-
-    // Section 6: Testimonials
-    expect(screen.getByText(/Dr. Elena Rostova/i)).toBeInTheDocument();
-
-    // Section 7: Pricing
-    expect(screen.getByText(/Pro Commuter/i)).toBeInTheDocument();
-    expect(screen.getByText(/Citizen Free/i)).toBeInTheDocument();
-
-    // Section 8: FAQ accordion toggle
-    const firstFaqBtn = screen.getByRole("button", {
-      name: /How does the 36-hour clean window algorithm identify safe hours/i,
+    await waitFor(() => {
+      expect(screen.getAllByText(/AQI 168/i).length).toBeGreaterThan(0);
     });
-    expect(firstFaqBtn).toBeInTheDocument();
-    expect(screen.getByText(/Copernicus CAMS micro-atmospheric models/i)).toBeInTheDocument();
 
-    // Section 9: Closing
-    expect(screen.getByText(/Reclaim clean air/i)).toBeInTheDocument();
+    // Hero & Core Sections
+    expect(
+      screen.getByRole("heading", { level: 1, name: /Breathe cleaner/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Next-best outdoor window/i)).toBeInTheDocument();
+    expect(screen.getByText(/Three top actions for today/i)).toBeInTheDocument();
+    expect(screen.getByText(/Built for daily air decisions/i)).toBeInTheDocument();
+    expect(screen.getByText(/How it works/i)).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/General guidance, not medical advice/i).length
+    ).toBeGreaterThan(0);
 
-    // Section 10: Footer
-    expect(screen.getByText(/Non-medical advisory tool based on EPA AQI/i)).toBeInTheDocument();
+    // Scenario toggle works cleanly
+    fireEvent.click(
+      screen.getByRole("button", { name: /Try Severe smog scenario/i })
+    );
+    expect(
+      screen.getByRole("button", { name: /Return to Live data/i })
+    ).toBeInTheDocument();
 
-    // Section markers present
-    const markers = screen.getAllByLabelText(/section marker/i);
-    expect(markers.length).toBeGreaterThanOrEqual(5);
+    // Unnecessary SaaS filler removed
+    expect(screen.queryByText(/Pro Commuter/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/EPA AirData/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Dr\. Elena Rostova/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/section marker/i)).not.toBeInTheDocument();
 
     // Accessibility check
     const results = await axe(container);

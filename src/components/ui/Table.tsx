@@ -15,9 +15,9 @@ export interface TableProps {
 
 export function Table({ caption, columns, rows, className = "" }: TableProps) {
   return (
-    <div className={`overflow-x-auto rounded-card border border-rule bg-surface ${className}`}>
-      <table className="w-full border-collapse text-left text-base">
-        <caption className="border-b border-rule bg-ground px-4 py-2.5 text-left text-sm font-semibold text-ink">
+    <div className={`w-full max-w-full overflow-x-auto rounded-card border border-rule bg-surface ${className}`}>
+      <table className="w-full border-collapse text-left text-sm sm:text-base">
+        <caption className="border-b border-rule bg-ground px-3 py-2 text-left text-sm font-semibold text-ink sm:px-4 sm:py-2.5">
           {caption}
         </caption>
         <thead>
@@ -26,7 +26,7 @@ export function Table({ caption, columns, rows, className = "" }: TableProps) {
               <th
                 key={col.key}
                 scope="col"
-                className={`px-4 py-2.5 text-sm font-semibold text-ink ${
+                className={`px-3 py-2 text-xs font-semibold text-ink sm:px-4 sm:py-2.5 sm:text-sm ${
                   col.align === "right" ? "text-right" : "text-left"
                 }`}
               >
@@ -48,7 +48,7 @@ export function Table({ caption, columns, rows, className = "" }: TableProps) {
                     <th
                       key={col.key}
                       scope="row"
-                      className={`px-4 py-2.5 font-medium text-ink ${
+                      className={`px-3 py-2 font-medium text-ink sm:px-4 sm:py-2.5 ${
                         col.align === "right" ? "text-right" : "text-left"
                       }`}
                     >
@@ -59,7 +59,7 @@ export function Table({ caption, columns, rows, className = "" }: TableProps) {
                 return (
                   <td
                     key={col.key}
-                    className={`px-4 py-2.5 text-secondary ${
+                    className={`px-3 py-2 text-secondary sm:px-4 sm:py-2.5 ${
                       col.align === "right" ? "text-right" : "text-left"
                     }`}
                   >

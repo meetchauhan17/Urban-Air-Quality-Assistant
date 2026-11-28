@@ -30,7 +30,7 @@ export const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
       [errorId, helperId].filter(Boolean).join(" ") || undefined;
 
     return (
-      <div className="flex flex-col gap-1.5">
+      <div className="flex min-w-0 flex-col gap-1.5">
         <label htmlFor={id} className="font-medium text-ink text-base">
           {label}
           {unit ? (

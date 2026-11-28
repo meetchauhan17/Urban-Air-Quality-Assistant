@@ -35,7 +35,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       [errorId, helperId].filter(Boolean).join(" ") || undefined;
 
     return (
-      <div className="flex flex-col gap-1.5">
+      <div className="flex min-w-0 flex-col gap-1.5">
         <label htmlFor={id} className="font-medium text-ink text-base">
           {label}
         </label>
@@ -49,7 +49,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           id={id}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={describedBy}
-          className={`min-h-[44px] w-full rounded-lg border px-3 py-2 text-base text-ink bg-surface transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
+          className={`min-h-[44px] w-full max-w-full min-w-0 rounded-lg border px-3 py-2 text-base text-ink bg-surface transition-colors duration-fast focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
             error ? "border-aqi-unhealthy-border" : "border-rule"
           } ${className}`}
           {...props}
