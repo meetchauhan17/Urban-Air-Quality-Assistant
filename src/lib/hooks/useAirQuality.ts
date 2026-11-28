@@ -29,13 +29,19 @@ export function useAirQuality(
   mode: AirDataMode,
   manualAqi: number = 150
 ): UseAirQualityResult {
+  const lat = Math.round(location.latitude * 100) / 100;
+  const lon = Math.round(location.longitude * 100) / 100;
+  const coordKey = `${lat},${lon}`;
+
   const [liveData, setLiveData] = useState<{
+    coordKey: string;
     reading: AirReading;
     forecast: HourlyForecastItem[];
   } | null>(null);
-  const [weatherData, setWeatherData] = useState<WeatherConditions | null>(
-    null
-  );
+  const [weatherData, setWeatherData] = useState<{
+    coordKey: string;
+    weather: WeatherConditions;
+  } | null>(null);
   const [liveStatus, setLiveStatus] = useState<"loading" | "ready" | "offline">(
     "loading"
   );
@@ -49,10 +55,10 @@ export function useAirQuality(
     if (mode !== "live") return;
 
     const controller = new AbortController();
-    setLiveStatus((prev) => (prev === "ready" ? "ready" : "loading"));
+    setLiveStatus((prev) =>
+      liveData?.coordKey === coordKey && prev === "ready" ? "ready" : "loading"
+    );
 
-    const lat = Math.round(location.latitude * 100) / 100;
-    const lon = Math.round(location.longitude * 100) / 100;
     const ts = Date.now();
 
     fetch(`/api/air?lat=${lat}&lon=${lon}&_t=${ts}`, {
@@ -68,7 +74,11 @@ export function useAirQuality(
       })
       .then((data) => {
         if (!controller.signal.aborted) {
-          setLiveData(data);
+          setLiveData({
+            coordKey,
+            reading: data.reading,
+            forecast: data.forecast,
+          });
           setLiveStatus("ready");
         }
       })
@@ -94,7 +104,7 @@ export function useAirQuality(
           data?.weather &&
           typeof data.weather.windSpeedKmh === "number"
         ) {
-          setWeatherData(data.weather);
+          setWeatherData({ coordKey, weather: data.weather });
         }
       })
       .catch(() => {
@@ -104,7 +114,7 @@ export function useAirQuality(
     return () => {
       controller.abort();
     };
-  }, [location.latitude, location.longitude, mode, refreshTick]);
+  }, [lat, lon, coordKey, mode, refreshTick, liveData?.coordKey]);
 
   if (mode === "manual") {
     const data = buildManualAirData(manualAqi);
@@ -130,10 +140,14 @@ export function useAirQuality(
     };
   }
 
+  const matchedLive = liveData?.coordKey === coordKey ? liveData : null;
+  const matchedWeather =
+    weatherData?.coordKey === coordKey ? weatherData.weather : null;
+
   return {
-    reading: liveData?.reading ?? null,
-    forecast: liveData?.forecast ?? [],
-    weather: weatherData,
+    reading: matchedLive?.reading ?? null,
+    forecast: matchedLive?.forecast ?? [],
+    weather: matchedWeather,
     status: liveStatus,
     source: "live",
     refresh,

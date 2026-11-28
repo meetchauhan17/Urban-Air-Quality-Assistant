@@ -20,6 +20,7 @@ import {
   LocationSchema,
   MemberRole,
   Profile,
+  createDemoProfile,
   roundCoordinate,
 } from "@/lib/domain";
 import { saveProfile } from "@/lib/storage/profileStore";
@@ -299,12 +300,13 @@ function SetupWizard() {
     }
 
     if (step === 3) {
+      const toNum = (s: string) => (s.trim() === "" ? NaN : Number(s));
       const parsed = HomeSchema.safeParse({
         type: homeType,
-        floor: Number(floor),
-        roomsCount: Number(roomsCount),
-        mainRoomAreaSqm: Number(mainRoomAreaSqm),
-        ceilingHeightM: Number(ceilingHeightM),
+        floor: toNum(floor),
+        roomsCount: toNum(roomsCount),
+        mainRoomAreaSqm: toNum(mainRoomAreaSqm),
+        ceilingHeightM: toNum(ceilingHeightM),
         windowsFacingRoad,
         hasPurifier,
         purifierCadrM3h:
@@ -328,14 +330,15 @@ function SetupWizard() {
     }
 
     if (step === 4) {
+      const toNum = (s: string) => (s.trim() === "" ? NaN : Number(s));
       const parsed = LifestyleSchema.safeParse({
         commuteMode,
-        commuteKmOneWay: Number(commuteKm),
+        commuteKmOneWay: toNum(commuteKm),
         schoolRun,
         cookingFuel,
         heating,
         outdoorExerciseHabit: exerciseHabit,
-        dailyOutdoorHours: Number(dailyOutdoorHours),
+        dailyOutdoorHours: toNum(dailyOutdoorHours),
         budget,
       });
       if (!parsed.success) {
@@ -394,40 +397,7 @@ function SetupWizard() {
   };
 
   const handleLoadDemo = () => {
-    const demo: Profile = {
-      location: { label: "New Delhi, India", latitude: 28.61, longitude: 77.21 },
-      household: {
-        members: [
-          { role: "adult", conditions: [] },
-          { role: "child", conditions: ["asthma"] },
-          { role: "adult", conditions: [] },
-        ],
-        hasPets: false,
-      },
-      home: {
-        type: "apartment",
-        floor: 3,
-        roomsCount: 3,
-        mainRoomAreaSqm: 22,
-        ceilingHeightM: 2.7,
-        windowsFacingRoad: true,
-        hasPurifier: true,
-        purifierCadrM3h: 220,
-        hasExhaustFanInKitchen: true,
-      },
-      lifestyle: {
-        commuteMode: "metro",
-        commuteKmOneWay: 8,
-        schoolRun: true,
-        cookingFuel: "lpg",
-        heating: "none",
-        outdoorExerciseHabit: "daily",
-        dailyOutdoorHours: 1.5,
-        budget: "medium",
-      },
-      updatedAt: new Date().toISOString(),
-    };
-    saveProfile(demo);
+    saveProfile(createDemoProfile());
     announce("Loaded sample household profile");
     router.push("/today");
   };
@@ -508,6 +478,12 @@ function SetupWizard() {
                     label="Search city"
                     value={cityQuery}
                     onChange={(e) => setCityQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        void handleCitySearch();
+                      }
+                    }}
                     placeholder="e.g. Noida, Patna, Ghaziabad"
                   />
                 </div>

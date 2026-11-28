@@ -117,17 +117,27 @@ interface NominatimPlace {
   };
 }
 
-function formatNominatimLabel(place: NominatimPlace): string {
+function formatNominatimLabel(
+  place: NominatimPlace,
+  preferPlaceName = true
+): string {
   const a = place.address;
   if (a) {
-    const locality =
-      place.name ||
-      a.city ||
-      a.town ||
-      a.village ||
-      a.suburb ||
-      a.neighbourhood ||
-      a.state_district;
+    const locality = preferPlaceName
+      ? place.name ||
+        a.city ||
+        a.town ||
+        a.village ||
+        a.suburb ||
+        a.neighbourhood ||
+        a.state_district
+      : a.city ||
+        a.town ||
+        a.village ||
+        a.state_district ||
+        place.name ||
+        a.suburb ||
+        a.neighbourhood;
     const parts = [locality, a.state, a.country].filter(
       (p): p is string => typeof p === "string" && p.trim().length > 0
     );
@@ -248,7 +258,7 @@ export async function reverseGeocode(
     const nomJson = (await fetchWithTimeout(nomUrl, {
       headers: NOMINATIM_HEADERS,
     })) as NominatimPlace;
-    const label = formatNominatimLabel(nomJson);
+    const label = formatNominatimLabel(nomJson, false);
     if (label && label !== "Selected location") {
       const res: GeocodeResult = { label, latitude: lat, longitude: lon };
       reverseCache.set(cacheKey, { data: res, expiresAt: now + AIR_CACHE_TTL_MS });

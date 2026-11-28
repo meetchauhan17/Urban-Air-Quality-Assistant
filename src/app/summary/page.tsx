@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { ProfileSchema } from "@/lib/domain";
-import { saveProfile } from "@/lib/storage/profileStore";
+import { clearProfile, saveProfile } from "@/lib/storage/profileStore";
 import { generateRoutine } from "@/lib/engine/routines";
 import { indoorHacks, sizePurifier } from "@/lib/engine/indoor";
 import { recommendAlternatives } from "@/lib/engine/alternatives";
@@ -207,9 +207,8 @@ function SummaryContent() {
     } catch {
       // ignore
     }
+    clearProfile();
     clearUserKey();
-    // Notify profileStore listeners by dispatching storage or calling clear
-    // Calling window.location or using store clear: let's import clearProfile directly
     setConfirmDelete(false);
     announce("All local data and session key deleted.");
     window.location.href = "/";

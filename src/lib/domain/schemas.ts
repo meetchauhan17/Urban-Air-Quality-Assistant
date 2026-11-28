@@ -218,3 +218,42 @@ export const DEFAULT_HOUSEHOLD: Household = {
   members: [{ role: "adult", conditions: [] }],
   hasPets: false,
 };
+
+/**
+ * Sample sensitive household profile for 1-click demo personalisation.
+ */
+export function createDemoProfile(): Profile {
+  return {
+    location: { ...DEFAULT_LOCATION },
+    household: {
+      members: [
+        { role: "adult", conditions: [] },
+        { role: "child", conditions: ["asthma"] },
+        { role: "adult", conditions: [] },
+      ],
+      hasPets: false,
+    },
+    home: {
+      type: "apartment",
+      floor: 3,
+      roomsCount: 3,
+      mainRoomAreaSqm: 22,
+      ceilingHeightM: 2.7,
+      windowsFacingRoad: true,
+      hasPurifier: true,
+      purifierCadrM3h: 220,
+      hasExhaustFanInKitchen: true,
+    },
+    lifestyle: {
+      commuteMode: "metro",
+      commuteKmOneWay: 8,
+      schoolRun: true,
+      cookingFuel: "lpg",
+      heating: "none",
+      outdoorExerciseHabit: "daily",
+      dailyOutdoorHours: 1.5,
+      budget: "medium",
+    },
+    updatedAt: new Date().toISOString(),
+  };
+}

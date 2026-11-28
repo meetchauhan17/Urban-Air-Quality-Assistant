@@ -69,4 +69,18 @@ describe("Indoor page", () => {
       screen.getByRole("heading", { name: /Open windows now\?/i })
     ).toBeInTheDocument();
   });
+
+  it("syncs calculator inputs immediately when Load Demo Family is clicked", () => {
+    window.localStorage.clear();
+    render(
+      <AppStateProvider>
+        <IndoorPage />
+      </AppStateProvider>
+    );
+
+    const areaInput = screen.getByLabelText(/Room area/i) as HTMLInputElement;
+    expect(areaInput.value).toBe("18");
+    fireEvent.click(screen.getByRole("button", { name: /Load Demo Family/i }));
+    expect(areaInput.value).toBe("22");
+  });
 });

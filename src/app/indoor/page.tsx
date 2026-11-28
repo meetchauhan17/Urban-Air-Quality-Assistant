@@ -66,6 +66,22 @@ function IndoorContent() {
       : ""
   );
 
+  // Keep calculator inputs in sync if profile is saved, imported, or loaded via 1-click demo
+  useEffect(() => {
+    setAreaStr(String(effectiveProfile.home.mainRoomAreaSqm));
+    setHeightStr(String(effectiveProfile.home.ceilingHeightM));
+    setExistingCadrStr(
+      effectiveProfile.home.purifierCadrM3h !== undefined
+        ? String(effectiveProfile.home.purifierCadrM3h)
+        : ""
+    );
+  }, [
+    effectiveProfile.updatedAt,
+    effectiveProfile.home.mainRoomAreaSqm,
+    effectiveProfile.home.ceilingHeightM,
+    effectiveProfile.home.purifierCadrM3h,
+  ]);
+
   const [cleanRoomChecks, setCleanRoomChecks] = useState<string[]>([]);
   const [aiAdvice, setAiAdvice] = useState<AdviceResponse | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
@@ -77,21 +93,22 @@ function IndoorContent() {
   }, []);
 
   const currentAqi = reading?.aqi ?? risk.aqi;
-  const parsedArea = Number(areaStr);
-  const parsedHeight = Number(heightStr);
-  const parsedExisting = Number(existingCadrStr);
+  const parsedArea = areaStr.trim() === "" ? NaN : Number(areaStr);
+  const parsedHeight = heightStr.trim() === "" ? NaN : Number(heightStr);
+  const parsedExisting =
+    existingCadrStr.trim() === "" ? NaN : Number(existingCadrStr);
+  const areaOutOfRange =
+    !Number.isFinite(parsedArea) || parsedArea < 5 || parsedArea > 80;
+  const heightOutOfRange =
+    !Number.isFinite(parsedHeight) || parsedHeight < 2 || parsedHeight > 4;
 
   const sizing = sizePurifier({
-    areaSqm:
-      Number.isFinite(parsedArea) && parsedArea >= 5 ? parsedArea : 20,
-    ceilingHeightM:
-      Number.isFinite(parsedHeight) && parsedHeight >= 2 ? parsedHeight : 2.7,
+    areaSqm: !areaOutOfRange ? parsedArea : 20,
+    ceilingHeightM: !heightOutOfRange ? parsedHeight : 2.7,
     aqi: currentAqi,
     hasPurifier: effectiveProfile.home.hasPurifier,
     existingCadrM3h:
-      existingCadrStr.trim() !== "" &&
-      Number.isFinite(parsedExisting) &&
-      parsedExisting > 0
+      Number.isFinite(parsedExisting) && parsedExisting > 0
         ? parsedExisting
         : undefined,
   });
@@ -216,6 +233,7 @@ function IndoorContent() {
             max={80}
             value={areaStr}
             onChange={(e) => setAreaStr(e.target.value)}
+            error={areaOutOfRange ? "Enter 5–80 sqm (defaulting to 20)." : undefined}
           />
           <NumberField
             label="Ceiling height"
@@ -225,6 +243,7 @@ function IndoorContent() {
             max={4}
             value={heightStr}
             onChange={(e) => setHeightStr(e.target.value)}
+            error={heightOutOfRange ? "Enter 2–4 m (defaulting to 2.7)." : undefined}
           />
           <NumberField
             label="Your purifier CADR (optional)"

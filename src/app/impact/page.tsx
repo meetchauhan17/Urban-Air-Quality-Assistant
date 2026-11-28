@@ -53,6 +53,18 @@ function ImpactContent() {
   const [communityParticipants, setCommunityParticipants] =
     useState<string>("0");
 
+  // Sync baseline commute/fuel when profile updates (e.g. Load Demo Family) without ?alt= override
+  useEffect(() => {
+    if (altParam) return;
+    setNewCommuteMode(effectiveProfile.lifestyle.commuteMode);
+    setNewCookingFuel(effectiveProfile.lifestyle.cookingFuel);
+  }, [
+    altParam,
+    effectiveProfile.updatedAt,
+    effectiveProfile.lifestyle.commuteMode,
+    effectiveProfile.lifestyle.cookingFuel,
+  ]);
+
   // Apply ?alt= query param if it matches a valid catalog ID or impactKey
   useEffect(() => {
     if (!altParam) return;

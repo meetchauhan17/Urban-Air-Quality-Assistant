@@ -5,51 +5,13 @@ import Link from "next/link";
 import { Button } from "@/components/ui";
 import { useAppState } from "@/components/shell/AppStateProvider";
 import { saveProfile } from "@/lib/storage/profileStore";
-import { Profile } from "@/lib/domain";
-
-const DEMO_PROFILE: Profile = {
-  location: {
-    label: "New Delhi, India",
-    latitude: 28.61,
-    longitude: 77.21,
-  },
-  household: {
-    members: [
-      { role: "adult", conditions: [] },
-      { role: "child", conditions: ["asthma"] },
-      { role: "adult", conditions: [] },
-    ],
-    hasPets: false,
-  },
-  home: {
-    type: "apartment",
-    floor: 3,
-    roomsCount: 3,
-    mainRoomAreaSqm: 22,
-    ceilingHeightM: 2.7,
-    windowsFacingRoad: true,
-    hasPurifier: true,
-    purifierCadrM3h: 220,
-    hasExhaustFanInKitchen: true,
-  },
-  lifestyle: {
-    commuteMode: "metro",
-    commuteKmOneWay: 8,
-    schoolRun: true,
-    cookingFuel: "lpg",
-    heating: "none",
-    outdoorExerciseHabit: "daily",
-    dailyOutdoorHours: 1.5,
-    budget: "medium",
-  },
-  updatedAt: new Date().toISOString(),
-};
+import { createDemoProfile } from "@/lib/domain";
 
 export function RequireProfile({ children }: { children: React.ReactNode }) {
   const { hasProfile, announce } = useAppState();
 
   const handleLoadDemo = () => {
-    saveProfile(DEMO_PROFILE);
+    saveProfile(createDemoProfile());
     announce("Loaded sample household profile with child asthma sensitivity.");
   };
 
