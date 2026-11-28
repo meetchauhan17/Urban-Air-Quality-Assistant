@@ -1,3 +1,5 @@
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
+
 /** @type {import('next').NextConfig} */
 const cspDirectives = [
   "default-src 'self'",
@@ -11,45 +13,47 @@ const cspDirectives = [
   "form-action 'self'",
 ].join("; ");
 
-const nextConfig = {
-  // Disable static page caching for fresh real-time responses
-  generateEtags: false,
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "Content-Security-Policy", value: cspDirectives },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          {
-            key: "Referrer-Policy",
-            value: "strict-origin-when-cross-origin",
-          },
-          { key: "X-Frame-Options", value: "DENY" },
-          {
-            key: "Permissions-Policy",
-            value: "geolocation=(self), camera=(), microphone=()",
-          },
-          {
-            key: "Cache-Control",
-            value: "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0",
-          },
-          {
-            key: "Pragma",
-            value: "no-cache",
-          },
-          {
-            key: "Expires",
-            value: "0",
-          },
-          {
-            key: "Surrogate-Control",
-            value: "no-store",
-          },
-        ],
-      },
-    ];
-  },
-};
-
-export default nextConfig;
+export default function nextConfig(phase) {
+  return {
+    // Keep dev (.next-dev) and production (.next) build artifacts isolated so running both never corrupts CSS/JS assets.
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
+    generateEtags: false,
+    async headers() {
+      return [
+        {
+          source: "/:path*",
+          headers: [
+            { key: "Content-Security-Policy", value: cspDirectives },
+            { key: "X-Content-Type-Options", value: "nosniff" },
+            {
+              key: "Referrer-Policy",
+              value: "strict-origin-when-cross-origin",
+            },
+            { key: "X-Frame-Options", value: "DENY" },
+            {
+              key: "Permissions-Policy",
+              value: "geolocation=(self), camera=(), microphone=()",
+            },
+            {
+              key: "Cache-Control",
+              value:
+                "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0",
+            },
+            {
+              key: "Pragma",
+              value: "no-cache",
+            },
+            {
+              key: "Expires",
+              value: "0",
+            },
+            {
+              key: "Surrogate-Control",
+              value: "no-store",
+            },
+          ],
+        },
+      ];
+    },
+  };
+}
