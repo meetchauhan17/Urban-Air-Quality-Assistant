@@ -32,46 +32,46 @@ describe("Community page", () => {
       vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
         const url = String(input);
         if (url.includes("/api/ai-status")) {
-          return new Response(
-            JSON.stringify({ mode: "off", message: "off" }),
-            { status: 200 }
-          );
+          return new Response(JSON.stringify({ mode: "off", message: "off" }), {
+            status: 200,
+          });
         }
         if (url.includes("/api/notice")) {
           const parsed = JSON.parse(String(init?.body ?? "{}"));
           expect(Array.isArray(parsed.actions)).toBe(true);
           return new Response(
             JSON.stringify({
-              notice: "Dear Neighbours,\nPlease stop burning leaves.\n(General guidance only.)",
+              notice:
+                "Dear Neighbours,\nPlease stop burning leaves.\n(General guidance only.)",
               source: "fallback",
             }),
-            { status: 200 }
+            { status: 200 },
           );
         }
         return new Response("{}", { status: 404 });
-      })
+      }),
     );
 
     const { container } = render(
       <AppStateProvider>
         <CommunityPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     expect(
-      screen.getByRole("heading", { name: /Community actions & notices/i })
+      screen.getByRole("heading", { name: /Community actions & notices/i }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Generate notice/i }));
 
     await waitFor(() => {
       expect(
-        screen.getByLabelText(/Ready-to-send notice/i)
+        screen.getByLabelText(/Ready-to-send notice/i),
       ).toBeInTheDocument();
     });
 
     expect(
-      screen.getByText(/Built from built-in notice template/i)
+      screen.getByText(/Built from built-in notice template/i),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /^Copy$/i }));

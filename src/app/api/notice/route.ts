@@ -22,7 +22,7 @@ const NoticeRequestSchema = z
       .array(
         z.string().refine((id) => VALID_CATALOG_IDS.has(id), {
           message: "Action must be a valid catalog ID",
-        })
+        }),
       )
       .max(6),
     context: AiContextSchema,
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
   const guard = await parseAndValidateBody(
     request,
     "notice",
-    NoticeRequestSchema
+    NoticeRequestSchema,
   );
   if (!guard.ok) return guard.response;
 
@@ -52,9 +52,10 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         code: "DAILY_CAP_REACHED",
-        message: "Daily AI request limit reached. Built-in template notice remains available.",
+        message:
+          "Daily AI request limit reached. Built-in template notice remains available.",
       },
-      { status: 429 }
+      { status: 429 },
     );
   }
 
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt },
       ],
-      { maxTokens: 450, temperature: 0.4 }
+      { maxTokens: 450, temperature: 0.4 },
     );
 
     const notice = scrubSecret(raw, resolved.apiKey);

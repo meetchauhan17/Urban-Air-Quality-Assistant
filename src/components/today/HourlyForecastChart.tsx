@@ -25,7 +25,14 @@ function formatHourReadable(iso: string): string {
   const m = /(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(iso);
   if (!m) return iso;
   const h = Number(m[2]);
-  const ampm = h === 0 ? "12:00 am" : h < 12 ? `${h}:00 am` : h === 12 ? "12:00 pm" : `${h - 12}:00 pm`;
+  const ampm =
+    h === 0
+      ? "12:00 am"
+      : h < 12
+        ? `${h}:00 am`
+        : h === 12
+          ? "12:00 pm"
+          : `${h - 12}:00 pm`;
   return `${m[1]} ${ampm}`;
 }
 
@@ -82,16 +89,14 @@ export function HourlyForecastChart({
   const ariaSummary = `36-hour US AQI forecast chart. Current hour AQI is ${currentAqi}. Lowest forecast AQI is ${minAqi}, highest is ${maxAqi}.${
     firstBest
       ? ` Best window for outdoor activity is ${formatHourReadable(
-          firstBest.startTime
+          firstBest.startTime,
         )} to ${formatHourReadable(firstBest.endTime)} with average AQI ${
           firstBest.averageAqi
         }.`
       : " No clearly low-AQI outdoor window is forecast."
   }`;
 
-  const yTicks = [0, 50, 100, 150, 200, 300, 400, 500].filter(
-    (t) => t <= yMax
-  );
+  const yTicks = [0, 50, 100, 150, 200, 300, 400, 500].filter((t) => t <= yMax);
 
   return (
     <div className="space-y-3">
@@ -186,14 +191,7 @@ export function HourlyForecastChart({
                   : "#64748B";
               return (
                 <g key={item.time}>
-                  <rect
-                    x={x}
-                    y={y}
-                    width={barW}
-                    height={h}
-                    rx={2}
-                    fill={fill}
-                  >
+                  <rect x={x} y={y} width={barW} height={h} rx={2} fill={fill}>
                     <title>
                       {formatHourReadable(item.time)}: AQI {item.aqi} (
                       {categoryForAqi(item.aqi).label})

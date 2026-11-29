@@ -23,7 +23,8 @@ export const COMMUTE_EMISSION_FACTORS: Record<CommuteMode, EmissionFactor> = {
     high: 0.15,
     unit: "kg CO2e/passenger-km",
     indicative: false,
-    source: "UK DESNZ GHG Conversion Factors (2024/2025) & India GHG Program benchmarks",
+    source:
+      "UK DESNZ GHG Conversion Factors (2024/2025) & India GHG Program benchmarks",
   },
   "two-wheeler": {
     // India 100-150cc two-wheeler studies ~0.035-0.050 kg CO2e/pkm (1.2 occupancy);
@@ -33,7 +34,8 @@ export const COMMUTE_EMISSION_FACTORS: Record<CommuteMode, EmissionFactor> = {
     high: 0.083,
     unit: "kg CO2e/passenger-km",
     indicative: true,
-    source: "India two-wheeler studies (Shakti/TERI) & UK DESNZ small motorbike (2024/2025)",
+    source:
+      "India two-wheeler studies (Shakti/TERI) & UK DESNZ small motorbike (2024/2025)",
   },
   bus: {
     // India public bus high occupancy ~0.02-0.04 kg CO2e/pkm;
@@ -43,7 +45,8 @@ export const COMMUTE_EMISSION_FACTORS: Record<CommuteMode, EmissionFactor> = {
     high: 0.104,
     unit: "kg CO2e/passenger-km",
     indicative: true,
-    source: "CEEW/WRI India public bus estimates & UK DESNZ local bus (2024/2025)",
+    source:
+      "CEEW/WRI India public bus estimates & UK DESNZ local bus (2024/2025)",
   },
   metro: {
     // India MRTS ~0.005-0.015 kg CO2e/pkm (varies with regional grid);
@@ -53,7 +56,8 @@ export const COMMUTE_EMISSION_FACTORS: Record<CommuteMode, EmissionFactor> = {
     high: 0.031,
     unit: "kg CO2e/passenger-km",
     indicative: true,
-    source: "India MRTS grid-mix range & UK DESNZ metro/rail factors (2024/2025)",
+    source:
+      "India MRTS grid-mix range & UK DESNZ metro/rail factors (2024/2025)",
   },
   walk: {
     // Zero tailpipe or grid combustion emissions.
@@ -100,7 +104,8 @@ export const IDLING_FACTOR_PER_MIN: EmissionFactor = {
   high: 0.058,
   unit: "kg CO2e/minute",
   indicative: true,
-  source: "US DOE / Natural Resources Canada passenger vehicle idling estimates (rough estimate)",
+  source:
+    "US DOE / Natural Resources Canada passenger vehicle idling estimates (rough estimate)",
 };
 
 /**
@@ -114,7 +119,8 @@ export const BIOMASS_TO_CLEAN_COOKING_ANNUAL: EmissionFactor = {
   high: 500,
   unit: "kg CO2e/year",
   indicative: true,
-  source: "Indicative household cooking transition range; indoor PM2.5 reduction is the largest impact (WHO)",
+  source:
+    "Indicative household cooking transition range; indoor PM2.5 reduction is the largest impact (WHO)",
 };
 
 /**
@@ -127,7 +133,8 @@ export const STOP_OPEN_BURNING_ANNUAL: EmissionFactor = {
   high: 240,
   unit: "kg CO2e/year",
   indicative: true,
-  source: "Rough estimate for avoiding 1–3 kg/week of garden/household waste burning",
+  source:
+    "Rough estimate for avoiding 1–3 kg/week of garden/household waste burning",
 };
 
 /**

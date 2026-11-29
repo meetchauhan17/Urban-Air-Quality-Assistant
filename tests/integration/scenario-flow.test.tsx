@@ -22,11 +22,12 @@ describe("Integration: Severe smog vs Good scenario across Today, Routines, Indo
     saveProfile(makeValidProfile()); // Delhi family with child+asthma, 20 sqm room, 12km car commute
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(JSON.stringify({ mode: "off", message: "off" }), {
-          status: 200,
-        })
-      )
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ mode: "off", message: "off" }), {
+            status: 200,
+          }),
+      ),
     );
   });
 
@@ -38,16 +39,18 @@ describe("Integration: Severe smog vs Good scenario across Today, Routines, Indo
     render(
       <AppStateProvider>
         <TodayPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
-    const goodTodayHeadline = screen.getByRole("heading", { level: 1 }).textContent;
+    const goodTodayHeadline = screen.getByRole("heading", {
+      level: 1,
+    }).textContent;
     expect(goodTodayHeadline).toContain("good");
     cleanup();
 
     render(
       <AppStateProvider>
         <RoutinesPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
     const goodRoutinesText = document.body.textContent ?? "";
     expect(goodRoutinesText).toContain("good air");
@@ -56,7 +59,7 @@ describe("Integration: Severe smog vs Good scenario across Today, Routines, Indo
     render(
       <AppStateProvider>
         <IndoorPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
     expect(screen.getByText(/4 air changes per hour/i)).toBeInTheDocument();
     cleanup();
@@ -67,19 +70,21 @@ describe("Integration: Severe smog vs Good scenario across Today, Routines, Indo
     render(
       <AppStateProvider>
         <TodayPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
-    const severeTodayHeadline = screen.getByRole("heading", { level: 1 }).textContent;
+    const severeTodayHeadline = screen.getByRole("heading", {
+      level: 1,
+    }).textContent;
     expect(severeTodayHeadline).not.toEqual(goodTodayHeadline);
     expect(
-      screen.getByText(/Protective steps for unhealthy air/i)
+      screen.getByText(/Protective steps for unhealthy air/i),
     ).toBeInTheDocument();
     cleanup();
 
     render(
       <AppStateProvider>
         <RoutinesPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
     const severeRoutinesText = document.body.textContent ?? "";
     expect(severeRoutinesText).not.toEqual(goodRoutinesText);
@@ -88,21 +93,19 @@ describe("Integration: Severe smog vs Good scenario across Today, Routines, Indo
     render(
       <AppStateProvider>
         <IndoorPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
     expect(screen.getByText(/No — keep windows closed/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/(5|6) air changes per hour/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/(5|6) air changes per hour/i)).toBeInTheDocument();
     cleanup();
 
     render(
       <AppStateProvider>
         <ImpactPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
     expect(
-      screen.getByRole("heading", { name: /See what a change would do/i })
+      screen.getByRole("heading", { name: /See what a change would do/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Your combined plan/i)).toBeInTheDocument();
   });

@@ -2,11 +2,7 @@ import { AirReading, HourlyForecastItem } from "@/lib/domain";
 import { categoryForAqi, clampAqi } from "@/lib/engine/aqi";
 
 export type ScenarioId =
-  | "live"
-  | "moderate"
-  | "unhealthy"
-  | "severe-smog"
-  | "hazardous";
+  "live" | "moderate" | "unhealthy" | "severe-smog" | "hazardous";
 
 export interface ScenarioMeta {
   id: ScenarioId;
@@ -106,13 +102,13 @@ function formatHourIso(baseDate: Date, offsetHours: number): string {
   d.setMinutes(0, 0, 0);
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(
-    d.getHours()
+    d.getHours(),
   )}:00`;
 }
 
 export function buildScenarioAirData(
   scenario: Exclude<ScenarioId, "live">,
-  referenceDate: Date = new Date()
+  referenceDate: Date = new Date(),
 ): { reading: AirReading; forecast: HourlyForecastItem[] } {
   const cfg = SCENARIO_CONFIG[scenario];
   const base = new Date(referenceDate);
@@ -123,8 +119,7 @@ export function buildScenarioAirData(
     const hourDate = new Date(base.getTime() + i * 3600_000);
     const w = winterInversionWeight(hourDate.getHours());
     const aqi = clampAqi(cfg.troughAqi + (cfg.peakAqi - cfg.troughAqi) * w);
-    const pm25 =
-      Math.round((cfg.pm25Peak * (0.55 + 0.45 * w)) * 10) / 10;
+    const pm25 = Math.round(cfg.pm25Peak * (0.55 + 0.45 * w) * 10) / 10;
     forecast.push({
       time: formatHourIso(base, i),
       aqi,
@@ -141,7 +136,9 @@ export function buildScenarioAirData(
     aqi: currentAqi,
     category: cat.id,
     pm25: forecast[0]?.pm25 ?? cfg.pm25Peak,
-    pm10: Math.round(cfg.pm10Peak * (0.75 + 0.25 * winterInversionWeight(base.getHours()))),
+    pm10: Math.round(
+      cfg.pm10Peak * (0.75 + 0.25 * winterInversionWeight(base.getHours())),
+    ),
     no2: cfg.no2,
     o3: cfg.o3,
     time: forecast[0]?.time ?? formatHourIso(base, 0),
@@ -156,7 +153,7 @@ export function buildScenarioAirData(
  */
 export function buildManualAirData(
   rawAqi: number,
-  referenceDate: Date = new Date()
+  referenceDate: Date = new Date(),
 ): { reading: AirReading; forecast: HourlyForecastItem[] } {
   const aqi = Math.min(500, clampAqi(rawAqi));
   const cat = categoryForAqi(aqi);

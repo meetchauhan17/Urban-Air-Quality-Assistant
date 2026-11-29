@@ -1,131 +1,248 @@
-Live demo: https://urban-air-quality-assistant.vercel.app (connect `https://github.com/meetchauhan17/Urban-Air-Quality-Assistant` on Vercel with `GROQ_API_KEY` set in host environment variables, or update this URL once deployed)
-Run locally with AI: copy `.env.example` to `.env`, set `GROQ_API_KEY`, run `npm install` and `npm run dev`. Or run without a key and paste your own key into the in-app AI dialog.
+<div align="center">
 
-# Urban Air Quality Assistant
+# AeroPure — Urban Air Quality Assistant
+
+**Smog-ready daily routines, 36-hour clean outdoor windows, room CADR sizing, and grounded GenAI guidance built for urban households and communities.**
+
+<p>
+  <a href="https://urban-air-quality-assistant-chi.vercel.app">
+    <img src="https://img.shields.io/badge/Live_App-Vercel_Production-0F766E?style=for-the-badge&logo=vercel&logoColor=white" alt="Live App on Vercel" />
+  </a>
+  <a href="https://github.com/meetchauhan17/Urban-Air-Quality-Assistant">
+    <img src="https://img.shields.io/badge/Repository-GitHub_Public-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Public Repository" />
+  </a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Next.js-14.2.35-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 14.2.35" />
+  <img src="https://img.shields.io/badge/TypeScript-5_Strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript Strict" />
+  <img src="https://img.shields.io/badge/React-18-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 18" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Zod-Validated-3E67B1?style=flat-square&logo=zod&logoColor=white" alt="Zod Validation" />
+  <img src="https://img.shields.io/badge/Vitest-24_Suites_%7C_75_Tests-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="24 Suites 75 Tests Passing" />
+  <img src="https://img.shields.io/badge/Coverage-98.14%25-16A34A?style=flat-square" alt="98.14% Test Coverage" />
+  <img src="https://img.shields.io/badge/Accessibility-WCAG_AA_%7C_jest--axe-0D9488?style=flat-square" alt="WCAG AA Verified" />
+</p>
+
+[Live Demo](https://urban-air-quality-assistant-chi.vercel.app) · [Architecture](#system-architecture) · [How It Works](#how-the-solution-works) · [GenAI Layer](#genai-integration--modes) · [Security](#security--privacy) · [Local Setup](#local-development)
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> **Disclaimer:** AeroPure provides general environmental and clean-air planning guidance, not medical advice. Seek medical care immediately if anyone experiences trouble breathing, chest pain, wheezing, or severe symptoms.
+
+---
 
 ## Chosen Vertical
 
-**[Challenge 6] Urban Air Quality Assistant** — A GenAI-powered assistant that helps families and communities navigate severe winter smog and urban air pollution with low-emission daily routines, indoor air quality hacks, sustainable alternatives, and transparent explanations of the direct impact of their choices.
+**`[Challenge 6]` Urban Air Quality Assistant** — An accessible, privacy-first web assistant that translates raw urban smog indices into household-calibrated routines, cleaner outdoor timing windows, indoor filtration sizing, lower-emission commute comparisons, and ready-to-share community notices.
+
+---
+
+## Live Deployment & Access
+
+| Resource | Status | Location |
+| :--- | :--- | :--- |
+| **Production App** | `READY` (Public `200 OK`) | https://urban-air-quality-assistant-chi.vercel.app |
+| **Source Repository** | Public (`< 1 MB`, single `main` branch) | https://github.com/meetchauhan17/Urban-Air-Quality-Assistant |
+| **Live Air & Weather Feeds** | Keyless Free APIs | Open-Meteo (CAMS + Weather), OpenStreetMap Nominatim, BigDataCloud |
+| **Run Locally (Optional AI)** | `NODE >= 22` | Copy `.env.example` to `.env`, set `GROQ_API_KEY`, run `npm install && npm run dev` |
+
+> [!TIP]
+> **Try every feature cleanly with zero setup:** If `GROQ_API_KEY` is not set, AeroPure automatically runs every page using deterministic built-in rules. Visitors can also supply a temporary tab-only key via the **Add your own key** button in the header banner or switch outdoor air modes with the global **Scenario switcher** (`Live`, `Moderate`, `Unhealthy`, `Severe smog`, `Hazardous`, `Manual AQI`).
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+  U["Browser UI (11 Next.js Pages)\nlocalStorage Profile + React Tab Memory"] -->|"Validated Queries / Context"| API["Next.js App Router APIs\nRate Limit + 20KB Cap + Strict Zod"]
+  API -->|"/api/air & /api/weather\n20m Cache + 2h Stale Fallback"| OM["Open-Meteo CAMS Air Quality\n& Open-Meteo Weather Dispersion"]
+  API -->|"/api/geocode\nForward & Reverse Lookup"| GEO["Open-Meteo Geocoding\n+ OSM Nominatim + BigDataCloud"]
+  API -->|"/api/advice /api/assistant /api/notice"| GATE{"AI Mode Check\n& AI_DAILY_CAP"}
+  GATE -->|"Server Key or\nx-user-groq-key"| GROQ["Groq API\nllama-3.3-70b-versatile"]
+  GATE -->|"AI Off / Capped / Upstream Error"| DET["Deterministic TypeScript\nFallback Engine"]
+  GROQ -->|"Secret Scrubbing + Zod Parse"| API
+  DET --> API
+```
 
 ---
 
 ## Approach and Logic
 
-The application pairs **deterministic, unit-tested TypeScript rule engines** with **grounded GenAI personalisation (Groq `llama-3.3-70b-versatile`)**:
+AeroPure separates **deterministic safety math** from **natural-language personalisation** so advice stays reproducible, grounded, and offline-resilient:
 
-1. **Pure Rule Engines (Always Available, Offline-Ready):**
-   - `assessRisk`: maps US AQI and household sensitivity (infants, children, older adults, asthma, COPD, heart disease, pregnancy, allergies) to a 0–5 risk level, shifting vulnerable households one step more cautious at AQI ≥ 101.
-   - `findOutdoorWindows`: identifies up to 3 cleanest contiguous hours per activity (`walk-or-exercise`, `school-run`, `airing-the-home`) from the 36-hour forecast, returning an honest message if no hour meets the household threshold.
-   - `generateRoutine` & `recommendAlternatives`: produce a Morning/Daytime/Evening/Night routine and top 8 budget-matched actions from a 28-item catalog tailored to Indian urban winter smog.
-   - `sizePurifier` & `indoorHacks`: compute room CADR (`area × ceiling height × target ACH`) and prioritise free/low-cost indoor steps.
-   - `compareScenarios`: estimates yearly kg CO2e and daily PM2.5 exposure percent ranges using published factors and explicit assumptions.
-2. **GenAI Layer (Personalisation & Natural-Language Q&A):**
-   - Uses ONLY a compact, privacy-safe context object (`buildContext`) containing rounded city coordinates, current readings, and engine recommendations—never raw names, street addresses, or ungrounded medical claims.
+1. **Deterministic TypeScript Rule Engines (Always Active):**
+   - `assessRisk`: Maps US AQI (`0–500`) and household sensitivity profiles (infants, children, older adults, asthma, COPD, heart disease, pregnancy, respiratory allergies) to Levels `0–5`, shifting vulnerable households one caution tier stricter at `AQI >= 101`.
+   - `findOutdoorWindows`: Scans the 36-hour hourly forecast for up to 3 cleanest contiguous windows per activity (`walk-or-exercise`, `school-run`, `airing-the-home`), explicitly reporting when no window meets the safe threshold.
+   - `generateRoutine` & `recommendAlternatives`: Build Morning/Daytime/Evening/Night checklists and select top 8 actions from a 28-item catalog matched to Indian urban winter smog and constrained strictly within the user's budget band.
+   - `sizePurifier` & `indoorHacks`: Compute required room CADR (`area (m²) * ceiling height (m) * target ACH`) and prioritise zero-cost and low-cost sealing steps.
+   - `compareScenarios`: Estimates annual greenhouse gas deltas (`kg CO2e/year`) and daily `PM2.5` exposure percentage ranges with explicit formulas and cited ranges.
+2. **Privacy-Safe Context Bridge (`buildContext`):**
+   - Strips raw user names, street addresses, and raw browser secrets. Sends only 2-decimal rounded coordinates (`~1 km` grid), normalized air/weather telemetry, sensitivity categories, and engine suggestions to GenAI routes.
 
-### Three Concrete Profile Examples
+### Household Calibration Examples
 
-1. **Family with an infant and a child with asthma in a metro apartment under Severe Smog (AQI ~320):**
-   - Risk shifts to Level 5 (maximum caution); school-run guidance advises fitted N95/FFP2 masks and avoiding idling vehicles outside gates.
-   - Windows to air the home are empty ("No clearly better time today"); indoor hacks prioritise sealing road-facing windows and running a purifier in the child's bedroom (e.g., 20 sqm × 2.7 m × 6 ACH = 324 m³/h).
-2. **Senior couple in an independent house using wood heating and biomass cooking on a low budget:**
-   - Risk shifts one step higher due to age/respiratory sensitivity; alternatives strictly exclude unaffordable purchases (`medium`/`high` cost bands) and prioritise replacing solid-fuel burning indoors, draught-proofing with low-cost strips, and supervised DIY filtration notes.
-3. **Work-from-home adult with a daily outdoor exercise habit:**
-   - Commute alternatives are not forced when commute distance is 0 km; routines suggest shifting daily runs to the cleanest mid-afternoon window or moving workouts indoors whenever AQI exceeds 150.
+| Persona | Conditions | Automated System Behavior |
+| :--- | :--- | :--- |
+| **Metro Family (Infant + Asthma)** | Severe Smog (`AQI ~320`), apartment near road | Elevates risk to Level 5; omits outdoor airing windows; recommends fitted N95/FFP2 masks, window sealing, and bedroom purifier CADR (`20 sqm * 2.7 m * 6 ACH = 324 m³/h`). |
+| **Senior Couple (Low Budget)** | Unhealthy air (`AQI ~175`), independent home, biomass fuel | Shifts caution tier up for seniors; hides medium/high-cost purifier hardware; prioritises solid-fuel replacement alternatives, draught strips, and exhaust ventilation. |
+| **Remote Worker (Daily Runner)** | Moderate–Unhealthy air, `0 km` daily commute | Suppresses irrelevant vehicle-switch cards; reschedules outdoor runs to the lowest hourly forecast window or moves training indoors above `AQI 150`. |
 
 ---
 
 ## How the Solution Works
 
-The app guides users across **11 accessible pages**:
+### Application Pages (11 Routes)
 
-1. `/` (**Home**): Current AQI badge, headline guidance, why-this-advice explanation, top 3 daily actions, next-best outdoor window, and a one-click Severe Smog scenario preview.
-2. `/setup` (**Setup**): 4-step accessible wizard (Location, Household, Home, Lifestyle) with Zod validation and localStorage persistence.
-3. `/today` (**Today**): Risk breakdown cards, 36-hour inline SVG forecast chart with AQI bands + `"Show as table"` toggle, best time windows, and pollutant explanations.
-4. `/routines` (**Routines**): Tickable Morning/Daytime/Evening/Night routine with daily progress persistence and `"Regenerate with AI"`.
-5. `/indoor` (**Indoor**): Live CADR purifier sizing calculator, `"Open windows now?"` decision, room-by-room hacks grouped by cost, clean-room checklist, and safety warnings.
-6. `/alternatives` (**Alternatives**): Top 8 personalised sustainable switches with area/cost filters, `"Not for me"` + `"Undo"`, `"Compare impact"` deep links, and AI weekly start tips.
-7. `/impact` (**Impact**): `"What if"` calculator showing emissions (kg CO2e/year) and exposure (% range) in separate bar groups, combined plan totals, and expandable assumptions/sources.
-8. `/community` (**Community**): Neighbourhood scaling calculator (default 20 households), plain-text notice generator (Copy / `.txt` download), open-burning reporting callout, and school/workplace AQI rules.
-9. `/assistant` (**Assistant**): Grounded Q&A chat (max 800 chars, Enter to send, 180-word concise replies, suggested prompts).
-10. `/learn` (**Learn**): US AQI table (noting differences from India's NAQI), why winter inversions trap smog, 8 Myths vs Facts disclosures, and data/factor sources.
-11. `/summary` (**Summary**): Printable one-page plan (`@media print`), `"Copy as text"`, JSON profile export/import (validated, max 200 KB), and `"Delete all my data"`.
+| Route | Title | Key Capabilities |
+| :--- | :--- | :--- |
+| `/` | **Home** | Current US AQI badge, headline guidance, why-this-advice bullets, top 3 actions, next clean window, and one-click Severe Smog toggle. |
+| `/setup` | **Setup Wizard** | 4-step validated household wizard (Location, Household, Home, Lifestyle) + 1-click demo profile and keyboard focus management. |
+| `/today` | **Today** | 36-hour inline SVG forecast chart with AQI bands + `Show as table` toggle, clean windows, pollutant breakdown, and live wind-dispersion brief. |
+| `/routines` | **Daily Routines** | Tickable Morning, Daytime, Evening, and Night actions persisted per day with optional AI personalisation. |
+| `/indoor` | **Indoor & CADR** | Live room CADR calculator, **Open windows now?** decision badge, cost-grouped indoor hacks, and clean-room checklist. |
+| `/alternatives` | **Alternatives** | Top 8 budget-matched sustainable switches, area/cost filters, dismiss + undo state, impact deep-links, and AI quick-start guidance. |
+| `/impact` | **Impact Calculator** | Interactive "What if" comparisons separating `kg CO2e/year` emissions and `%` PM2.5 exposure bars with cited source ranges. |
+| `/community` | **Community** | Neighbourhood scaling calculator (`20` households default), notice generator (`Copy` / `.txt` export), reporting links, and school/workplace rules. |
+| `/assistant` | **AI Assistant** | Context-grounded Q&A (`800`-char input limit, concise plain-text answers under `180` words, built-in fallback when AI is off). |
+| `/learn` | **Learn** | US AQI vs India NAQI explanation cards, winter temperature inversion science, 8 Myths vs Facts disclosures, and factor references. |
+| `/summary` | **Summary & Data** | Print-ready (`@media print`) plan, `Copy as text`, strict Zod JSON profile export/import (`<= 200 KB`), and one-click `Delete all my data`. |
 
-A global **Scenario switcher** (`Live`, `Moderate`, `Unhealthy`, `Severe smog`, `Hazardous`, `Manual AQI 0–500`) in the header strip allows demonstrating every feature even when local outdoor air is clean or offline.
+### Live Data APIs & Fallback Stack
 
----
-
-## AI Modes
-
-An always-visible banner at the top of every page shows the active AI state:
-
-- **Server key (`AI assistant: on`):** `GROQ_API_KEY` is configured on the server.
-- **User key (`AI assistant: on (using your key)`):** A user enters their own Groq key in the in-app `<dialog>`. The key is kept strictly in React tab memory (never `localStorage`, `sessionStorage`, or cookies) and attached via `x-user-groq-key` only to `/api/advice`, `/api/assistant`, and `/api/notice`.
-- **Off (`AI assistant: off...`):** All pages, routines, indoor tips, community notices, and Q&A continue working seamlessly using deterministic built-in rules and honest `"Built from your profile with built-in rules"` / `"Answered from your profile with built-in rules (AI is off)"` labels.
-
----
-
-## Impact Explanation
-
-- **Commute factors (kg CO2e / passenger-km):**
-  - Car: 0.08–0.15 (central 0.12) — UK DESNZ/DEFRA GHG Conversion Factors (2024/2025) & India GHG Program ranges.
-  - Two-wheeler: 0.035–0.083 (central 0.05, indicative) — India two-wheeler studies (Shakti/TERI) & UK DESNZ small motorbike.
-  - Bus: 0.02–0.104 (central 0.04, indicative) — CEEW/WRI India public bus & UK DESNZ local bus.
-  - Metro: 0.008–0.031 (central 0.02, indicative) — India MRTS grid-mix range & UK DESNZ Underground/Metro.
-  - Walk / Cycle / Work from home: 0.
-- **Idling & cooking:** US DOE / Natural Resources Canada idling burn rates (indicative); WHO Household Air Pollution notes on biomass-to-LPG/induction indoor PM2.5 reductions (indicative).
-- **Exposure model:** Transparent 24-hour time-weighted indoor/outdoor infiltration model with stated ranges (`0.55–0.75` closed-window I/O ratio, `0.20–0.38` with adequate purifier, `65–88%` real-world well-fitted N95 reduction, `20–40%` afternoon window reduction).
+| Endpoint | Upstream Sources (Keyless & Free) | Caching & Resilience |
+| :--- | :--- | :--- |
+| `GET /api/air` | Open-Meteo Air Quality (`us_aqi`, `pm2_5`, `pm10`, `no2`, `o3`, `so2`, `co`, `dust`, `uv_index`, 36h forecast) | `20m` fresh cache + `2h` stale fallback on outage |
+| `GET /api/weather` | Open-Meteo Weather (`temperature_2m`, `relative_humidity_2m`, `wind_speed_10m`, `wind_direction_10m`, `precipitation`) | `20m` cache + wind-trapping dispersion summary |
+| `GET /api/geocode` | Open-Meteo Geocoding -> OpenStreetMap Nominatim (`search` / `reverse`) -> BigDataCloud | Bounded coordinate rounding (`~1 km`), `20m` reverse cache |
+| `GET /api/ai-status` | Server environment inspection (`GROQ_API_KEY`) | Never returns or exposes secret material |
 
 ---
 
-## Assumptions
+## GenAI Integration & Modes
 
-- Uses the **US AQI** scale (which differs from India's National AQI categories).
-- Live air quality uses **Open-Meteo / CAMS modelled data** (~11 km grid resolution), which may differ from a street-level monitor.
-- Assumes 240 commuting working days/year (~5 days/week for 48 weeks) for yearly estimates.
-- Provides general environmental guidance only, **not medical advice** or health-outcome guarantees.
+All AI endpoints use **Groq Cloud (`groq-sdk`)** running **`llama-3.3-70b-versatile`** (`src/lib/ai/groq.ts`), with deterministic fallback builders (`src/lib/ai/fallback.ts`):
+
+| Route | Triggered From | Purpose & Strict Constraints |
+| :--- | :--- | :--- |
+| `POST /api/advice` | `/routines`, `/indoor`, `/alternatives` | Personalises rule-engine outputs into strict Zod-validated JSON (`summary` + `1–6 items`); never invents measurements, brands, or prices. |
+| `POST /api/assistant` | `/assistant` | Household-grounded air-quality Q&A (`800`-char prompt limit, plain text under `180` words, off-topic polite refusal). |
+| `POST /api/notice` | `/community` | Drafts ready-to-paste plain-text notices for `neighbours`, `school`, `workplace`, or `rwa` in `friendly` or `formal` tone. |
+
+### Active AI Modes (Visible in Global Banner)
+
+- **Server key (`AI assistant: on`):** Uses `GROQ_API_KEY` server-side only; protected by per-IP rate limits and `AI_DAILY_CAP` (configured at `500` in production).
+- **User key (`AI assistant: on (using your key)`):** Held strictly in React component tab memory (never `localStorage`, `sessionStorage`, or cookies) and forwarded only via `x-user-groq-key` to `/api/advice`, `/api/assistant`, and `/api/notice`.
+- **Fallback mode (`AI assistant: off`):** Runs deterministic rules cleanly across all 11 pages with explicit attribution labels.
 
 ---
 
-## Security and Privacy
+## Impact & Exposure Methodology
 
-- `import "server-only"` on all `/src/lib/ai/*` and `/src/lib/air/*` modules; `GROQ_API_KEY` is never exposed to the client bundle.
-- User-supplied keys stay in React state memory only, are never logged or returned in errors, and are scrubbed from outgoing AI text.
-- No personal names or street addresses collected; coordinates are rounded to 2 decimal places (~1 km).
-- Strict Zod validation (`.strict()` rejects unknown fields), 20 KB API body cap, per-IP rate limiting, global daily AI request cap (`AI_DAILY_CAP`), 20-minute air cache, and CSP (`default-src 'self'; connect-src 'self'`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Permissions-Policy` headers.
-- Zero `dangerouslySetInnerHTML`, `eval`, or `innerHTML`.
+- **Commute emission ranges (`kg CO2e / passenger-km`):**
+  - Car: `0.08–0.15` (central `0.12`) — UK DESNZ/DEFRA GHG Conversion Factors & India GHG Program ranges.
+  - Two-wheeler: `0.035–0.083` (central `0.05`, indicative) — Shakti/TERI India studies & UK DESNZ small motorbike factors.
+  - Bus: `0.02–0.104` (central `0.04`, indicative) — CEEW/WRI India public bus & UK DESNZ local bus factors.
+  - Metro: `0.008–0.031` (central `0.02`, indicative) — India MRTS grid-mix range & UK DESNZ rail/metro.
+  - Walk / Cycle / Work from home: `0`.
+- **Exposure model:** Transparent 24-hour time-weighted indoor/outdoor infiltration model (`0.55–0.75` closed-window I/O ratio, `0.20–0.38` with adequate purifier CADR, `65–88%` real-world well-fitted N95 reduction, `20–40%` afternoon window timing reduction).
+
+---
+
+## Assumptions & Limitations
+
+- Uses the **US AQI** scale (`0–500`), which uses different breakpoints than India's National AQI (explained explicitly on `/learn`).
+- Open-Meteo / CAMS operates on an `~11 km` atmospheric model grid and may under-represent street-canyon traffic spikes or indoor cooking fumes.
+- Yearly commute figures assume `240` working commuting days/year (`5 days/week * 48 weeks`).
+- Serverless rate limiting and `AI_DAILY_CAP` counters live in instance memory and reset across cold starts.
+
+---
+
+## Security & Privacy
+
+> [!NOTE]
+> Security headers and server guards are enforced at framework and route boundaries rather than relying only on client checks.
+
+- **Server isolation (`import "server-only"`):** Enforced across `src/lib/ai/*`, `src/lib/air/*`, and `src/lib/server/*`; secrets never reach client JS bundles.
+- **Transport & Document Headers (`next.config.mjs`):** Production CSP (`script-src 'self' 'unsafe-inline'` with `unsafe-eval` restricted strictly to local dev), `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `no-store` cache controls on pages/APIs.
+- **Input & Abuse Guards (`src/lib/server/requestGuard.ts`):** `20 KB` payload cap (header and byte-length verified), `.strict()` Zod schemas rejecting unexpected fields, `429` fixed-window IP rate limiting, `15s` Groq timeout + bounded retries, and `scrubSecret` output sanitization.
+- **Data Minimization:** Zero accounts, zero analytics cookies, zero street addresses, and 2-decimal rounded coordinates (`~1 km`). Zero `dangerouslySetInnerHTML`, `eval`, or `innerHTML`.
 
 ---
 
 ## Accessibility
 
-- Light, calm palette verified for WCAG AA contrast across all 6 AQI categories.
-- AQI categories always combine **colour + text name + distinct SVG shape**.
-- Skip link, semantic landmarks (`header`, `nav`, `main`, `footer`), one `<h1>` per page, native `<dialog>` for key entry, `aria-live="polite"` announcements, `role="img"` SVG chart with a `"Show as table"` toggle, and `prefers-reduced-motion` support.
-- Tested with `jest-axe` across all 11 pages and app shell (zero violations).
+- High-contrast light calm palette verified against **WCAG AA** requirements for every AQI severity level.
+- Every AQI badge combines **colour + category label + distinct geometric SVG shape**.
+- Skip link (`#main-content`), semantic landmarks (`header`, `nav`, `main`, `footer`), single `<h1>` per page, keyboard-focus validation summaries on `/setup`, native `<dialog>` for key entry, `aria-live="polite"` status announcements, accessible SVG forecast chart with `"Show as table"` toggle, and `prefers-reduced-motion` CSS support.
+- Zero violations verified with `jest-axe` across all interactive views.
 
 ---
 
-## Testing
+## Project Structure
 
-- **Vitest + Testing Library + `jest-axe`**: 21 test suites covering domain schemas, coordinate rounding, corrupted localStorage recovery, AQI boundaries, risk monotonicity (0–500), outdoor window finder, routines/alternatives differentiation & budget guards, impact math, indoor CADR sizing, mocked Open-Meteo & Groq API routes (rate limit, daily cap, oversized body, unknown fields, secret scrubbing), UI accessibility, and end-to-end scenario integration.
-- Commands: `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`, `npm run build`.
+```text
+src/
+├── app/
+│   ├── api/                 # API route handlers (air, weather, geocode, advice, assistant, notice, ai-status)
+│   ├── setup/               # Modular 4-step household setup page
+│   ├── today/               # 36h forecast, outdoor windows, pollutants & wind dispersion
+│   ├── routines/ indoor/ alternatives/ impact/ community/ assistant/ learn/ summary/
+├── components/
+│   ├── landing/             # Home overview & scenario preview
+│   ├── setup/               # Focused step components (LocationStep, HouseholdStep, HomeStep, LifestyleStep, ReviewStep)
+│   ├── shell/               # AppShell, AirContextStrip, AppStateProvider, AiKeyDialog, RequireProfile
+│   ├── today/               # Accessible SVG HourlyForecastChart & tabular toggle
+│   └── ui/                  # Design-system primitives (Button, Card, Callout, AqiBadge, Field, Select, Table)
+└── lib/
+    ├── ai/                  # Groq completion client + deterministic fallbacks
+    ├── air/                 # Modular HTTP/retry base, Open-Meteo Air, Weather, and Nominatim/BigDataCloud geocoder
+    ├── data/                # 28-item alternatives catalog + cited emission/exposure factors
+    ├── domain/              # Strict Zod schemas + privacy-safe AI context contract
+    ├── engine/              # Pure deterministic risk, window, routine, CADR, impact & scenario engines
+    ├── hooks/               # useAirQuality + coordinated weather fetch hook
+    ├── server/              # Shared rateLimit + parseCoordinateQuery / parseAndValidateBody guards
+    └── storage/             # SSR-safe localStorage profile store with corruption backup recovery
+tests/                       # 24 Vitest suites (domain, engine, storage, location, server guards, API, UI + jest-axe)
+```
 
 ---
 
-## Tech Stack
+## Testing & Verification
 
-Next.js 14 (App Router), TypeScript, Tailwind CSS, Zod, `groq-sdk`, Open-Meteo Geocoding & Air Quality APIs (CAMS), Vitest, Testing Library, `jest-axe`.
-
----
-
-## Limitations
-
-- Modelled 11 km CAMS grids can underestimate localized roadside hotspots or indoor cooking spikes.
-- Emission factors are indicative ranges; local fuel mix, occupancy, and regional electricity grids vary.
-- In-memory rate limits and daily AI caps reset when serverless instances recycle.
+| Check | Command | Verified Result |
+| :--- | :--- | :--- |
+| **Test Suite & Coverage** | `npm run test:coverage` | **24 test files / 75 tests passing** · **98.14% statement/line coverage** across `src/lib` (`100%` on `domain`, `location`, `requestGuard`, `rateLimit`) |
+| **Type Safety** | `npm run typecheck` | `0` TypeScript errors (`strict: true`) |
+| **Static Linting** | `npm run lint` | `0` ESLint errors or warnings (`next/core-web-vitals`) |
+| **Code Formatting** | `npx prettier --check "src/**/*.{ts,tsx}"` | Consistent formatting across all source files |
+| **Production Build** | `npm run build` | `22 / 22` App Router static & dynamic routes compiled cleanly |
 
 ---
 
-## Data Attribution
+## Local Development
 
-Air quality data: **Open-Meteo**, **CAMS (Copernicus Atmosphere Monitoring Service)**.
+```bash
+git clone https://github.com/meetchauhan17/Urban-Air-Quality-Assistant.git
+cd Urban-Air-Quality-Assistant
+npm install
+cp .env.example .env   # Optional: add GROQ_API_KEY and AI_DAILY_CAP=500
+npm run dev            # Runs at http://localhost:3000 (isolated .next-dev build dir)
+```
+
+### Environment Variables
+
+| Variable | Required | Default | Purpose |
+| :--- | :--- | :--- | :--- |
+| `GROQ_API_KEY` | Optional | Unset (rules mode) | Enables server-side Groq completions (`llama-3.3-70b-versatile`) |
+| `AI_DAILY_CAP` | Optional | `500` | Daily server-wide AI request cap across routes |
+
+---
+
+<div align="center">
+  <sub>Data Attribution: Open-Meteo, CAMS (Copernicus Atmosphere Monitoring Service), OpenStreetMap Nominatim, and BigDataCloud.</sub>
+</div>

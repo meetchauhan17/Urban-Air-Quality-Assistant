@@ -20,7 +20,7 @@ export type AdvicePayload = z.infer<typeof AdviceResponseSchema>;
 
 export function buildFallbackAdvice(
   context: AiContext,
-  focus: "routine" | "indoor" | "alternatives"
+  focus: "routine" | "indoor" | "alternatives",
 ): AdvicePayload {
   if (focus === "indoor") {
     const items = context.engineSuggestions.indoorActions
@@ -105,18 +105,28 @@ export function buildFallbackAdvice(
 
 export function buildFallbackAssistantReply(
   lastUserMessage: string,
-  context: AiContext
+  context: AiContext,
 ): string {
   const q = lastUserMessage.toLowerCase();
 
-  if (q.includes("exercise") || q.includes("walk") || q.includes("run") || q.includes("play")) {
+  if (
+    q.includes("exercise") ||
+    q.includes("walk") ||
+    q.includes("run") ||
+    q.includes("play")
+  ) {
     const win = context.forecastHighlights.bestWalkWindow
       ? ` The lowest-AQI window today is around ${context.forecastHighlights.bestWalkWindow}.`
       : " No clearly low-AQI window is forecast today, so keep outdoor time short.";
     return `${context.risk.exerciseGuidance}${win} (Current AQI in ${context.location.label}: ${context.air.aqi}, ${context.risk.categoryLabel}.) This is general guidance, not medical advice.`;
   }
 
-  if (q.includes("purifier") || q.includes("cadr") || q.includes("bedroom") || q.includes("indoor")) {
+  if (
+    q.includes("purifier") ||
+    q.includes("cadr") ||
+    q.includes("bedroom") ||
+    q.includes("indoor")
+  ) {
     const existing = context.homeSummary.hasPurifier
       ? `You already have a purifier${
           context.homeSummary.purifierCadrM3h
@@ -131,7 +141,11 @@ export function buildFallbackAssistantReply(
     return `Winter smog often worsens because cold ground-level air gets trapped beneath warmer air above (a temperature inversion), slowing vertical mixing while calm winds hold traffic, heating, and open-burning smoke close to street level. General guidance only.`;
   }
 
-  if (q.includes("best change") || q.includes("single") || q.includes("alternative")) {
+  if (
+    q.includes("best change") ||
+    q.includes("single") ||
+    q.includes("alternative")
+  ) {
     const top = context.engineSuggestions.alternativeTitles[0];
     return top
       ? `Based on your profile, a strong practical step is: ${top}. Keep your highest-exposure hours (AQI ${context.air.aqi}) indoors with closed windows where possible. General guidance only.`
@@ -139,7 +153,9 @@ export function buildFallbackAssistantReply(
   }
 
   // Default: "what should I do today?"
-  const topSteps = context.engineSuggestions.routineActions.slice(0, 3).join(" ");
+  const topSteps = context.engineSuggestions.routineActions
+    .slice(0, 3)
+    .join(" ");
   return `In ${context.location.label}, AQI is ${context.air.aqi} (${context.risk.categoryLabel}). ${context.risk.headline}. ${context.risk.maskGuidance} Top steps: ${topSteps} General guidance only, not medical advice.`;
 }
 
@@ -147,22 +163,21 @@ export function buildFallbackNotice(
   audience: "neighbours" | "school" | "workplace" | "rwa",
   tone: "friendly" | "formal",
   actionIds: string[],
-  context: AiContext
+  context: AiContext,
 ): string {
   const selectedTitles = actionIds
     .map((id) => ALTERNATIVES_CATALOG.find((a) => a.id === id)?.title)
     .filter((t): t is string => Boolean(t));
 
   const greetingMap = {
-    neighbours: tone === "friendly" ? "Dear Neighbours," : "Notice to Residents,",
+    neighbours:
+      tone === "friendly" ? "Dear Neighbours," : "Notice to Residents,",
     school:
       tone === "friendly"
         ? "Dear Parents and School Community,"
         : "Advisory for Students, Parents, and Staff,",
     workplace:
-      tone === "friendly"
-        ? "Hi Team,"
-        : "Workplace Clean-Air Advisory,",
+      tone === "friendly" ? "Hi Team," : "Workplace Clean-Air Advisory,",
     rwa:
       tone === "friendly"
         ? "Dear Residents and RWA Members,"

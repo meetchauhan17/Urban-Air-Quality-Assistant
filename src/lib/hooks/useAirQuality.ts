@@ -27,7 +27,7 @@ export interface UseAirQualityResult {
 export function useAirQuality(
   location: Location,
   mode: AirDataMode,
-  manualAqi: number = 150
+  manualAqi: number = 150,
 ): UseAirQualityResult {
   const lat = Math.round(location.latitude * 100) / 100;
   const lon = Math.round(location.longitude * 100) / 100;
@@ -43,7 +43,7 @@ export function useAirQuality(
     weather: WeatherConditions;
   } | null>(null);
   const [liveStatus, setLiveStatus] = useState<"loading" | "ready" | "offline">(
-    "loading"
+    "loading",
   );
   const [refreshTick, setRefreshTick] = useState(0);
 
@@ -56,7 +56,7 @@ export function useAirQuality(
 
     const controller = new AbortController();
     setLiveStatus((prev) =>
-      liveData?.coordKey === coordKey && prev === "ready" ? "ready" : "loading"
+      liveData?.coordKey === coordKey && prev === "ready" ? "ready" : "loading",
     );
 
     const ts = Date.now();

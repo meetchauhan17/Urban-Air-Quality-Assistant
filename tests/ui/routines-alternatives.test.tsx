@@ -31,7 +31,7 @@ describe("Routines and Alternatives pages", () => {
         if (url.includes("/api/ai-status")) {
           return new Response(
             JSON.stringify({ mode: "server", message: "on" }),
-            { status: 200 }
+            { status: 200 },
           );
         }
         if (url.includes("/api/advice")) {
@@ -49,21 +49,21 @@ describe("Routines and Alternatives pages", () => {
               ],
               source: "ai-server",
             }),
-            { status: 200 }
+            { status: 200 },
           );
         }
         return new Response("{}", { status: 404 });
-      })
+      }),
     );
 
     const { container, unmount } = render(
       <AppStateProvider>
         <RoutinesPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     expect(
-      screen.getByText(/Built from your profile with built-in rules/i)
+      screen.getByText(/Built from your profile with built-in rules/i),
     ).toBeInTheDocument();
 
     const checkboxes = screen.getAllByRole("checkbox");
@@ -73,12 +73,14 @@ describe("Routines and Alternatives pages", () => {
 
     // Trigger AI generation
     fireEvent.click(
-      screen.getByRole("button", { name: /Regenerate with AI/i })
+      screen.getByRole("button", { name: /Regenerate with AI/i }),
     );
     await waitFor(() => {
       expect(screen.getByText(/Personalised by AI/i)).toBeInTheDocument();
     });
-    expect(screen.getByText(/Custom AI routine summary\./i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Custom AI routine summary\./i),
+    ).toBeInTheDocument();
 
     expect(await axe(container)).toHaveNoViolations();
     unmount();
@@ -87,7 +89,7 @@ describe("Routines and Alternatives pages", () => {
     render(
       <AppStateProvider>
         <RoutinesPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
     expect(screen.getByText(/1 of \d+ done today/i)).toBeInTheDocument();
   });
@@ -95,23 +97,24 @@ describe("Routines and Alternatives pages", () => {
   it("renders Alternatives with filters, Not for me + Undo, and passes jest-axe", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(JSON.stringify({ mode: "off", message: "off" }), {
-          status: 200,
-        })
-      )
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ mode: "off", message: "off" }), {
+            status: 200,
+          }),
+      ),
     );
 
     const { container } = render(
       <AppStateProvider>
         <AlternativesPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     expect(
       screen.getByRole("heading", {
         name: /Sustainable alternatives for your routine/i,
-      })
+      }),
     ).toBeInTheDocument();
 
     const hideButtons = screen.getAllByRole("button", { name: /Not for me/i });
@@ -119,14 +122,14 @@ describe("Routines and Alternatives pages", () => {
     expect(initialCount).toBeGreaterThan(0);
 
     fireEvent.click(hideButtons[0]);
-    expect(
-      screen.getAllByRole("button", { name: /Not for me/i }).length
-    ).toBe(initialCount - 1);
+    expect(screen.getAllByRole("button", { name: /Not for me/i }).length).toBe(
+      initialCount - 1,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: /Undo last hide/i }));
-    expect(
-      screen.getAllByRole("button", { name: /Not for me/i }).length
-    ).toBe(initialCount);
+    expect(screen.getAllByRole("button", { name: /Not for me/i }).length).toBe(
+      initialCount,
+    );
 
     expect(await axe(container)).toHaveNoViolations();
   });

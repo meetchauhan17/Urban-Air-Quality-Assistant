@@ -1,10 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { AiContextSchema } from "@/lib/domain/aiContext";
-import {
-  AdviceResponseSchema,
-  buildFallbackAdvice,
-} from "@/lib/ai/fallback";
+import { AdviceResponseSchema, buildFallbackAdvice } from "@/lib/ai/fallback";
 import {
   AiResponseSource,
   consumeDailyQuota,
@@ -24,7 +21,7 @@ const AdviceRequestSchema = z
 function buildAdvicePrompts(
   contextJson: string,
   focus: "routine" | "indoor" | "alternatives",
-  strictRetry: boolean
+  strictRetry: boolean,
 ) {
   const system = [
     "You are an Urban Air Quality Assistant helping families and communities handle winter smog.",
@@ -48,7 +45,7 @@ export async function POST(request: Request) {
   const guard = await parseAndValidateBody(
     request,
     "advice",
-    AdviceRequestSchema
+    AdviceRequestSchema,
   );
   if (!guard.ok) return guard.response;
 
@@ -67,9 +64,10 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         code: "DAILY_CAP_REACHED",
-        message: "Daily AI request limit reached. Built-in rule guidance remains available.",
+        message:
+          "Daily AI request limit reached. Built-in rule guidance remains available.",
       },
-      { status: 429 }
+      { status: 429 },
     );
   }
 
@@ -82,7 +80,7 @@ export async function POST(request: Request) {
       const { system, user } = buildAdvicePrompts(
         contextJson,
         focus,
-        strictRetry
+        strictRetry,
       );
       const raw = await runGroqCompletion(
         resolved.apiKey,
@@ -90,7 +88,7 @@ export async function POST(request: Request) {
           { role: "system", content: system },
           { role: "user", content: user },
         ],
-        { jsonMode: true, maxTokens: 900, temperature: 0.25 }
+        { jsonMode: true, maxTokens: 900, temperature: 0.25 },
       );
 
       const cleaned = scrubSecret(raw, resolved.apiKey);

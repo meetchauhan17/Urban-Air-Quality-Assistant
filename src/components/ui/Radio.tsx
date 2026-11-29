@@ -32,7 +32,10 @@ export function RadioGroup({
     [errorId, helperId].filter(Boolean).join(" ") || undefined;
 
   return (
-    <fieldset aria-describedby={describedBy} className="flex min-w-0 flex-col gap-2">
+    <fieldset
+      aria-describedby={describedBy}
+      className="flex min-w-0 flex-col gap-2"
+    >
       <legend className="text-base font-medium text-ink">{legend}</legend>
       {helperText && (
         <p id={helperId} className="text-sm text-secondary">

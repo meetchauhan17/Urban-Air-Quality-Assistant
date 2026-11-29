@@ -25,7 +25,7 @@ function getTodayKey(): string {
   const d = new Date();
   const pad = (n: number) => String(n).padStart(2, "0");
   return `air-assistant:routine-checks:${d.getFullYear()}-${pad(
-    d.getMonth() + 1
+    d.getMonth() + 1,
   )}-${pad(d.getDate())}`;
 }
 
@@ -114,13 +114,13 @@ function RoutinesContent() {
       activeReading,
       risk,
       windows,
-      forecast
+      forecast,
     );
 
     const res = await callAiApi<AdviceResponse>(
       "/api/advice",
       { context: ctx, focus: "routine" },
-      controller.signal
+      controller.signal,
     );
 
     if (controller.signal.aborted) return;
@@ -135,11 +135,13 @@ function RoutinesContent() {
     announce(
       res.data.source === "fallback"
         ? "Updated routine using built-in rules."
-        : "Routine personalised by AI."
+        : "Routine personalised by AI.",
     );
   };
 
-  const doneCount = allItems.filter((item) => checkedIds.includes(item.id)).length;
+  const doneCount = allItems.filter((item) =>
+    checkedIds.includes(item.id),
+  ).length;
   const isAiActive =
     aiAdvice !== null &&
     (aiAdvice.source === "ai-server" || aiAdvice.source === "ai-user");

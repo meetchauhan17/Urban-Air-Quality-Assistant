@@ -21,11 +21,12 @@ describe("Indoor page", () => {
     saveProfile(makeValidProfile()); // 20 sqm, 2.7 m ceiling
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(JSON.stringify({ mode: "off", message: "off" }), {
-          status: 200,
-        })
-      )
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ mode: "off", message: "off" }), {
+            status: 200,
+          }),
+      ),
     );
   });
 
@@ -35,17 +36,15 @@ describe("Indoor page", () => {
     const { container } = render(
       <AppStateProvider>
         <IndoorPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     expect(
-      screen.getByRole("heading", { name: /Indoor air today/i })
+      screen.getByRole("heading", { name: /Indoor air today/i }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/No — keep windows closed/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/No — keep windows closed/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Unvented heaters and indoor burning are hazardous/i)
+      screen.getByText(/Unvented heaters and indoor burning are hazardous/i),
     ).toBeInTheDocument();
 
     // Update CADR check input
@@ -61,12 +60,12 @@ describe("Indoor page", () => {
     render(
       <AppStateProvider>
         <IndoorPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
     // In moderate scenario for sensitive household (threshold 50), if current hour > 50 it says Not now;
     // either way the Open windows now? heading and explicit Yes/No reason must render.
     expect(
-      screen.getByRole("heading", { name: /Open windows now\?/i })
+      screen.getByRole("heading", { name: /Open windows now\?/i }),
     ).toBeInTheDocument();
   });
 
@@ -75,7 +74,7 @@ describe("Indoor page", () => {
     render(
       <AppStateProvider>
         <IndoorPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     const areaInput = screen.getByLabelText(/Room area/i) as HTMLInputElement;

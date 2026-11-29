@@ -35,7 +35,7 @@ function allowedByBudget(cost: CostBand, budget: BudgetBand): boolean {
 function buildWhyForYou(
   item: AlternativeItem,
   profile: Profile,
-  risk: RiskAssessment
+  risk: RiskAssessment,
 ): string {
   switch (item.area) {
     case "commute":
@@ -70,7 +70,7 @@ function buildWhyForYou(
 export function recommendAlternatives(
   profile: Profile,
   risk: RiskAssessment,
-  limit = 8
+  limit = 8,
 ): RecommendedAlternative[] {
   const scored: RecommendedAlternative[] = [];
 
@@ -103,7 +103,8 @@ export function recommendAlternatives(
 
     const denominator =
       EFFORT_PENALTY[item.effort] * COST_PENALTY[item.costBand];
-    const score = Math.round(((item.baseImpact * habitBoost) / denominator) * 100) / 100;
+    const score =
+      Math.round(((item.baseImpact * habitBoost) / denominator) * 100) / 100;
 
     scored.push({
       ...item,

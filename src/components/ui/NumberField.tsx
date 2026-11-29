@@ -1,7 +1,9 @@
 import React, { useId } from "react";
 
-export interface NumberFieldProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "id" | "type"> {
+export interface NumberFieldProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "id" | "type"
+> {
   id?: string;
   label: string;
   helperText?: string;
@@ -20,7 +22,7 @@ export const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
       className = "",
       ...props
     },
-    ref
+    ref,
   ) {
     const autoId = useId();
     const id = providedId ?? autoId;
@@ -67,5 +69,5 @@ export const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(
         )}
       </div>
     );
-  }
+  },
 );

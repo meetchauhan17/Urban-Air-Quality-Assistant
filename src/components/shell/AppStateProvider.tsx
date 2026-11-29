@@ -60,7 +60,7 @@ export interface AppStateValue {
   callAiApi: <TRes>(
     endpoint: "/api/advice" | "/api/assistant" | "/api/notice",
     payload: unknown,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ) => Promise<{ ok: true; data: TRes } | { ok: false; error: string }>;
   announce: (message: string) => void;
   announcement: string;
@@ -90,7 +90,8 @@ const VALID_SCENARIOS = new Set<AirDataMode>([
 export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const { profile, save: saveProfile } = useProfile();
 
-  const [guestLocation, setGuestLocation] = useState<Location>(DEFAULT_LOCATION);
+  const [guestLocation, setGuestLocation] =
+    useState<Location>(DEFAULT_LOCATION);
   const [scenario, setScenarioState] = useState<AirDataMode>("live");
   const [manualAqi, setManualAqiState] = useState<number>(180);
   const [serverAiMode, setServerAiMode] = useState<"server" | "off">("off");
@@ -183,7 +184,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setGuestLocation(rounded);
       }
     },
-    [profile, saveProfile]
+    [profile, saveProfile],
   );
 
   const effectiveProfile = useMemo<Profile>(() => {
@@ -220,7 +221,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const activeReading = air.reading ?? FALLBACK_READING;
   const risk = useMemo(
     () => assessRisk(activeReading, effectiveProfile.household),
-    [activeReading, effectiveProfile.household]
+    [activeReading, effectiveProfile.household],
   );
 
   const windows = useMemo(
@@ -228,7 +229,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       findOutdoorWindows(air.forecast, risk, {
         currentAqi: activeReading.aqi,
       }),
-    [air.forecast, risk, activeReading.aqi]
+    [air.forecast, risk, activeReading.aqi],
   );
 
   const hasUserKey = userKey.trim().length >= 20;
@@ -243,7 +244,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       setUserKeyState(key.trim());
       announce("AI key updated for this browser tab session.");
     },
-    [announce]
+    [announce],
   );
 
   const clearUserKey = useCallback(() => {
@@ -255,7 +256,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     async <TRes,>(
       endpoint: "/api/advice" | "/api/assistant" | "/api/notice",
       payload: unknown,
-      signal?: AbortSignal
+      signal?: AbortSignal,
     ): Promise<{ ok: true; data: TRes } | { ok: false; error: string }> => {
       const headers: Record<string, string> = {
         "Content-Type": "application/json",
@@ -272,13 +273,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
           signal,
         });
         const data = (await res.json().catch(() => null)) as
-          | (TRes & { message?: string })
-          | null;
+          (TRes & { message?: string }) | null;
         if (!res.ok || !data) {
           return {
             ok: false,
             error:
-              data && typeof data === "object" && "message" in data && data.message
+              data &&
+              typeof data === "object" &&
+              "message" in data &&
+              data.message
                 ? String(data.message)
                 : "AI service could not complete this request. Built-in rules remain available.",
           };
@@ -290,11 +293,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         }
         return {
           ok: false,
-          error: "Network error while contacting AI endpoint. Please try again.",
+          error:
+            "Network error while contacting AI endpoint. Please try again.",
         };
       }
     },
-    [userKey]
+    [userKey],
   );
 
   const openKeyDialog = useCallback(() => setIsKeyDialogOpen(true), []);

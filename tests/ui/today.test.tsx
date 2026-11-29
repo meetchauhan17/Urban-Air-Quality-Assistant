@@ -22,11 +22,12 @@ describe("Today page", () => {
     window.sessionStorage.setItem("air-assistant:scenario:v1", "severe-smog");
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(JSON.stringify({ mode: "off", message: "off" }), {
-          status: 200,
-        })
-      )
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ mode: "off", message: "off" }), {
+            status: 200,
+          }),
+      ),
     );
   });
 
@@ -34,34 +35,35 @@ describe("Today page", () => {
     const { container } = render(
       <AppStateProvider>
         <TodayPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     await waitFor(() => {
       expect(
-        screen.getByRole("img", { name: /36-hour US AQI forecast chart/i })
+        screen.getByRole("img", { name: /36-hour US AQI forecast chart/i }),
       ).toBeInTheDocument();
     });
 
     // Urgent warning callout under severe smog
     expect(
-      screen.getByText(/Protective steps for unhealthy air/i)
+      screen.getByText(/Protective steps for unhealthy air/i),
     ).toBeInTheDocument();
 
     // Empty window honest message under severe smog
     expect(
-      screen.getAllByText(/No clearly better time today; keep outdoor time short\./i)
-        .length
+      screen.getAllByText(
+        /No clearly better time today; keep outdoor time short\./i,
+      ).length,
     ).toBeGreaterThan(0);
 
     // Toggle to table
     const toggleBtn = screen.getByRole("button", { name: /Show as table/i });
     fireEvent.click(toggleBtn);
     expect(
-      screen.getByRole("table", { name: /36-hour US AQI forecast/i })
+      screen.getByRole("table", { name: /36-hour US AQI forecast/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Show as chart/i })
+      screen.getByRole("button", { name: /Show as chart/i }),
     ).toBeInTheDocument();
 
     expect(await axe(container)).toHaveNoViolations();

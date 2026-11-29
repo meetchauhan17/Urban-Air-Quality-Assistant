@@ -41,7 +41,7 @@ describe("outdoor windows engine", () => {
     // Airing the home: threshold 100 for healthy adults, must be < currentAqi (190)
     expect(result["airing-the-home"].windows.length).toBeGreaterThan(0);
     expect(result["airing-the-home"].windows[0].averageAqi).toBeLessThanOrEqual(
-      100
+      100,
     );
   });
 
@@ -52,7 +52,7 @@ describe("outdoor windows engine", () => {
 
     expect(result["airing-the-home"].windows).toEqual([]);
     expect(result["airing-the-home"].emptyMessage).toBe(
-      "No clearly better time today; keep outdoor time short."
+      "No clearly better time today; keep outdoor time short.",
     );
   });
 
@@ -62,14 +62,14 @@ describe("outdoor windows engine", () => {
       (_, i) => ({
         time: `2026-11-27T${String(i).padStart(2, "0")}:00`,
         aqi: 340,
-      })
+      }),
     );
     const risk = assessRisk({ aqi: 340 }, sensitiveFamily);
     const result = findOutdoorWindows(severeFlat, risk, { currentAqi: 340 });
 
     expect(result["walk-or-exercise"].windows).toEqual([]);
     expect(result["walk-or-exercise"].emptyMessage).toBe(
-      "No clearly better time today; keep outdoor time short."
+      "No clearly better time today; keep outdoor time short.",
     );
     expect(result["school-run"].windows).toEqual([]);
     expect(result["airing-the-home"].windows).toEqual([]);

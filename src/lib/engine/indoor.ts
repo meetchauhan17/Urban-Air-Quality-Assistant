@@ -34,13 +34,15 @@ export function targetAchForAqi(aqi: number): { ach: number; reason: string } {
   if (aqi <= 100) {
     return {
       ach: 4,
-      reason: "4 air changes per hour (ACH) is suitable for Good or Moderate outdoor air.",
+      reason:
+        "4 air changes per hour (ACH) is suitable for Good or Moderate outdoor air.",
     };
   }
   if (aqi <= 200) {
     return {
       ach: 5,
-      reason: "5 air changes per hour (ACH) is targeted for Unhealthy air days.",
+      reason:
+        "5 air changes per hour (ACH) is targeted for Unhealthy air days.",
     };
   }
   return {
@@ -71,10 +73,7 @@ export function sizePurifier(room: PurifierRoomInput): PurifierSizingResult {
   let adequacySummary =
     "Look for a true HEPA purifier with a smoke/particle CADR within the recommended range.";
 
-  if (
-    room.existingCadrM3h !== undefined &&
-    room.existingCadrM3h > 0
-  ) {
+  if (room.existingCadrM3h !== undefined && room.existingCadrM3h > 0) {
     achievedAch = Math.round((room.existingCadrM3h / volumeM3) * 10) / 10;
     isAdequate = room.existingCadrM3h >= requiredCadrM3h;
     adequacySummary = isAdequate
@@ -137,7 +136,7 @@ export function indoorHacks(
   profile: Profile,
   reading: Pick<AirReading, "aqi">,
   risk: RiskAssessment,
-  windows?: Record<WindowActivity, ActivityWindows>
+  windows?: Record<WindowActivity, ActivityWindows>,
 ): IndoorHack[] {
   const hacks: IndoorHack[] = [];
   const airWindow = windows?.["airing-the-home"]?.windows[0];
@@ -150,7 +149,7 @@ export function indoorHacks(
     action: airWindow
       ? `Keep windows closed during smog peaks and air the home briefly around ${airWindow.startTime.slice(
           11,
-          16
+          16,
         )}–${airWindow.endTime.slice(11, 16)} when AQI dips to ~${airWindow.averageAqi}.`
       : `Keep outer windows closed while outdoor AQI is ${reading.aqi}; only air rooms when outdoor AQI drops below your household threshold.`,
     why: "Opening windows during stagnant morning or night smog pulls fine particles indoors rapidly.",

@@ -26,10 +26,9 @@ describe("Home and Setup pages", () => {
       vi.fn(async (input: RequestInfo | URL) => {
         const url = String(input);
         if (url.includes("/api/ai-status")) {
-          return new Response(
-            JSON.stringify({ mode: "off", message: "off" }),
-            { status: 200 }
-          );
+          return new Response(JSON.stringify({ mode: "off", message: "off" }), {
+            status: 200,
+          });
         }
         return new Response(
           JSON.stringify({
@@ -41,9 +40,9 @@ describe("Home and Setup pages", () => {
             },
             forecast: [],
           }),
-          { status: 200 }
+          { status: 200 },
         );
-      })
+      }),
     );
   });
 
@@ -51,20 +50,24 @@ describe("Home and Setup pages", () => {
     const { container } = render(
       <AppStateProvider>
         <HomePage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     await waitFor(() => {
       expect(screen.getAllByText(/AQI 88/i).length).toBeGreaterThan(0);
     });
-    expect(screen.getByText(/Personalise this for your family/i)).toBeInTheDocument();
-    expect(screen.getByText(/Three top actions for today/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Personalise this for your family/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Three top actions for today/i),
+    ).toBeInTheDocument();
 
     fireEvent.click(
-      screen.getByRole("button", { name: /Try Severe smog scenario/i })
+      screen.getByRole("button", { name: /Try Severe smog scenario/i }),
     );
     expect(
-      screen.getByRole("button", { name: /Return to Live data/i })
+      screen.getByRole("button", { name: /Return to Live data/i }),
     ).toBeInTheDocument();
 
     const results = await axe(container);
@@ -75,7 +78,7 @@ describe("Home and Setup pages", () => {
     const { container } = render(
       <AppStateProvider>
         <SetupPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     // Step 1: clear location label to trigger validation error & focus
@@ -93,7 +96,9 @@ describe("Home and Setup pages", () => {
     fireEvent.click(screen.getByRole("button", { name: /Next step/i }));
 
     // Step 2: Household
-    expect(screen.getByText(/Step 2 of 4: Household members/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Step 2 of 4: Household members/i),
+    ).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(screen.getByRole("button", { name: /Next step/i }));
 
@@ -103,14 +108,18 @@ describe("Home and Setup pages", () => {
     fireEvent.click(screen.getByRole("button", { name: /Next step/i }));
 
     // Step 4: Lifestyle -> Review
-    expect(screen.getByText(/Step 4 of 4: Daily lifestyle/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Step 4 of 4: Daily lifestyle/i),
+    ).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(screen.getByRole("button", { name: /Review profile/i }));
 
     // Review -> Save
-    expect(screen.getByText(/Review your profile before saving/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Review your profile before saving/i),
+    ).toBeInTheDocument();
     fireEvent.click(
-      screen.getByRole("button", { name: /Save profile & view Today/i })
+      screen.getByRole("button", { name: /Save profile & view Today/i }),
     );
 
     const stored = readProfile();

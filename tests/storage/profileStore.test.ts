@@ -49,7 +49,7 @@ describe("profileStore", () => {
   it("recovers cleanly from schema-invalid JSON by moving it to a backup key", () => {
     window.localStorage.setItem(
       PROFILE_STORAGE_KEY,
-      JSON.stringify({ location: { label: "X", latitude: 999, longitude: 0 } })
+      JSON.stringify({ location: { label: "X", latitude: 999, longitude: 0 } }),
     );
     const res = readProfile();
     expect(res).toEqual({ ok: true, data: null, recovered: true });
@@ -77,5 +77,39 @@ describe("profileStore", () => {
     const cleared = clearProfile();
     expect(cleared).toEqual({ ok: true, data: null });
     expect(readProfile()).toEqual({ ok: true, data: null });
+  });
+
+  it("rejects schema-invalid profiles without overwriting storage and handles storage read errors", () => {
+    const badProfile = {
+      ...makeValidProfile(),
+      location: { label: "", latitude: 200, longitude: 77 },
+    };
+    const res = saveProfile(badProfile);
+    expect(res.ok).toBe(false);
+
+    vi.spyOn(Storage.prototype, "getItem").mockImplementationOnce(() => {
+      throw new Error("storage blocked");
+    });
+    const blocked = readProfile();
+    expect(blocked).toEqual({ ok: false, error: "storage blocked" });
+  });
+
+  it("removes corrupted primary key even when backup write throws", () => {
+    window.localStorage.setItem(PROFILE_STORAGE_KEY, "{corrupt");
+    const origSetItem = Storage.prototype.setItem;
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(function (
+      this: Storage,
+      key: string,
+      val: string,
+    ) {
+      if (key.startsWith(PROFILE_BACKUP_PREFIX)) {
+        throw new Error("backup quota full");
+      }
+      return origSetItem.call(this, key, val);
+    });
+
+    const recovered = readProfile();
+    expect(recovered).toEqual({ ok: true, data: null, recovered: true });
+    expect(window.localStorage.getItem(PROFILE_STORAGE_KEY)).toBeNull();
   });
 });

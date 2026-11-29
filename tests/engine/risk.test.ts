@@ -46,8 +46,12 @@ describe("risk assessment engine", () => {
   });
 
   it("includes schoolGuidance only when children/teens live in the household", () => {
-    expect(assessRisk({ aqi: 175 }, healthyAdults).schoolGuidance).toBeUndefined();
-    expect(assessRisk({ aqi: 175 }, childWithAsthma).schoolGuidance).toBeTruthy();
+    expect(
+      assessRisk({ aqi: 175 }, healthyAdults).schoolGuidance,
+    ).toBeUndefined();
+    expect(
+      assessRisk({ aqi: 175 }, childWithAsthma).schoolGuidance,
+    ).toBeTruthy();
   });
 
   it("always includes non-empty whyThisAdvice and seekCareNote", () => {
@@ -55,7 +59,9 @@ describe("risk assessment engine", () => {
       for (const hh of [healthyAdults, childWithAsthma, seniorHousehold]) {
         const res = assessRisk({ aqi }, hh);
         expect(res.whyThisAdvice.length).toBeGreaterThanOrEqual(1);
-        expect(res.seekCareNote).toContain("general guidance, not medical advice");
+        expect(res.seekCareNote).toContain(
+          "general guidance, not medical advice",
+        );
       }
     }
   });

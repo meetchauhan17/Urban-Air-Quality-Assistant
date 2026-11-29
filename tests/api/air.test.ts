@@ -58,7 +58,9 @@ describe("air, weather, and geocode API routes", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
     // Repeat with slightly different decimals that round to the same 28.61, 77.21 -> cache hit
-    const req2 = new Request("http://localhost/api/air?lat=28.6111&lon=77.2111");
+    const req2 = new Request(
+      "http://localhost/api/air?lat=28.6111&lon=77.2111",
+    );
     const res2 = await getAir(req2);
     expect(res2.status).toBe(200);
     const body2 = await res2.json();
@@ -79,7 +81,7 @@ describe("air, weather, and geocode API routes", () => {
         ok: false,
         status: 500,
         text: async () => "secret upstream stack trace",
-      })
+      }),
     );
 
     const req = new Request("http://localhost/api/air?lat=28.61&lon=77.21");
@@ -127,11 +129,13 @@ describe("air, weather, and geocode API routes", () => {
       });
     vi.stubGlobal("fetch", fetchMock);
 
-    const bad = await getGeocode(new Request("http://localhost/api/geocode?q=a"));
+    const bad = await getGeocode(
+      new Request("http://localhost/api/geocode?q=a"),
+    );
     expect(bad.status).toBe(400);
 
     const good = await getGeocode(
-      new Request("http://localhost/api/geocode?q=Delhi")
+      new Request("http://localhost/api/geocode?q=Delhi"),
     );
     expect(good.status).toBe(200);
     const body = await good.json();
@@ -140,7 +144,7 @@ describe("air, weather, and geocode API routes", () => {
     ]);
 
     const fallback = await getGeocode(
-      new Request("http://localhost/api/geocode?q=Sector%2062%20Noida")
+      new Request("http://localhost/api/geocode?q=Sector%2062%20Noida"),
     );
     expect(fallback.status).toBe(200);
     const fbBody = await fallback.json();
@@ -166,7 +170,7 @@ describe("air, weather, and geocode API routes", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     const res = await getGeocode(
-      new Request("http://localhost/api/geocode?lat=21.1702&lon=72.8311")
+      new Request("http://localhost/api/geocode?lat=21.1702&lon=72.8311"),
     );
     expect(res.status).toBe(200);
     const body = await res.json();
@@ -192,18 +196,44 @@ describe("air, weather, and geocode API routes", () => {
             precipitation: 0,
           },
         }),
-      })
+      }),
     );
 
-    const bad = await getWeather(new Request("http://localhost/api/weather?lat=999&lon=72"));
+    const bad = await getWeather(
+      new Request("http://localhost/api/weather?lat=999&lon=72"),
+    );
     expect(bad.status).toBe(400);
 
-    const res = await getWeather(new Request("http://localhost/api/weather?lat=21.17&lon=72.83"));
+    const res = await getWeather(
+      new Request("http://localhost/api/weather?lat=21.17&lon=72.83"),
+    );
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.weather.temperatureC).toBe(23.6);
     expect(body.weather.windSpeedKmh).toBe(4.2);
     expect(body.weather.windDirectionLabel).toBe("N");
     expect(body.weather.dispersionSummary).toMatch(/Calm winds/i);
+  });
+
+  it("handles upstream failures and invalid reverse coords cleanly on weather & geocode routes", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: false, status: 503 }),
+    );
+
+    const badRev = await getGeocode(
+      new Request("http://localhost/api/geocode?lat=999&lon=72"),
+    );
+    expect(badRev.status).toBe(400);
+
+    const searchDown = await getGeocode(
+      new Request("http://localhost/api/geocode?q=Noida"),
+    );
+    expect(searchDown.status).toBe(502);
+
+    const weatherDown = await getWeather(
+      new Request("http://localhost/api/weather?lat=21.17&lon=72.83"),
+    );
+    expect(weatherDown.status).toBe(502);
   });
 });

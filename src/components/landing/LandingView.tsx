@@ -195,7 +195,10 @@ export function LandingView() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <Card as="article" className="flex flex-col justify-between space-y-4">
+          <Card
+            as="article"
+            className="flex flex-col justify-between space-y-4"
+          >
             <div className="space-y-2">
               <h3 className="text-lg font-semibold text-ink">
                 36-Hour Clean Windows
@@ -213,7 +216,10 @@ export function LandingView() {
             </Link>
           </Card>
 
-          <Card as="article" className="flex flex-col justify-between space-y-4">
+          <Card
+            as="article"
+            className="flex flex-col justify-between space-y-4"
+          >
             <div className="space-y-2">
               <h3 className="text-lg font-semibold text-ink">
                 CADR Purifier &amp; Indoor Air
@@ -231,7 +237,10 @@ export function LandingView() {
             </Link>
           </Card>
 
-          <Card as="article" className="flex flex-col justify-between space-y-4">
+          <Card
+            as="article"
+            className="flex flex-col justify-between space-y-4"
+          >
             <div className="space-y-2">
               <h3 className="text-lg font-semibold text-ink">
                 Commute Switches &amp; Impact
@@ -286,8 +295,8 @@ export function LandingView() {
               3. Act indoors, commute cleaner &amp; share
             </p>
             <p className="text-sm text-secondary">
-              Follow morning-to-night checklists, size purifiers, ask the Q&amp;A
-              assistant, or generate neighbour and school smog notices.
+              Follow morning-to-night checklists, size purifiers, ask the
+              Q&amp;A assistant, or generate neighbour and school smog notices.
             </p>
           </div>
         </div>

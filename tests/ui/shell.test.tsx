@@ -22,7 +22,7 @@ describe("AppShell accessibility and controls", () => {
         if (url.includes("/api/ai-status")) {
           return new Response(
             JSON.stringify({ mode: "off", message: "AI assistant: off" }),
-            { status: 200 }
+            { status: 200 },
           );
         }
         return new Response(
@@ -35,9 +35,9 @@ describe("AppShell accessibility and controls", () => {
             },
             forecast: [],
           }),
-          { status: 200 }
+          { status: 200 },
         );
-      })
+      }),
     );
   });
 
@@ -48,7 +48,7 @@ describe("AppShell accessibility and controls", () => {
           <h1>Test Home</h1>
           <p>Main body content.</p>
         </AppShell>
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
@@ -56,7 +56,7 @@ describe("AppShell accessibility and controls", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
     expect(screen.getByText(/AI assistant: off/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/Air quality data: Open-Meteo, CAMS/i)
+      screen.getByText(/Air quality data: Open-Meteo, CAMS/i),
     ).toBeInTheDocument();
 
     // Mobile menu button toggles cleanly

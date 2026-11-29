@@ -57,8 +57,10 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
       p.lifestyle.commuteKmOneWay <= 5,
     effort: "medium",
     costBand: "free",
-    emissionEffect: "Eliminates tailpipe exhaust and cold-start emissions on short trips.",
-    healthEffect: "Lowers local street-level PM2.5 and NO2 around your neighbourhood.",
+    emissionEffect:
+      "Eliminates tailpipe exhaust and cold-start emissions on short trips.",
+    healthEffect:
+      "Lowers local street-level PM2.5 and NO2 around your neighbourhood.",
     whyItMatters:
       "Short cold-engine trips emit disproportionately high pollution per kilometre.",
     baseImpact: 9,
@@ -76,8 +78,10 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
       p.lifestyle.commuteKmOneWay >= 3,
     effort: "medium",
     costBand: "low",
-    emissionEffect: "Substantially cuts per-passenger CO2e and tailpipe particulates.",
-    healthEffect: "Reduces roadside NO2 and brake/tyre dust exposure compared with open two-wheelers.",
+    emissionEffect:
+      "Substantially cuts per-passenger CO2e and tailpipe particulates.",
+    healthEffect:
+      "Reduces roadside NO2 and brake/tyre dust exposure compared with open two-wheelers.",
     whyItMatters:
       "Moving solo vehicles off peak roads reduces traffic congestion and idling for everyone.",
     baseImpact: 10,
@@ -96,7 +100,8 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
       p.lifestyle.commuteKmOneWay >= 2,
     effort: "medium",
     costBand: "low",
-    emissionEffect: "Cuts per-person tailpipe and CO2e emissions versus solo driving.",
+    emissionEffect:
+      "Cuts per-person tailpipe and CO2e emissions versus solo driving.",
     healthEffect: "Lowers urban exhaust along main arterial corridors.",
     whyItMatters:
       "One shared bus replaces dozens of individual two-wheelers and cars.",
@@ -117,7 +122,8 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     effort: "low",
     costBand: "free",
     emissionEffect: "Cuts wasted fuel burn and zero-speed exhaust plumes.",
-    healthEffect: "Directly reduces concentrated fumes breathed by pedestrians and waiting children.",
+    healthEffect:
+      "Directly reduces concentrated fumes breathed by pedestrians and waiting children.",
     whyItMatters:
       "Idling vehicles create hotspots of NO2 and fine particles right at breathing height.",
     baseImpact: 7,
@@ -135,7 +141,8 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
       p.lifestyle.commuteMode === "two-wheeler",
     effort: "low",
     costBand: "low",
-    emissionEffect: "Prevents incomplete combustion and keeps fuel efficiency steady.",
+    emissionEffect:
+      "Prevents incomplete combustion and keeps fuel efficiency steady.",
     healthEffect: "Reduces visible smoke, unburned hydrocarbons, and soot.",
     whyItMatters:
       "Poorly tuned engines emit far more particulate matter per kilometre than serviced ones.",
@@ -154,7 +161,8 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     effort: "low",
     costBand: "free",
     emissionEffect: "Cuts cold-start trips and overall distance travelled.",
-    healthEffect: "Shifts your outdoor exposure away from morning/evening inversion peaks.",
+    healthEffect:
+      "Shifts your outdoor exposure away from morning/evening inversion peaks.",
     whyItMatters:
       "Fewer short trips during stagnant hours lowers both emissions and personal exposure.",
     baseImpact: 6,
@@ -170,8 +178,10 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     appliesWhen: (p) => p.lifestyle.schoolRun,
     effort: "medium",
     costBand: "low",
-    emissionEffect: "Cuts multiple daily car trips down to a single shared vehicle.",
-    healthEffect: "Reduces exhaust buildup outside school gates where children gather.",
+    emissionEffect:
+      "Cuts multiple daily car trips down to a single shared vehicle.",
+    healthEffect:
+      "Reduces exhaust buildup outside school gates where children gather.",
     whyItMatters:
       "School drop-off queues are a major local source of morning exhaust around children.",
     baseImpact: 9,
@@ -187,8 +197,10 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     appliesWhen: (p) => p.lifestyle.schoolRun,
     effort: "low",
     costBand: "free",
-    emissionEffect: "Removes concentrated stationary tailpipe exhaust near children.",
-    healthEffect: "Lowers immediate PM2.5 and NO2 spikes for students and parents.",
+    emissionEffect:
+      "Removes concentrated stationary tailpipe exhaust near children.",
+    healthEffect:
+      "Lowers immediate PM2.5 and NO2 spikes for students and parents.",
     whyItMatters:
       "Children breathe faster per body weight and stand closer to tailpipe height.",
     baseImpact: 8,
@@ -205,7 +217,8 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     effort: "low",
     costBand: "free",
     emissionEffect: "Zero direct tailpipe emissions.",
-    healthEffect: "Even one street back from heavy traffic noticeably lowers particulate exposure.",
+    healthEffect:
+      "Even one street back from heavy traffic noticeably lowers particulate exposure.",
     whyItMatters:
       "Tailpipe concentrations drop sharply within 50–100 metres of arterial roads.",
     baseImpact: 7,
@@ -223,7 +236,8 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     effort: "high",
     costBand: "medium",
     emissionEffect: "Eliminates heavy black carbon and indoor smoke emissions.",
-    healthEffect: "Dramatically cuts indoor PM2.5 exposure for the whole family, especially cooks and children.",
+    healthEffect:
+      "Dramatically cuts indoor PM2.5 exposure for the whole family, especially cooks and children.",
     whyItMatters:
       "Biomass smoke is one of the largest preventable sources of severe indoor pollution.",
     baseImpact: 10,
@@ -240,8 +254,10 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
       p.lifestyle.cookingFuel === "piped-gas",
     effort: "medium",
     costBand: "medium",
-    emissionEffect: "Removes indoor NO2 and combustion moisture from gas flames.",
-    healthEffect: "Keeps kitchen air cleaner when windows must stay closed during winter smog.",
+    emissionEffect:
+      "Removes indoor NO2 and combustion moisture from gas flames.",
+    healthEffect:
+      "Keeps kitchen air cleaner when windows must stay closed during winter smog.",
     whyItMatters:
       "Gas flames emit nitrogen dioxide indoors, which adds up when winter windows stay shut.",
     baseImpact: 7,
@@ -256,8 +272,10 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     appliesWhen: (p) => p.home.hasExhaustFanInKitchen,
     effort: "low",
     costBand: "free",
-    emissionEffect: "Does not change outdoor emissions, but clears indoor cooking fumes rapidly.",
-    healthEffect: "Cuts indoor PM2.5 spikes from frying, tadka, and gas flames.",
+    emissionEffect:
+      "Does not change outdoor emissions, but clears indoor cooking fumes rapidly.",
+    healthEffect:
+      "Cuts indoor PM2.5 spikes from frying, tadka, and gas flames.",
     whyItMatters:
       "Frying and high-heat tempering spike indoor fine particles even on clean-air days.",
     baseImpact: 9,
@@ -272,7 +290,8 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     effort: "low",
     costBand: "free",
     emissionEffect: "Saves cooking fuel and reduces indoor oil aerosols.",
-    healthEffect: "Prevents indoor PM2.5 buildup when outdoor smog prevents opening windows.",
+    healthEffect:
+      "Prevents indoor PM2.5 buildup when outdoor smog prevents opening windows.",
     whyItMatters:
       "High-heat frying releases ultrafine oil droplets that stay suspended indoors for hours.",
     baseImpact: 7,
@@ -321,8 +340,7 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     costBand: "free",
     emissionEffect: "Prevents indoor combustion byproducts.",
     healthEffect: "Protects against NO2 and carbon monoxide buildup overnight.",
-    whyItMatters:
-      "Closed winter bedrooms trap combustion gases quickly.",
+    whyItMatters: "Closed winter bedrooms trap combustion gases quickly.",
     baseImpact: 9,
   },
 
@@ -338,8 +356,7 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     costBand: "free",
     emissionEffect: "No fuel used.",
     healthEffect: "Keeps settled dust and tracked-in soot out of indoor air.",
-    whyItMatters:
-      "Dry brooms stir up fine dust that stays airborne for hours.",
+    whyItMatters: "Dry brooms stir up fine dust that stays airborne for hours.",
     baseImpact: 8,
   },
   {
@@ -381,8 +398,10 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     appliesWhen: (p) => p.home.hasPurifier || p.lifestyle.budget !== "low",
     effort: "medium",
     costBand: "high",
-    emissionEffect: "Uses modest electricity; does not reduce outdoor pollution.",
-    healthEffect: "Provides 8+ hours of cleaner sleeping air when outdoor smog peaks overnight.",
+    emissionEffect:
+      "Uses modest electricity; does not reduce outdoor pollution.",
+    healthEffect:
+      "Provides 8+ hours of cleaner sleeping air when outdoor smog peaks overnight.",
     whyItMatters:
       "You spend roughly a third of your day sleeping, often during worst nighttime smog.",
     baseImpact: 9,
@@ -397,7 +416,8 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     effort: "low",
     costBand: "free",
     emissionEffect: "No change to emissions.",
-    healthEffect: "Avoids heavy breathing of polluted air during peak winter inversion.",
+    healthEffect:
+      "Avoids heavy breathing of polluted air during peak winter inversion.",
     whyItMatters:
       "Exercise increases breathing volume several-fold, drawing more fine particles deep into the lungs.",
     baseImpact: 9,
@@ -429,8 +449,10 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     appliesWhen: () => true,
     effort: "low",
     costBand: "free",
-    emissionEffect: "Eliminates toxic open-burning smoke, dioxins, and black carbon.",
-    healthEffect: "Prevents dense neighbourhood smoke plumes on stagnant winter nights.",
+    emissionEffect:
+      "Eliminates toxic open-burning smoke, dioxins, and black carbon.",
+    healthEffect:
+      "Prevents dense neighbourhood smoke plumes on stagnant winter nights.",
     whyItMatters:
       "Open trash and leaf fires burn at low temperatures, releasing far more smoke than engines.",
     baseImpact: 10,
@@ -446,8 +468,10 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     appliesWhen: () => true,
     effort: "low",
     costBand: "free",
-    emissionEffect: "Avoids acute spikes of metal-rich fine particles and sulphur dioxide.",
-    healthEffect: "Prevents overnight hazardous air surges that hit children and seniors hardest.",
+    emissionEffect:
+      "Avoids acute spikes of metal-rich fine particles and sulphur dioxide.",
+    healthEffect:
+      "Prevents overnight hazardous air surges that hit children and seniors hardest.",
     whyItMatters:
       "Winter calm winds trap firework smoke close to the ground for days.",
     baseImpact: 9,
@@ -456,14 +480,17 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
   {
     id: "waste-avoid-bonfires-for-warmth",
     area: "waste",
-    title: "Discourage night-watch outdoor bonfires using scrap wood or plastic",
+    title:
+      "Discourage night-watch outdoor bonfires using scrap wood or plastic",
     description:
       "Provide warm jackets, thermals, and safe electric warmers for security staff instead of scrap-wood or rubber fires.",
     appliesWhen: () => true,
     effort: "medium",
     costBand: "low",
-    emissionEffect: "Eliminates toxic smoke around apartment gates and street corners.",
-    healthEffect: "Protects both guards and ground-floor residents from direct smoke.",
+    emissionEffect:
+      "Eliminates toxic smoke around apartment gates and street corners.",
+    healthEffect:
+      "Protects both guards and ground-floor residents from direct smoke.",
     whyItMatters:
       "Scrap-wood and waste fires near building gates drift straight into lower floors.",
     baseImpact: 9,
@@ -481,7 +508,8 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     appliesWhen: () => true,
     effort: "medium",
     costBand: "free",
-    emissionEffect: "Multiplies individual commute emission savings across households.",
+    emissionEffect:
+      "Multiplies individual commute emission savings across households.",
     healthEffect: "Cuts peak-hour tailpipe exhaust across your neighbourhood.",
     whyItMatters:
       "Coordinated carpools take multiple cars off the road every single weekday.",
@@ -498,8 +526,10 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
     appliesWhen: () => true,
     effort: "low",
     costBand: "free",
-    emissionEffect: "Helps stop repeated high-smoke point sources in your ward.",
-    healthEffect: "Protects nearby homes and schools from acute smoke episodes.",
+    emissionEffect:
+      "Helps stop repeated high-smoke point sources in your ward.",
+    healthEffect:
+      "Protects nearby homes and schools from acute smoke episodes.",
     whyItMatters:
       "Local enforcement often relies on resident reports to locate repeat burning spots.",
     baseImpact: 8,
@@ -509,14 +539,17 @@ export const ALTERNATIVES_CATALOG: readonly AlternativeItem[] = [
   {
     id: "community-plant-and-protect-trees",
     area: "community",
-    title: "Protect neighbourhood trees and plant native shrubs along dust edges",
+    title:
+      "Protect neighbourhood trees and plant native shrubs along dust edges",
     description:
       "Water street saplings, protect mature trees, and cover bare soil patches with ground cover. Note: trees help locally with shade and coarse dust over years, but are not a quick fix for winter smog.",
     appliesWhen: () => true,
     effort: "medium",
     costBand: "low",
-    emissionEffect: "Traps some local dust and reduces urban heat over the long term.",
-    healthEffect: "Improves street shade and soil stability around homes and schools.",
+    emissionEffect:
+      "Traps some local dust and reduces urban heat over the long term.",
+    healthEffect:
+      "Improves street shade and soil stability around homes and schools.",
     whyItMatters:
       "Green cover stabilizes bare dust, though cutting fuel and waste burning remains essential for winter smog.",
     baseImpact: 5,

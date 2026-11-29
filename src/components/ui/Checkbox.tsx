@@ -1,7 +1,9 @@
 import React, { useId } from "react";
 
-export interface CheckboxProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "id" | "type"> {
+export interface CheckboxProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "id" | "type"
+> {
   id?: string;
   label: string;
   helperText?: string;
@@ -11,7 +13,7 @@ export interface CheckboxProps
 export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
   function Checkbox(
     { id: providedId, label, helperText, error, className = "", ...props },
-    ref
+    ref,
   ) {
     const autoId = useId();
     const id = providedId ?? autoId;
@@ -53,5 +55,5 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         )}
       </div>
     );
-  }
+  },
 );

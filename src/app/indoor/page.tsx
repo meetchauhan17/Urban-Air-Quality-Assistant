@@ -45,25 +45,19 @@ export default function IndoorPage() {
 }
 
 function IndoorContent() {
-  const {
-    effectiveProfile,
-    reading,
-    forecast,
-    risk,
-    windows,
-    callAiApi,
-  } = useAppState();
+  const { effectiveProfile, reading, forecast, risk, windows, callAiApi } =
+    useAppState();
 
   const [areaStr, setAreaStr] = useState(
-    String(effectiveProfile.home.mainRoomAreaSqm)
+    String(effectiveProfile.home.mainRoomAreaSqm),
   );
   const [heightStr, setHeightStr] = useState(
-    String(effectiveProfile.home.ceilingHeightM)
+    String(effectiveProfile.home.ceilingHeightM),
   );
   const [existingCadrStr, setExistingCadrStr] = useState(
     effectiveProfile.home.purifierCadrM3h !== undefined
       ? String(effectiveProfile.home.purifierCadrM3h)
-      : ""
+      : "",
   );
 
   // Keep calculator inputs in sync if profile is saved, imported, or loaded via 1-click demo
@@ -73,7 +67,7 @@ function IndoorContent() {
     setExistingCadrStr(
       effectiveProfile.home.purifierCadrM3h !== undefined
         ? String(effectiveProfile.home.purifierCadrM3h)
-        : ""
+        : "",
     );
   }, [
     effectiveProfile.updatedAt,
@@ -139,7 +133,7 @@ function IndoorContent() {
     ? `Yes, briefly now: outdoor AQI is ${currentAqi}, within your ${airInfo.thresholdAqi} AQI airing limit.`
     : bestAirWindow
       ? `Not now: outdoor AQI ${currentAqi}. Better at about ${formatClock(
-          bestAirWindow.startTime
+          bestAirWindow.startTime,
         )} (around AQI ${bestAirWindow.averageAqi}).`
       : `Not now: outdoor AQI ${currentAqi}. No forecast hour today drops below your ${airInfo.thresholdAqi} AQI airing limit.`;
 
@@ -164,13 +158,13 @@ function IndoorContent() {
       activeReading,
       risk,
       windows,
-      forecast
+      forecast,
     );
 
     const res = await callAiApi<AdviceResponse>(
       "/api/advice",
       { context: ctx, focus: "indoor" },
-      controller.signal
+      controller.signal,
     );
 
     if (controller.signal.aborted) return;
@@ -208,7 +202,9 @@ function IndoorContent() {
       <Card as="section" className="space-y-2">
         <h2 className="text-xl font-semibold text-ink">Open windows now?</h2>
         <p className="text-lg font-bold text-ink">
-          {openNow ? "Yes — open briefly for airing" : "No — keep windows closed"}
+          {openNow
+            ? "Yes — open briefly for airing"
+            : "No — keep windows closed"}
         </p>
         <p className="text-base text-secondary">{ventilationAnswer}</p>
       </Card>
@@ -233,7 +229,9 @@ function IndoorContent() {
             max={80}
             value={areaStr}
             onChange={(e) => setAreaStr(e.target.value)}
-            error={areaOutOfRange ? "Enter 5–80 sqm (defaulting to 20)." : undefined}
+            error={
+              areaOutOfRange ? "Enter 5–80 sqm (defaulting to 20)." : undefined
+            }
           />
           <NumberField
             label="Ceiling height"
@@ -243,7 +241,9 @@ function IndoorContent() {
             max={4}
             value={heightStr}
             onChange={(e) => setHeightStr(e.target.value)}
-            error={heightOutOfRange ? "Enter 2–4 m (defaulting to 2.7)." : undefined}
+            error={
+              heightOutOfRange ? "Enter 2–4 m (defaulting to 2.7)." : undefined
+            }
           />
           <NumberField
             label="Your purifier CADR (optional)"
@@ -369,7 +369,7 @@ function IndoorContent() {
                     setCleanRoomChecks((prev) =>
                       prev.includes(key)
                         ? prev.filter((x) => x !== key)
-                        : [...prev, key]
+                        : [...prev, key],
                     )
                   }
                 />

@@ -19,7 +19,7 @@ export interface RateLimitResult {
 export function checkRateLimit(
   key: string,
   maxRequests = 20,
-  windowMs = 10 * 60 * 1000
+  windowMs = 10 * 60 * 1000,
 ): RateLimitResult {
   const now = Date.now();
   const existing = buckets.get(key);
@@ -27,7 +27,11 @@ export function checkRateLimit(
   if (!existing || existing.resetAt <= now) {
     const fresh: Bucket = { count: 1, resetAt: now + windowMs };
     buckets.set(key, fresh);
-    return { allowed: true, remaining: maxRequests - 1, resetAt: fresh.resetAt };
+    return {
+      allowed: true,
+      remaining: maxRequests - 1,
+      resetAt: fresh.resetAt,
+    };
   }
 
   if (existing.count >= maxRequests) {

@@ -15,7 +15,9 @@ export interface TableProps {
 
 export function Table({ caption, columns, rows, className = "" }: TableProps) {
   return (
-    <div className={`w-full max-w-full overflow-x-auto rounded-card border border-rule bg-surface ${className}`}>
+    <div
+      className={`w-full max-w-full overflow-x-auto rounded-card border border-rule bg-surface ${className}`}
+    >
       <table className="w-full border-collapse text-left text-sm sm:text-base">
         <caption className="border-b border-rule bg-ground px-3 py-2 text-left text-sm font-semibold text-ink sm:px-4 sm:py-2.5">
           {caption}

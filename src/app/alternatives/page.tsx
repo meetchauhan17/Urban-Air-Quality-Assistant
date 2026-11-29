@@ -118,13 +118,13 @@ function AlternativesContent() {
       activeReading,
       risk,
       windows,
-      forecast
+      forecast,
     );
 
     const res = await callAiApi<AdviceResponse>(
       "/api/advice",
       { context: ctx, focus: "alternatives" },
-      controller.signal
+      controller.signal,
     );
 
     if (controller.signal.aborted) return;
@@ -151,7 +151,9 @@ function AlternativesContent() {
         <p className="prose-width text-secondary">
           Ranked by real impact on your habits relative to effort and cost,
           filtered to fit your{" "}
-          <strong className="text-ink">{effectiveProfile.lifestyle.budget}</strong>{" "}
+          <strong className="text-ink">
+            {effectiveProfile.lifestyle.budget}
+          </strong>{" "}
           budget.
         </p>
       </div>
@@ -325,7 +327,7 @@ function AlternativesContent() {
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3">
                 <Link
                   href={`/impact?alt=${encodeURIComponent(
-                    item.impactKey ?? item.id
+                    item.impactKey ?? item.id,
                   )}`}
                   className="inline-flex min-h-[44px] items-center rounded-[0px] bg-primary px-3.5 py-2 text-sm font-semibold text-primary-ink transition-colors duration-fast hover:bg-primary-hover"
                 >

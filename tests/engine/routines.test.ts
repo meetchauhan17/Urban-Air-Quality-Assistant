@@ -110,7 +110,7 @@ describe("routines and alternatives engines", () => {
   it("produces visibly different routines for three distinct profiles", () => {
     const { reading, forecast } = buildScenarioAirData(
       "severe-smog",
-      new Date("2026-11-27T07:00:00")
+      new Date("2026-11-27T07:00:00"),
     );
 
     const r1 = assessRisk(reading, infantApartmentProfile.household);
@@ -154,10 +154,13 @@ describe("routines and alternatives engines", () => {
 
     // 40 km car commuter: must NOT receive walk/cycle under 5 km
     const infantRisk = assessRisk(reading, infantApartmentProfile.household);
-    const infantRecs = recommendAlternatives(infantApartmentProfile, infantRisk);
-    expect(
-      infantRecs.some((r) => r.id === "commute-walk-cycle-short")
-    ).toBe(false);
+    const infantRecs = recommendAlternatives(
+      infantApartmentProfile,
+      infantRisk,
+    );
+    expect(infantRecs.some((r) => r.id === "commute-walk-cycle-short")).toBe(
+      false,
+    );
     for (const rec of infantRecs) {
       expect(["free", "low", "medium"]).toContain(rec.costBand);
       expect(rec.whyForYou.length).toBeGreaterThan(0);
@@ -166,8 +169,6 @@ describe("routines and alternatives engines", () => {
     // WFH runner: gets different alternatives than 40 km car commuter
     const wfhRisk = assessRisk(reading, wfhRunnerProfile.household);
     const wfhRecs = recommendAlternatives(wfhRunnerProfile, wfhRisk);
-    expect(wfhRecs.map((r) => r.id)).not.toEqual(
-      infantRecs.map((r) => r.id)
-    );
+    expect(wfhRecs.map((r) => r.id)).not.toEqual(infantRecs.map((r) => r.id));
   });
 });

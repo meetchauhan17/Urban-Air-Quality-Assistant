@@ -34,7 +34,11 @@ export interface ExposureChoices {
   runAdequatePurifierIndoors: boolean;
 }
 
-function clampOrdered(a: number, b: number, c: number): [number, number, number] {
+function clampOrdered(
+  a: number,
+  b: number,
+  c: number,
+): [number, number, number] {
   const sorted = [a, b, c].sort((x, y) => x - y);
   return [sorted[0], sorted[1], sorted[2]];
 }
@@ -44,7 +48,7 @@ function clampOrdered(a: number, b: number, c: number): [number, number, number]
  */
 export function commuteEmissionChange(
   profile: Profile,
-  newMode: CommuteMode
+  newMode: CommuteMode,
 ): ImpactEstimate {
   const currentMode = profile.lifestyle.commuteMode;
   const oneWayKm = profile.lifestyle.commuteKmOneWay;
@@ -68,13 +72,20 @@ export function commuteEmissionChange(
       sources: [curFactor.source],
       confidence: "moderate",
       indicative: false,
-      explain: "No commute change selected, so estimated yearly emissions change is 0 kg CO2e.",
+      explain:
+        "No commute change selected, so estimated yearly emissions change is 0 kg CO2e.",
     };
   }
 
-  const rawMid = Math.round((curFactor.value - nextFactor.value) * roundTripKmYear);
-  const rawLow = Math.round((curFactor.low - nextFactor.high) * roundTripKmYear);
-  const rawHigh = Math.round((curFactor.high - nextFactor.low) * roundTripKmYear);
+  const rawMid = Math.round(
+    (curFactor.value - nextFactor.value) * roundTripKmYear,
+  );
+  const rawLow = Math.round(
+    (curFactor.low - nextFactor.high) * roundTripKmYear,
+  );
+  const rawHigh = Math.round(
+    (curFactor.high - nextFactor.low) * roundTripKmYear,
+  );
 
   // If moving to a lower-emission mode, ensure range stays sensible around positive savings
   const lowBound =
@@ -82,10 +93,15 @@ export function commuteEmissionChange(
       ? Math.max(0, Math.min(rawLow, rawMid))
       : Math.min(rawLow, rawMid);
   const highBound = Math.max(rawHigh, rawMid);
-  const [rangeLow, value, rangeHigh] = clampOrdered(lowBound, rawMid, highBound);
+  const [rangeLow, value, rangeHigh] = clampOrdered(
+    lowBound,
+    rawMid,
+    highBound,
+  );
 
   const indicative = curFactor.indicative || nextFactor.indicative;
-  const actionVerb = value >= 0 ? "saves about" : "could increase emissions by about";
+  const actionVerb =
+    value >= 0 ? "saves about" : "could increase emissions by about";
 
   return {
     id: "commute-change",
@@ -104,7 +120,7 @@ export function commuteEmissionChange(
     confidence: indicative ? "indicative" : "moderate",
     indicative,
     explain: `Switching from ${currentMode} to ${newMode} for your ${oneWayKm} km trip ${actionVerb} ${Math.abs(
-      rangeLow
+      rangeLow,
     )} to ${Math.abs(rangeHigh)} kg CO2e a year (estimated).`,
   };
 }
@@ -127,7 +143,8 @@ export function idlingSavings(minutesPerDay: number): ImpactEstimate {
       sources: [IDLING_FACTOR_PER_MIN.source],
       confidence: "indicative",
       indicative: true,
-      explain: "No idling reduction selected, so estimated savings are 0 kg CO2e per year.",
+      explain:
+        "No idling reduction selected, so estimated savings are 0 kg CO2e per year.",
     };
   }
 
@@ -161,7 +178,7 @@ export function idlingSavings(minutesPerDay: number): ImpactEstimate {
  */
 export function cookingFuelChange(
   currentFuel: CookingFuel,
-  newFuel: CookingFuel
+  newFuel: CookingFuel,
 ): ImpactEstimate {
   if (currentFuel === newFuel) {
     return {
@@ -176,7 +193,8 @@ export function cookingFuelChange(
       sources: [BIOMASS_TO_CLEAN_COOKING_ANNUAL.source],
       confidence: "indicative",
       indicative: true,
-      explain: "No cooking fuel change selected, so estimated change is 0 kg CO2e per year.",
+      explain:
+        "No cooking fuel change selected, so estimated change is 0 kg CO2e per year.",
     };
   }
 
@@ -284,11 +302,11 @@ export function exposureReduction(choices: ExposureChoices): ImpactEstimate {
   const pctMid = Math.round(((baselineMid - newMid) / baselineMid) * 100);
   const pctLow = Math.max(
     0,
-    Math.round(((baselineLow - newConservative) / baselineLow) * 100)
+    Math.round(((baselineLow - newConservative) / baselineLow) * 100),
   );
   const pctHigh = Math.min(
     95,
-    Math.round(((baselineHigh - newBest) / baselineHigh) * 100)
+    Math.round(((baselineHigh - newBest) / baselineHigh) * 100),
   );
 
   const anySelected =
@@ -326,24 +344,24 @@ export function exposureReduction(choices: ExposureChoices): ImpactEstimate {
   if (choices.shiftToBestWindow) {
     assumptions.push(
       `Shifting outdoor time to cleaner afternoon hours assumes ${Math.round(
-        EXPOSURE_MODEL.afternoonWindowReduction.low * 100
+        EXPOSURE_MODEL.afternoonWindowReduction.low * 100,
       )}–${Math.round(
-        EXPOSURE_MODEL.afternoonWindowReduction.high * 100
-      )}% lower outdoor AQI during that window.`
+        EXPOSURE_MODEL.afternoonWindowReduction.high * 100,
+      )}% lower outdoor AQI during that window.`,
     );
   }
   if (choices.wearFittedN95Outdoors) {
     assumptions.push(
       `Well-fitted N95/FFP2 respirator outdoors assumes ${Math.round(
-        EXPOSURE_MODEL.fittedN95Reduction.low * 100
+        EXPOSURE_MODEL.fittedN95Reduction.low * 100,
       )}–${Math.round(
-        EXPOSURE_MODEL.fittedN95Reduction.high * 100
-      )}% particle reduction (depends heavily on face seal).`
+        EXPOSURE_MODEL.fittedN95Reduction.high * 100,
+      )}% particle reduction (depends heavily on face seal).`,
     );
   }
   if (choices.runAdequatePurifierIndoors) {
     assumptions.push(
-      `Adequately sized HEPA purifier in closed rooms assumes indoor/outdoor ratio drops to ${EXPOSURE_MODEL.purifierIoRatio.low}–${EXPOSURE_MODEL.purifierIoRatio.high}.`
+      `Adequately sized HEPA purifier in closed rooms assumes indoor/outdoor ratio drops to ${EXPOSURE_MODEL.purifierIoRatio.low}–${EXPOSURE_MODEL.purifierIoRatio.high}.`,
     );
   }
 
@@ -369,7 +387,7 @@ export function exposureReduction(choices: ExposureChoices): ImpactEstimate {
 export function communityEffect(
   participants: number,
   action: "carpool" | "no-burning",
-  commuteKmOneWay = 10
+  commuteKmOneWay = 10,
 ): ImpactEstimate {
   const count = Math.max(0, Math.min(500, Math.round(participants)));
   if (count === 0) {
@@ -388,7 +406,8 @@ export function communityEffect(
       sources: [COMMUTE_EMISSION_FACTORS.car.source],
       confidence: "indicative",
       indicative: true,
-      explain: "With 0 participants, estimated community emissions savings are 0 kg CO2e/year.",
+      explain:
+        "With 0 participants, estimated community emissions savings are 0 kg CO2e/year.",
     };
   }
 
@@ -404,7 +423,7 @@ export function communityEffect(
     const [rangeLow, value, rangeHigh] = clampOrdered(
       Math.round(perHouseLow * count),
       Math.round(perHouseMid * count),
-      Math.round(perHouseHigh * count)
+      Math.round(perHouseHigh * count),
     );
 
     return {
@@ -430,7 +449,7 @@ export function communityEffect(
   const [rangeLow, value, rangeHigh] = clampOrdered(
     f.low * count,
     f.value * count,
-    f.high * count
+    f.high * count,
   );
 
   return {
@@ -466,7 +485,7 @@ export interface ScenarioComparisonInput {
  */
 export function compareScenarios(
   profile: Profile,
-  choices: ScenarioComparisonInput
+  choices: ScenarioComparisonInput,
 ): ImpactEstimate[] {
   const items: ImpactEstimate[] = [
     commuteEmissionChange(profile, choices.newCommuteMode),
@@ -476,7 +495,7 @@ export function compareScenarios(
     communityEffect(
       choices.communityParticipants,
       choices.communityAction,
-      Math.max(5, profile.lifestyle.commuteKmOneWay)
+      Math.max(5, profile.lifestyle.commuteKmOneWay),
     ),
   ];
 

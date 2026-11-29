@@ -148,23 +148,32 @@ function TodayContent() {
       )}
 
       {/* Guidance Cards */}
-      <section aria-label="Guidance breakdown" className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <section
+        aria-label="Guidance breakdown"
+        className="grid grid-cols-1 gap-4 md:grid-cols-2"
+      >
         <Card className="space-y-2">
           <h2 className="text-lg font-semibold text-ink">Outdoor activity</h2>
           <p className="text-base text-ink">{risk.outdoorGuidance}</p>
-          <p className="text-sm text-secondary">{risk.whyThisAdvice.join(" ")}</p>
+          <p className="text-sm text-secondary">
+            {risk.whyThisAdvice.join(" ")}
+          </p>
         </Card>
 
         <Card className="space-y-2">
           <h2 className="text-lg font-semibold text-ink">Mask guidance</h2>
           <p className="text-base text-ink">{risk.maskGuidance}</p>
-          <p className="text-sm text-secondary">{risk.whyThisAdvice.join(" ")}</p>
+          <p className="text-sm text-secondary">
+            {risk.whyThisAdvice.join(" ")}
+          </p>
         </Card>
 
         <Card className="space-y-2">
           <h2 className="text-lg font-semibold text-ink">Exercise</h2>
           <p className="text-base text-ink">{risk.exerciseGuidance}</p>
-          <p className="text-sm text-secondary">{risk.whyThisAdvice.join(" ")}</p>
+          <p className="text-sm text-secondary">
+            {risk.whyThisAdvice.join(" ")}
+          </p>
         </Card>
 
         {risk.schoolGuidance && (
@@ -217,13 +226,10 @@ function TodayContent() {
                     {info.windows.map((w, idx) => (
                       <li key={idx}>
                         <span className="font-medium">
-                          Best time to {g.verb}:{" "}
-                          {formatClock(w.startTime)} to {formatClock(w.endTime)}
-                          , AQI about {w.averageAqi}
+                          Best time to {g.verb}: {formatClock(w.startTime)} to{" "}
+                          {formatClock(w.endTime)}, AQI about {w.averageAqi}
                         </span>
-                        <span className="block text-secondary">
-                          {w.reason}
-                        </span>
+                        <span className="block text-secondary">{w.reason}</span>
                       </li>
                     ))}
                   </ul>

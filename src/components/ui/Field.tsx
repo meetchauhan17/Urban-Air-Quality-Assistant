@@ -1,7 +1,9 @@
 import React, { useId } from "react";
 
-export interface FieldProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "id"> {
+export interface FieldProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "id"
+> {
   id?: string;
   label: string;
   helperText?: string;
@@ -11,7 +13,7 @@ export interface FieldProps
 export const Field = React.forwardRef<HTMLInputElement, FieldProps>(
   function Field(
     { id: providedId, label, helperText, error, className = "", ...props },
-    ref
+    ref,
   ) {
     const autoId = useId();
     const id = providedId ?? autoId;
@@ -51,5 +53,5 @@ export const Field = React.forwardRef<HTMLInputElement, FieldProps>(
         )}
       </div>
     );
-  }
+  },
 );

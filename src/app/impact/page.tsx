@@ -38,11 +38,11 @@ function ImpactContent() {
   const altParam = searchParams.get("alt");
 
   const [newCommuteMode, setNewCommuteMode] = useState<CommuteMode>(
-    effectiveProfile.lifestyle.commuteMode
+    effectiveProfile.lifestyle.commuteMode,
   );
   const [idlingMinutes, setIdlingMinutes] = useState<string>("0");
   const [newCookingFuel, setNewCookingFuel] = useState<CookingFuel>(
-    effectiveProfile.lifestyle.cookingFuel
+    effectiveProfile.lifestyle.cookingFuel,
   );
   const [shiftToWindow, setShiftToWindow] = useState<boolean>(false);
   const [wearN95, setWearN95] = useState<boolean>(false);
@@ -110,7 +110,7 @@ function ImpactContent() {
 
   const maxEmission = Math.max(
     1,
-    ...emissionItems.map((i) => Math.max(0, i.rangeHigh))
+    ...emissionItems.map((i) => Math.max(0, i.rangeHigh)),
   );
 
   // Combined personal emissions plan:
@@ -151,9 +151,7 @@ function ImpactContent() {
 
       {/* What-if Picker */}
       <Card as="section" className="space-y-6">
-        <h2 className="text-xl font-semibold text-ink">
-          Pick changes to test
-        </h2>
+        <h2 className="text-xl font-semibold text-ink">Pick changes to test</h2>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Select
@@ -235,9 +233,7 @@ function ImpactContent() {
             name="community-action"
             legend="Community action type"
             value={communityAction}
-            onChange={(v) =>
-              setCommunityAction(v as "carpool" | "no-burning")
-            }
+            onChange={(v) => setCommunityAction(v as "carpool" | "no-burning")}
             options={[
               {
                 value: "carpool",
@@ -247,8 +243,7 @@ function ImpactContent() {
               {
                 value: "no-burning",
                 label: "Stop open leaf and waste burning",
-                helperText:
-                  "Removes dense local smoke plumes across the ward.",
+                helperText: "Removes dense local smoke plumes across the ward.",
               },
             ]}
           />
@@ -300,7 +295,7 @@ function ImpactContent() {
             {emissionItems.map((item) => {
               const pct = Math.max(
                 0,
-                Math.min(100, (Math.max(0, item.value) / maxEmission) * 100)
+                Math.min(100, (Math.max(0, item.value) / maxEmission) * 100),
               );
               return (
                 <div key={item.id} className="space-y-1">

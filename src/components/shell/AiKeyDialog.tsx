@@ -47,9 +47,13 @@ export function AiKeyDialog() {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = inputKey.trim();
-    if (trimmed.length < 20 || trimmed.length > 200 || !/^[A-Za-z0-9_-]+$/.test(trimmed)) {
+    if (
+      trimmed.length < 20 ||
+      trimmed.length > 200 ||
+      !/^[A-Za-z0-9_-]+$/.test(trimmed)
+    ) {
       setError(
-        "Enter a valid Groq API key (20–200 alphanumeric, underscore, or hyphen characters)."
+        "Enter a valid Groq API key (20–200 alphanumeric, underscore, or hyphen characters).",
       );
       return;
     }

@@ -22,10 +22,9 @@ describe("LandingPage", () => {
       vi.fn(async (input: RequestInfo | URL) => {
         const url = String(input);
         if (url.includes("/api/ai-status")) {
-          return new Response(
-            JSON.stringify({ mode: "off", message: "off" }),
-            { status: 200 }
-          );
+          return new Response(JSON.stringify({ mode: "off", message: "off" }), {
+            status: 200,
+          });
         }
         return new Response(
           JSON.stringify({
@@ -38,9 +37,9 @@ describe("LandingPage", () => {
             },
             forecast: [],
           }),
-          { status: 200 }
+          { status: 200 },
         );
-      })
+      }),
     );
   });
 
@@ -48,7 +47,7 @@ describe("LandingPage", () => {
     const { container } = render(
       <AppStateProvider>
         <LandingPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     await waitFor(() => {
@@ -57,22 +56,26 @@ describe("LandingPage", () => {
 
     // Hero & Core Sections
     expect(
-      screen.getByRole("heading", { level: 1, name: /Breathe cleaner/i })
+      screen.getByRole("heading", { level: 1, name: /Breathe cleaner/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Next-best outdoor window/i)).toBeInTheDocument();
-    expect(screen.getByText(/Three top actions for today/i)).toBeInTheDocument();
-    expect(screen.getByText(/Built for daily air decisions/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Three top actions for today/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Built for daily air decisions/i),
+    ).toBeInTheDocument();
     expect(screen.getByText(/How it works/i)).toBeInTheDocument();
     expect(
-      screen.getAllByText(/General guidance, not medical advice/i).length
+      screen.getAllByText(/General guidance, not medical advice/i).length,
     ).toBeGreaterThan(0);
 
     // Scenario toggle works cleanly
     fireEvent.click(
-      screen.getByRole("button", { name: /Try Severe smog scenario/i })
+      screen.getByRole("button", { name: /Try Severe smog scenario/i }),
     );
     expect(
-      screen.getByRole("button", { name: /Return to Live data/i })
+      screen.getByRole("button", { name: /Return to Live data/i }),
     ).toBeInTheDocument();
 
     // Unnecessary SaaS filler removed

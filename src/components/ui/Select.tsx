@@ -5,8 +5,10 @@ export interface SelectOption {
   label: string;
 }
 
-export interface SelectProps
-  extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "id"> {
+export interface SelectProps extends Omit<
+  React.SelectHTMLAttributes<HTMLSelectElement>,
+  "id"
+> {
   id?: string;
   label: string;
   options: SelectOption[];
@@ -25,7 +27,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       className = "",
       ...props
     },
-    ref
+    ref,
   ) {
     const autoId = useId();
     const id = providedId ?? autoId;
@@ -71,5 +73,5 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         )}
       </div>
     );
-  }
+  },
 );

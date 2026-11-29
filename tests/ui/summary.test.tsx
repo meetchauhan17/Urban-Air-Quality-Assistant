@@ -21,11 +21,12 @@ describe("Summary page", () => {
     saveProfile(makeValidProfile());
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(JSON.stringify({ mode: "off", message: "off" }), {
-          status: 200,
-        })
-      )
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ mode: "off", message: "off" }), {
+            status: 200,
+          }),
+      ),
     );
   });
 
@@ -38,13 +39,13 @@ describe("Summary page", () => {
     const { container } = render(
       <AppStateProvider>
         <SummaryPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     expect(
       screen.getByRole("heading", {
         name: /Printable family & household plan/i,
-      })
+      }),
     ).toBeInTheDocument();
 
     // Content is visible on screen (print-only rules do not hide screen content)
@@ -68,16 +69,14 @@ describe("Summary page", () => {
     });
     fireEvent.change(fileInput, { target: { files: [badFile] } });
     expect(
-      await screen.findByText(/Could not parse JSON file/i)
+      await screen.findByText(/Could not parse JSON file/i),
     ).toBeInTheDocument();
 
     // Import validation: oversized (> 200 KB)
     const bigFile = new File(["{}"], "big.json", { type: "application/json" });
     Object.defineProperty(bigFile, "size", { value: 250 * 1024 });
     fireEvent.change(fileInput, { target: { files: [bigFile] } });
-    expect(
-      await screen.findByText(/larger than 200 KB/i)
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/larger than 200 KB/i)).toBeInTheDocument();
 
     // Import validation: valid profile
     const validProfile = makeValidProfile();
@@ -91,7 +90,7 @@ describe("Summary page", () => {
     });
     fireEvent.change(fileInput, { target: { files: [goodFile] } });
     expect(
-      await screen.findByText(/Profile imported and saved/i)
+      await screen.findByText(/Profile imported and saved/i),
     ).toBeInTheDocument();
 
     expect(await axe(container)).toHaveNoViolations();

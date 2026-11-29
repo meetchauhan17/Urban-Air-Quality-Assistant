@@ -67,7 +67,7 @@ describe("AI routes and security guards", () => {
       new Request("http://localhost/api/advice", {
         method: "POST",
         body: JSON.stringify({ context, focus: "routine" }),
-      })
+      }),
     );
     expect(res.status).toBe(200);
     const body = await res.json();
@@ -83,7 +83,8 @@ describe("AI routes and security guards", () => {
         {
           message: {
             content: JSON.stringify({
-              summary: "Stay indoors today. General guidance only, not medical advice.",
+              summary:
+                "Stay indoors today. General guidance only, not medical advice.",
               items: [
                 {
                   title: "Keep windows closed",
@@ -103,7 +104,7 @@ describe("AI routes and security guards", () => {
       new Request("http://localhost/api/advice", {
         method: "POST",
         body: JSON.stringify({ context: makeSampleContext(), focus: "indoor" }),
-      })
+      }),
     );
     expect(res.status).toBe(200);
     const body = await res.json();
@@ -134,7 +135,7 @@ describe("AI routes and security guards", () => {
           messages: [{ role: "user", content: "What should I do today?" }],
           context: makeSampleContext(),
         }),
-      })
+      }),
     );
     expect(res.status).toBe(200);
     const text = await res.text();
@@ -151,8 +152,12 @@ describe("AI routes and security guards", () => {
   it("retries once on invalid JSON then falls back to rules", async () => {
     process.env.GROQ_API_KEY = "test_server_secret_key_000001";
     groqCreateMock
-      .mockResolvedValueOnce({ choices: [{ message: { content: "not json!" } }] })
-      .mockResolvedValueOnce({ choices: [{ message: { content: "{still bad" } }] });
+      .mockResolvedValueOnce({
+        choices: [{ message: { content: "not json!" } }],
+      })
+      .mockResolvedValueOnce({
+        choices: [{ message: { content: "{still bad" } }],
+      });
 
     const res = await postAdvice(
       new Request("http://localhost/api/advice", {
@@ -161,7 +166,7 @@ describe("AI routes and security guards", () => {
           context: makeSampleContext(),
           focus: "alternatives",
         }),
-      })
+      }),
     );
     expect(res.status).toBe(200);
     const body = await res.json();
@@ -178,7 +183,7 @@ describe("AI routes and security guards", () => {
           focus: "routine",
           extraField: "injected",
         }),
-      })
+      }),
     );
     expect(resUnknown.status).toBe(400);
 
@@ -191,7 +196,7 @@ describe("AI routes and security guards", () => {
           actions: ["not-a-real-catalog-id"],
           context: makeSampleContext(),
         }),
-      })
+      }),
     );
     expect(resBadCatalog.status).toBe(400);
   });
@@ -205,7 +210,7 @@ describe("AI routes and security guards", () => {
           messages: [{ role: "user", content: huge }],
           context: makeSampleContext(),
         }),
-      })
+      }),
     );
     expect(res.status).toBe(413);
   });
@@ -214,7 +219,9 @@ describe("AI routes and security guards", () => {
     process.env.GROQ_API_KEY = "test_server_secret_key_000001";
     process.env.AI_DAILY_CAP = "2";
     groqCreateMock.mockResolvedValue({
-      choices: [{ message: { content: "Short notice. General guidance only." } }],
+      choices: [
+        { message: { content: "Short notice. General guidance only." } },
+      ],
     });
 
     const makeReq = () =>
@@ -241,7 +248,10 @@ describe("AI routes and security guards", () => {
       new Request("http://localhost/api/advice", {
         method: "POST",
         headers: { "x-forwarded-for": "10.0.0.2" },
-        body: JSON.stringify({ context: makeSampleContext(), focus: "routine" }),
+        body: JSON.stringify({
+          context: makeSampleContext(),
+          focus: "routine",
+        }),
       });
 
     for (let i = 0; i < 20; i++) {

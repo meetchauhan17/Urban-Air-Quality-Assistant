@@ -33,7 +33,7 @@ function formatHourShort(iso: string): string {
 function describeWindow(
   windows: Record<WindowActivity, ActivityWindows>,
   activity: WindowActivity,
-  fallback: string
+  fallback: string,
 ): string {
   const w = windows[activity].windows[0];
   if (!w) return fallback;
@@ -47,24 +47,24 @@ function describeWindow(
 export function generateRoutine(
   profile: Profile,
   risk: RiskAssessment,
-  windows: Record<WindowActivity, ActivityWindows>
+  windows: Record<WindowActivity, ActivityWindows>,
 ): DailyRoutine {
   const highRisk = risk.level >= 3;
   const moderateOrWorse = risk.level >= 2;
   const walkWindowText = describeWindow(
     windows,
     "walk-or-exercise",
-    "Keep outdoor errands brief today"
+    "Keep outdoor errands brief today",
   );
   const schoolWindowText = describeWindow(
     windows,
     "school-run",
-    "Morning pickup/drop-off; keep wait times short"
+    "Morning pickup/drop-off; keep wait times short",
   );
   const airWindowText = describeWindow(
     windows,
     "airing-the-home",
-    "Keep windows closed today (outdoor air is worse)"
+    "Keep windows closed today (outdoor air is worse)",
   );
 
   const morning: RoutineItem[] = [];
@@ -100,7 +100,9 @@ export function generateRoutine(
       action: highRisk
         ? "Use a fitted N95/FFP2 mask for the school commute, avoid waiting near idling vehicles, and carpool or take the bus if possible."
         : "Time the school drop-off cleanly and switch off vehicle engines while waiting.",
-      why: risk.schoolGuidance ?? "School travel happens during peak morning traffic.",
+      why:
+        risk.schoolGuidance ??
+        "School travel happens during peak morning traffic.",
       whenToDo: schoolWindowText,
       alternativeId: "school-bus-or-carpool",
     });
@@ -117,10 +119,14 @@ export function generateRoutine(
         risk.aqi > 150
           ? `At AQI ${risk.aqi}, outdoor workouts increase fine particle intake sharply.`
           : `You exercise daily; timing it in the cleanest window lowers exposure.`,
-      whenToDo: risk.aqi > 150 ? "Any comfortable time indoors" : walkWindowText,
+      whenToDo:
+        risk.aqi > 150 ? "Any comfortable time indoors" : walkWindowText,
       alternativeId: "household-indoor-exercise",
     });
-  } else if (profile.lifestyle.outdoorExerciseHabit === "occasional" && highRisk) {
+  } else if (
+    profile.lifestyle.outdoorExerciseHabit === "occasional" &&
+    highRisk
+  ) {
     morning.push({
       id: "m-skip-outdoor-walk",
       action: "Skip outdoor brisk walks this morning; stretch indoors instead.",
@@ -130,7 +136,10 @@ export function generateRoutine(
     });
   }
 
-  if (profile.lifestyle.commuteMode === "car" || profile.lifestyle.commuteMode === "two-wheeler") {
+  if (
+    profile.lifestyle.commuteMode === "car" ||
+    profile.lifestyle.commuteMode === "two-wheeler"
+  ) {
     morning.push({
       id: "m-commute",
       action:
@@ -186,7 +195,8 @@ export function generateRoutine(
 
   daytime.push({
     id: "d-wet-mop",
-    action: "Wet-mop main living areas and wipe entry mats instead of dry sweeping.",
+    action:
+      "Wet-mop main living areas and wipe entry mats instead of dry sweeping.",
     why: "Dry brooms push settled soot and dust back into indoor breathing air.",
     whenToDo: "Midday cleaning",
     alternativeId: "household-wet-mop",
@@ -205,7 +215,8 @@ export function generateRoutine(
   } else {
     evening.push({
       id: "e-seal-for-night",
-      action: "Close windows and balcony doors before evening traffic and temperature drop.",
+      action:
+        "Close windows and balcony doors before evening traffic and temperature drop.",
       why: "Pollution builds up rapidly after sunset as cooling air traps smoke near the ground.",
       whenToDo: "Around sunset (5 pm to 6 pm)",
       alternativeId: "household-seal-gaps",
@@ -215,7 +226,8 @@ export function generateRoutine(
   if (moderateOrWorse) {
     evening.push({
       id: "e-no-indoor-smoke",
-      action: "Skip incense, dhoop, and mosquito coils tonight; use screens or electric repellents.",
+      action:
+        "Skip incense, dhoop, and mosquito coils tonight; use screens or electric repellents.",
       why: "When outdoor air is already poor, indoor smoke gets trapped inside.",
       whenToDo: "Evening",
       alternativeId: "household-avoid-incense-coils",
@@ -248,7 +260,9 @@ export function generateRoutine(
       id: "n-sensitive-check",
       action:
         "Keep prescribed inhalers or reliever plans accessible and monitor sensitive household members for coughing or shortness of breath.",
-      why: risk.whyThisAdvice[1] ?? "Sensitive household members need extra caution on high-AQI nights.",
+      why:
+        risk.whyThisAdvice[1] ??
+        "Sensitive household members need extra caution on high-AQI nights.",
       whenToDo: "Overnight",
     });
   }

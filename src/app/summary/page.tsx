@@ -57,13 +57,9 @@ function SummaryContent() {
     effectiveProfile,
     activeReading,
     risk,
-    windows
+    windows,
   ).slice(0, 3);
-  const topAlternatives = recommendAlternatives(
-    effectiveProfile,
-    risk,
-    3
-  );
+  const topAlternatives = recommendAlternatives(effectiveProfile, risk, 3);
   const purifierSizing = sizePurifier({
     areaSqm: effectiveProfile.home.mainRoomAreaSqm,
     ceilingHeightM: effectiveProfile.home.ceilingHeightM,
@@ -108,7 +104,8 @@ function SummaryContent() {
       "",
       "Top 3 Sustainable Alternatives:",
       ...topAlternatives.map(
-        (a, i) => `${i + 1}. ${a.title} (${a.costBand} cost, ${a.effort} effort)`
+        (a, i) =>
+          `${i + 1}. ${a.title} (${a.costBand} cost, ${a.effort} effort)`,
       ),
       "",
       "Estimated Combined Impact (rough estimates, not guarantees):",
@@ -127,7 +124,9 @@ function SummaryContent() {
       await navigator.clipboard.writeText(buildPlainTextPlan());
       announce("Plan copied as plain text.");
     } catch {
-      setImportError("Clipboard copy failed. Please use Print or Export instead.");
+      setImportError(
+        "Clipboard copy failed. Please use Print or Export instead.",
+      );
     }
   };
 
@@ -156,7 +155,7 @@ function SummaryContent() {
 
     if (file.size > MAX_IMPORT_BYTES) {
       setImportError(
-        "File is larger than 200 KB. Choose a valid profile JSON file."
+        "File is larger than 200 KB. Choose a valid profile JSON file.",
       );
       e.target.value = "";
       return;
@@ -174,7 +173,7 @@ function SummaryContent() {
         setImportError(
           `Invalid profile format: ${
             parsed.error.issues[0]?.message ?? "schema mismatch"
-          }`
+          }`,
         );
         return;
       }
@@ -186,7 +185,9 @@ function SummaryContent() {
       setImportSuccess("Profile imported and saved.");
       announce("Profile imported.");
     } catch {
-      setImportError("Could not parse JSON file. Please upload a valid profile export.");
+      setImportError(
+        "Could not parse JSON file. Please upload a valid profile export.",
+      );
     } finally {
       e.target.value = "";
     }
@@ -365,7 +366,7 @@ function SummaryContent() {
         <p className="text-sm text-secondary">
           {profile
             ? `Profile last updated ${new Date(
-                profile.updatedAt
+                profile.updatedAt,
               ).toLocaleString()}.`
             : "Viewing default profile."}
         </p>
@@ -391,10 +392,7 @@ function SummaryContent() {
             </Button>
           </div>
           {!confirmDelete ? (
-            <Button
-              variant="quiet"
-              onClick={() => setConfirmDelete(true)}
-            >
+            <Button variant="quiet" onClick={() => setConfirmDelete(true)}>
               Delete all my data
             </Button>
           ) : (
@@ -417,7 +415,10 @@ function SummaryContent() {
         </div>
 
         {importError && (
-          <p role="alert" className="text-sm font-medium text-aqi-unhealthy-text">
+          <p
+            role="alert"
+            className="text-sm font-medium text-aqi-unhealthy-text"
+          >
             {importError}
           </p>
         )}

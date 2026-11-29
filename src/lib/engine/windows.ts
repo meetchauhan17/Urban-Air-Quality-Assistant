@@ -3,9 +3,7 @@ import { RiskAssessment } from "@/lib/engine/risk";
 import { MAX_WINDOW_HOURS, WINDOW_THRESHOLDS } from "@/lib/engine/thresholds";
 
 export type WindowActivity =
-  | "walk-or-exercise"
-  | "school-run"
-  | "airing-the-home";
+  "walk-or-exercise" | "school-run" | "airing-the-home";
 
 export interface OutdoorWindow {
   startTime: string;
@@ -35,14 +33,14 @@ function addOneHourIso(iso: string): string {
   const next = new Date(parsed.getTime() + 3600_000);
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${next.getFullYear()}-${pad(next.getMonth() + 1)}-${pad(
-    next.getDate()
+    next.getDate(),
   )}T${pad(next.getHours())}:00`;
 }
 
 function buildWindowsForPredicate(
   slice: HourlyForecastItem[],
   predicate: (item: HourlyForecastItem) => boolean,
-  reasonBuilder: (avgAqi: number, start: string, end: string) => string
+  reasonBuilder: (avgAqi: number, start: string, end: string) => string,
 ): OutdoorWindow[] {
   // Collect maximal contiguous runs matching the predicate
   const runs: HourlyForecastItem[][] = [];
@@ -63,7 +61,7 @@ function buildWindowsForPredicate(
   for (const run of runs) {
     if (run.length <= MAX_WINDOW_HOURS) {
       const avg = Math.round(
-        run.reduce((sum, h) => sum + h.aqi, 0) / run.length
+        run.reduce((sum, h) => sum + h.aqi, 0) / run.length,
       );
       const startTime = run[0].time;
       const endTime = addOneHourIso(run[run.length - 1].time);
@@ -100,9 +98,7 @@ function buildWindowsForPredicate(
     }
   }
 
-  return candidates
-    .sort((a, b) => a.averageAqi - b.averageAqi)
-    .slice(0, 3);
+  return candidates.sort((a, b) => a.averageAqi - b.averageAqi).slice(0, 3);
 }
 
 const EMPTY_WINDOW_MESSAGE =
@@ -114,7 +110,7 @@ const EMPTY_WINDOW_MESSAGE =
 export function findOutdoorWindows(
   forecast: HourlyForecastItem[],
   risk: RiskAssessment,
-  options: FindWindowsOptions = {}
+  options: FindWindowsOptions = {},
 ): Record<WindowActivity, ActivityWindows> {
   const horizon = options.horizonHours ?? 24;
   const slice = forecast.slice(0, horizon);
@@ -137,14 +133,14 @@ export function findOutdoorWindows(
     slice,
     (h) => h.aqi <= walkMax,
     (avg) =>
-      `Average AQI around ${avg}, which stays within your ${walkMax} AQI threshold for walking or light exercise.`
+      `Average AQI around ${avg}, which stays within your ${walkMax} AQI threshold for walking or light exercise.`,
   );
 
   const schoolWindows = buildWindowsForPredicate(
     slice,
     (h) => h.aqi <= schoolMax,
     (avg) =>
-      `Average AQI around ${avg}, below the ${schoolMax} AQI threshold for school travel.`
+      `Average AQI around ${avg}, below the ${schoolMax} AQI threshold for school travel.`,
   );
 
   // Ventilation rule: outdoor AQI <= household threshold AND lower than current hour
@@ -152,7 +148,7 @@ export function findOutdoorWindows(
     slice,
     (h) => h.aqi <= airMax && h.aqi < currentAqi,
     (avg) =>
-      `Average AQI around ${avg} (lower than current AQI ${currentAqi} and within ${airMax} AQI), making it safer to briefly air out rooms.`
+      `Average AQI around ${avg} (lower than current AQI ${currentAqi} and within ${airMax} AQI), making it safer to briefly air out rooms.`,
   );
 
   return {

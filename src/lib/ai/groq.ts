@@ -108,7 +108,11 @@ function sleep(ms: number) {
 export async function runGroqCompletion(
   apiKey: string,
   messages: ChatTurn[],
-  options: { temperature?: number; maxTokens?: number; jsonMode?: boolean } = {}
+  options: {
+    temperature?: number;
+    maxTokens?: number;
+    jsonMode?: boolean;
+  } = {},
 ): Promise<string> {
   const client = new Groq({
     apiKey,
@@ -123,7 +127,9 @@ export async function runGroqCompletion(
         messages,
         temperature: options.temperature ?? 0.3,
         max_tokens: options.maxTokens ?? 900,
-        ...(options.jsonMode ? { response_format: { type: "json_object" } } : {}),
+        ...(options.jsonMode
+          ? { response_format: { type: "json_object" } }
+          : {}),
       });
       const text = completion.choices?.[0]?.message?.content;
       if (typeof text !== "string" || text.trim().length === 0) {

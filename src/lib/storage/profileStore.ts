@@ -5,8 +5,7 @@ export const PROFILE_STORAGE_KEY = "air-assistant:v1";
 export const PROFILE_BACKUP_PREFIX = "air-assistant:v1:corrupted:";
 
 export type StorageResult<T> =
-  | { ok: true; data: T; recovered?: boolean }
-  | { ok: false; error: string };
+  { ok: true; data: T; recovered?: boolean } | { ok: false; error: string };
 
 const listeners = new Set<() => void>();
 
@@ -212,7 +211,7 @@ export function useProfile(): {
   const profile = useSyncExternalStore(
     subscribe,
     getSnapshot,
-    getServerSnapshot
+    getServerSnapshot,
   );
   return {
     profile,

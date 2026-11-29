@@ -13,7 +13,11 @@ import { RiskAssessment } from "@/lib/engine/risk";
 import { generateRoutine } from "@/lib/engine/routines";
 import { ActivityWindows, WindowActivity } from "@/lib/engine/windows";
 
-function formatShortWindow(w?: { startTime: string; endTime: string; averageAqi: number }): string | undefined {
+function formatShortWindow(w?: {
+  startTime: string;
+  endTime: string;
+  averageAqi: number;
+}): string | undefined {
   if (!w) return undefined;
   const s = w.startTime.slice(11, 16) || w.startTime;
   const e = w.endTime.slice(11, 16) || w.endTime;
@@ -29,7 +33,7 @@ export function buildContext(
   reading: AirReading,
   risk: RiskAssessment,
   windows: Record<WindowActivity, ActivityWindows>,
-  forecast: HourlyForecastItem[] = []
+  forecast: HourlyForecastItem[] = [],
 ): AiContext {
   const rolesCount: Record<MemberRole, number> = {
     infant: 0,
@@ -62,10 +66,14 @@ export function buildContext(
     .map((item) => item.action);
 
   const hacks = indoorHacks(profile, reading, risk, windows);
-  const indoorActions = hacks.slice(0, 10).map((h) => `${h.title}: ${h.action}`);
+  const indoorActions = hacks
+    .slice(0, 10)
+    .map((h) => `${h.title}: ${h.action}`);
 
   const alternatives = recommendAlternatives(profile, risk, 8);
-  const alternativeTitles = alternatives.map((a) => `${a.title} (${a.costBand} cost, ${a.effort} effort)`);
+  const alternativeTitles = alternatives.map(
+    (a) => `${a.title} (${a.costBand} cost, ${a.effort} effort)`,
+  );
 
   const purifier = sizePurifier({
     areaSqm: profile.home.mainRoomAreaSqm,

@@ -19,9 +19,9 @@ export default function LearnPage() {
           How AQI, winter smog &amp; our estimates work
         </h1>
         <p className="prose-width text-secondary">
-          Plain-language explanations of air quality categories, why winter
-          smog traps pollution near the ground, common myths vs evidence, and
-          the exact sources behind this app.
+          Plain-language explanations of air quality categories, why winter smog
+          traps pollution near the ground, common myths vs evidence, and the
+          exact sources behind this app.
         </p>
       </div>
 
@@ -30,8 +30,9 @@ export default function LearnPage() {
         <h2 className="text-xl font-semibold text-ink">How US AQI works</h2>
         <p className="prose-width text-base text-secondary">
           This app uses the <strong className="text-ink">US AQI</strong> scale
-          provided by Open-Meteo and CAMS. Note that US AQI bands differ slightly
-          from <strong className="text-ink">India&apos;s National AQI (NAQI)</strong>{" "}
+          provided by Open-Meteo and CAMS. Note that US AQI bands differ
+          slightly from{" "}
+          <strong className="text-ink">India&apos;s National AQI (NAQI)</strong>{" "}
           categories, and a nearby street-level pollution monitor may show a
           different reading than 11 km modelled satellite/weather data.
         </p>
@@ -51,7 +52,8 @@ export default function LearnPage() {
                 showNumber={false}
               />
             ),
-            range: c.maxAqi !== null ? `${c.minAqi}–${c.maxAqi}` : `${c.minAqi}+`,
+            range:
+              c.maxAqi !== null ? `${c.minAqi}–${c.maxAqi}` : `${c.minAqi}+`,
             meaning: c.shortMeaning,
           }))}
         />
@@ -106,7 +108,9 @@ export default function LearnPage() {
         <h2 className="text-xl font-semibold text-ink">Sources and limits</h2>
         <ul className="prose-width list-disc space-y-2 pl-5 text-sm text-secondary">
           <li>
-            <strong className="text-ink">Air quality &amp; forecast data:</strong>{" "}
+            <strong className="text-ink">
+              Air quality &amp; forecast data:
+            </strong>{" "}
             Open-Meteo Air Quality API powered by Copernicus Atmosphere
             Monitoring Service (CAMS) global/regional models (~11 km grid
             resolution). Modelled grid averages cannot capture hyper-local
@@ -119,7 +123,9 @@ export default function LearnPage() {
             where fleet occupancy and electricity grid mixes vary.
           </li>
           <li>
-            <strong className="text-ink">Idling &amp; cooking estimates:</strong>{" "}
+            <strong className="text-ink">
+              Idling &amp; cooking estimates:
+            </strong>{" "}
             {IDLING_FACTOR_PER_MIN.source};{" "}
             {BIOMASS_TO_CLEAN_COOKING_ANNUAL.source}.
           </li>

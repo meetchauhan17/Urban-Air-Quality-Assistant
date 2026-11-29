@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { sizePurifier, indoorHacks, MYTHS_AND_FACTS } from "@/lib/engine/indoor";
+import {
+  sizePurifier,
+  indoorHacks,
+  MYTHS_AND_FACTS,
+} from "@/lib/engine/indoor";
 import { assessRisk } from "@/lib/engine/risk";
 import { makeValidProfile } from "../fixtures";
 

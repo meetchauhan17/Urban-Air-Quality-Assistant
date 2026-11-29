@@ -29,7 +29,7 @@ export async function POST(request: Request) {
   const guard = await parseAndValidateBody(
     request,
     "assistant",
-    AssistantRequestSchema
+    AssistantRequestSchema,
   );
   if (!guard.ok) return guard.response;
 
@@ -49,9 +49,10 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         code: "DAILY_CAP_REACHED",
-        message: "Daily AI request limit reached. Built-in rule guidance remains available.",
+        message:
+          "Daily AI request limit reached. Built-in rule guidance remains available.",
       },
-      { status: 429 }
+      { status: 429 },
     );
   }
 
@@ -76,7 +77,7 @@ export async function POST(request: Request) {
         { role: "system", content: systemPrompt },
         ...messages.map((m) => ({ role: m.role, content: m.content })),
       ],
-      { maxTokens: 400, temperature: 0.35 }
+      { maxTokens: 400, temperature: 0.35 },
     );
 
     const reply = scrubSecret(raw, resolved.apiKey);

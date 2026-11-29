@@ -22,11 +22,12 @@ describe("Impact page", () => {
     saveProfile(makeValidProfile());
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(JSON.stringify({ mode: "off", message: "off" }), {
-          status: 200,
-        })
-      )
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ mode: "off", message: "off" }), {
+            status: 200,
+          }),
+      ),
     );
   });
 
@@ -34,35 +35,37 @@ describe("Impact page", () => {
     const { container } = render(
       <AppStateProvider>
         <ImpactPage />
-      </AppStateProvider>
+      </AppStateProvider>,
     );
 
     expect(
-      screen.getByRole("heading", { name: /See what a change would do/i })
+      screen.getByRole("heading", { name: /See what a change would do/i }),
     ).toBeInTheDocument();
 
     // Unit groups are separated
     expect(
       screen.getByRole("heading", {
         name: /Cuts emissions \(kg CO2e per year\)/i,
-      })
+      }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         name: /Cuts your exposure \(percent range\)/i,
-      })
+      }),
     ).toBeInTheDocument();
 
     // Preselected ?alt=commute-metro sets commute select to metro
     const commuteSelect = screen.getByLabelText(
-      /Commute mode/i
+      /Commute mode/i,
     ) as HTMLSelectElement;
     expect(commuteSelect.value).toBe("metro");
 
     // Switch back to car ("no change") -> shows 0
     fireEvent.change(commuteSelect, { target: { value: "car" } });
     expect(
-      screen.getByText(/No commute change selected, so estimated yearly emissions change is 0/i)
+      screen.getByText(
+        /No commute change selected, so estimated yearly emissions change is 0/i,
+      ),
     ).toBeInTheDocument();
 
     expect(await axe(container)).toHaveNoViolations();

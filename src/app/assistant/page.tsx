@@ -84,7 +84,7 @@ function AssistantContent() {
       activeReading,
       risk,
       windows,
-      forecast
+      forecast,
     );
 
     const payloadMessages = nextConversation.slice(-12).map((m) => ({
@@ -95,7 +95,7 @@ function AssistantContent() {
     const res = await callAiApi<AssistantResponse>(
       "/api/assistant",
       { messages: payloadMessages, context: ctx },
-      controller.signal
+      controller.signal,
     );
 
     if (controller.signal.aborted) return;
@@ -151,14 +151,19 @@ function AssistantContent() {
       <div className="space-y-2">
         <h1 className="text-3xl font-bold text-ink">Air quality assistant</h1>
         <p className="prose-width text-secondary">
-          Ask questions grounded in your saved household profile and today&apos;s
-          air conditions. Conversation stays in this tab only and is not saved.
+          Ask questions grounded in your saved household profile and
+          today&apos;s air conditions. Conversation stays in this tab only and
+          is not saved.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {/* Left: Suggestion buttons */}
-        <Card as="aside" aria-label="Suggested questions" className="space-y-3 md:col-span-1">
+        <Card
+          as="aside"
+          aria-label="Suggested questions"
+          className="space-y-3 md:col-span-1"
+        >
           <h2 className="text-lg font-semibold text-ink">Try asking</h2>
           <div className="flex flex-col gap-2">
             {SUGGESTIONS.map((q) => (
@@ -232,7 +237,10 @@ function AssistantContent() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-3 border-t border-rule pt-4">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-3 border-t border-rule pt-4"
+          >
             <div className="flex items-baseline justify-between gap-2">
               <label htmlFor={inputId} className="font-medium text-ink">
                 Ask a question

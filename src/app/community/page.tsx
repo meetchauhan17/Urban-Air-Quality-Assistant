@@ -26,7 +26,7 @@ const COMMUNITY_CATALOG_ITEMS = ALTERNATIVES_CATALOG.filter(
   (a) =>
     a.area === "community" ||
     a.area === "waste" ||
-    (a.whoCanDoIt && a.whoCanDoIt.length > 0)
+    (a.whoCanDoIt && a.whoCanDoIt.length > 0),
 );
 
 export default function CommunityPage() {
@@ -78,7 +78,7 @@ function CommunityContent() {
   const carpoolEst = communityEffect(
     participants,
     "carpool",
-    Math.max(5, effectiveProfile.lifestyle.commuteKmOneWay)
+    Math.max(5, effectiveProfile.lifestyle.commuteKmOneWay),
   );
   const noBurnEst = communityEffect(participants, "no-burning");
 
@@ -110,7 +110,7 @@ function CommunityContent() {
       activeReading,
       risk,
       windows,
-      forecast
+      forecast,
     );
 
     const res = await callAiApi<NoticeResponse>(
@@ -121,7 +121,7 @@ function CommunityContent() {
         actions: selectedActionIds,
         context: ctx,
       },
-      controller.signal
+      controller.signal,
     );
 
     if (controller.signal.aborted) return;
@@ -142,7 +142,9 @@ function CommunityContent() {
       await navigator.clipboard.writeText(noticeText);
       announce("Copied");
     } catch {
-      setErrorMsg("Clipboard copy was blocked; select the text and copy manually.");
+      setErrorMsg(
+        "Clipboard copy was blocked; select the text and copy manually.",
+      );
     }
   };
 
@@ -252,7 +254,7 @@ function CommunityContent() {
             value={audience}
             onChange={(e) =>
               setAudience(
-                e.target.value as "neighbours" | "school" | "workplace" | "rwa"
+                e.target.value as "neighbours" | "school" | "workplace" | "rwa",
               )
             }
             options={[
@@ -378,23 +380,31 @@ function CommunityContent() {
           rows={[
             {
               band: "0–100 (Good / Moderate)",
-              school: "Normal outdoor play and assemblies; keep bus engines off while parked.",
-              workplace: "Normal commute and site work; encourage carpools and transit.",
+              school:
+                "Normal outdoor play and assemblies; keep bus engines off while parked.",
+              workplace:
+                "Normal commute and site work; encourage carpools and transit.",
             },
             {
               band: "101–150 (Sensitive Groups)",
-              school: "Allow breaks for children with asthma; avoid idling at pickup gates.",
-              workplace: "Encourage carpooling/transit; offer indoor options for sensitive staff.",
+              school:
+                "Allow breaks for children with asthma; avoid idling at pickup gates.",
+              workplace:
+                "Encourage carpooling/transit; offer indoor options for sensitive staff.",
             },
             {
               band: "151–200 (Unhealthy)",
-              school: "Move sports and long recess indoors; consider fitted N95/FFP2 masks during transit.",
-              workplace: "Shift outdoor errands to midday; stop on-site dust or leaf burning.",
+              school:
+                "Move sports and long recess indoors; consider fitted N95/FFP2 masks during transit.",
+              workplace:
+                "Shift outdoor errands to midday; stop on-site dust or leaf burning.",
             },
             {
               band: "201+ (Very Unhealthy / Hazardous)",
-              school: "Keep all physical education indoors with doors and windows closed.",
-              workplace: "Support work-from-home or staggered shifts where possible; provide fitted N95/FFP2 masks for outdoor staff.",
+              school:
+                "Keep all physical education indoors with doors and windows closed.",
+              workplace:
+                "Support work-from-home or staggered shifts where possible; provide fitted N95/FFP2 masks for outdoor staff.",
             },
           ]}
         />

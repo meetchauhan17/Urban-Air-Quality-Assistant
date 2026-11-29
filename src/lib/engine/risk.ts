@@ -131,7 +131,7 @@ function getSchoolGuidance(level: RiskLevel): string {
  */
 export function assessRisk(
   reading: Pick<AirReading, "aqi">,
-  household: Household
+  household: Household,
 ): RiskAssessment {
   const aqi = clampAqi(reading.aqi);
   const cat = categoryForAqi(aqi);
@@ -144,21 +144,19 @@ export function assessRisk(
       ? (Math.min(5, baseLevel + 1) as RiskLevel)
       : baseLevel;
 
-  const whyThisAdvice: string[] = [
-    `Current US AQI is ${aqi} (${cat.label}).`,
-  ];
+  const whyThisAdvice: string[] = [`Current US AQI is ${aqi} (${cat.label}).`];
 
   if (isSensitive && aqi >= SENSITIVE_SHIFT_MIN_AQI) {
     whyThisAdvice.push(
-      `Your household includes ${reasons.join(" and ")}, so guidance is one step more cautious.`
+      `Your household includes ${reasons.join(" and ")}, so guidance is one step more cautious.`,
     );
   } else if (isSensitive) {
     whyThisAdvice.push(
-      `Your household includes ${reasons.join(" and ")}; check again if AQI rises above 100.`
+      `Your household includes ${reasons.join(" and ")}; check again if AQI rises above 100.`,
     );
   } else {
     whyThisAdvice.push(
-      "Guidance is calibrated for healthy adults based on your household profile."
+      "Guidance is calibrated for healthy adults based on your household profile.",
     );
   }
 

@@ -27,7 +27,8 @@ export function RequireProfile({ children }: { children: React.ReactNode }) {
               Showing general adult guidance
             </p>
             <p className="text-xs text-secondary">
-              Tailor thresholds for children, asthma, room CADR, and commute in 1 minute (saved locally on your device).
+              Tailor thresholds for children, asthma, room CADR, and commute in
+              1 minute (saved locally on your device).
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
